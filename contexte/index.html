@@ -39,8 +39,7 @@
     
   </header>
   
-  <div class="bandeau" style="background:#eef3ee;border-color:#b9d3bd;color:#24452b"><b>Version statique publique de démonstration.</b> Les pages de la cohorte utilisent des données <b>simulées</b> ; la page Contexte reprend uniquement des chiffres déjà publiés. Aucune donnée individuelle de patient n'est incluse.</div>
-  
+  <div class="bandeau" style="background:#eef3ee;border-color:#b9d3bd;color:#24452b"><b>Version publique.</b> Indicateurs <b>agrégés</b> calculés sur les bases partenaires (essai PARTNERS, 5 CTE de l'Ituri et du Nord-Kivu) et chiffres déjà publiés. Aucune donnée individuelle ni identifiant de patient ; effectifs &lt; 5 masqués. Données préliminaires : à citer avec l'accord des partenaires.</div>
   
 <div class="grid g6">
   <div class="card kpi"><div class="l">Cas confirmés</div><div class="v">9765</div><div class="s">depuis la déclaration du 15 mai 2026</div></div>
@@ -52,6 +51,36 @@
 </div>
 <p class="note">Sources : INRB-UMIE, 2026b ; INSP, 2026.</p>
 
+
+<div class="card" style="margin-top:12px;border-left:4px solid var(--a1217)">
+  <h2>Bases partenaires — indicateurs agrégés des CTE (essai PARTNERS, exports OpenClinica)</h2>
+  <p class="sous">950 patients de 6 sites, admis du 29/06/2026 au 21/11/2026 ; <b>229 enfants de 0 à 17 ans (27,4 % des patients d'âge connu)</b>. Létalité = décès / (décès + sortis guéris), IC 95 % de Wilson. Population d'essai thérapeutique : patients admis, consentants et traités, donc moins graves que l'ensemble des cas notifiés.</p>
+  <div class="grid g2">
+    <div style="min-width:0;overflow-x:auto">
+      <table>
+        <thead><tr><th>Âge</th><th>Patients</th><th>Décès / issues</th><th>Létalité (IC 95 %)</th><th>Ct médian adm.</th><th>Délai J0 → adm.</th><th>% filles/femmes</th></tr></thead>
+        <tbody><tr><td>0–5 ans</td><td>92</td><td>32 / 87</td><td><b>36.8 %</b> (27.4–47.3)</td><td>27.0</td><td>4 j</td><td>47.8 %</td></tr><tr><td>6–11 ans</td><td>65</td><td>12 / 62</td><td><b>19.4 %</b> (11.4–30.9)</td><td>28.0</td><td>4 j</td><td>49.2 %</td></tr><tr><td>12–17 ans</td><td>72</td><td>16 / 70</td><td><b>22.9 %</b> (14.6–34.0)</td><td>28.0</td><td>3 j</td><td>73.6 %</td></tr><tr style="font-weight:600;background:#faf8f5"><td>Tous les enfants (0–17)</td><td>229</td><td>60 / 219</td><td><b>27.4 %</b> (21.9–33.7)</td><td>27.9</td><td>4 j</td><td>56.3 %</td></tr><tr><td>Adultes (18 ans et +)</td><td>608</td><td>136 / 560</td><td><b>24.3 %</b> (20.9–28.0)</td><td>28.0</td><td>4 j</td><td>60.2 %</td></tr></tbody>
+      </table>
+    </div>
+    <div style="min-width:0;overflow-x:auto">
+      <table>
+        <thead><tr><th>Site</th><th>ZS</th><th>Export</th><th>Patients</th><th>Enfants</th><th>% enfants</th><th>Létalité enfants</th><th>Létalité adultes</th></tr></thead>
+        <tbody><tr><td>ALIMA Nizi</td><td>Nizi</td><td>2026-Nov-21</td><td>249</td><td>83</td><td>33.3 %</td><td>24.1 %</td><td>25.8 %</td></tr>
+        <tr><td>Beni (IMC)</td><td>Beni</td><td>2026-Nov-21</td><td>42</td><td>14</td><td>33.3 %</td><td>38.5 %</td><td>6.7 %</td></tr>
+        <tr><td>CME ALIMA Bunia</td><td>Bunia</td><td>2026-Nov-20</td><td>242</td><td>64</td><td>26.4 %</td><td>25.4 %</td><td>21.1 %</td></tr>
+        <tr><td>Elikya (MSF), Bunia</td><td>Bunia</td><td>2026-Nov-22</td><td>210</td><td>50</td><td>23.8 %</td><td>20.8 %</td><td>26.1 %</td></tr>
+        <tr><td>IMC HGR Bunia</td><td>Bunia</td><td>2026-Nov-20</td><td>94</td><td>18</td><td>19.1 %</td><td>62.5 %</td><td>28.8 %</td></tr>
+        <tr><td>SP Nyakunde</td><td>hors 8 ZS</td><td>2026-Nov-24</td><td>113</td><td>0</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr><td colspan="8" class="note" style="text-align:left">↳ 113 patients sans âge (export PCR seul) : non classables enfant/adulte.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div style="min-width:0"><canvas id="bpage" height="150"></canvas></div>
+    <div style="min-width:0"><canvas id="bpsem" height="150"></canvas></div>
+  </div>
+</div>
+<script id="bpaged" type="application/json">[{"age": "0\u20135", "n": 92, "deces": 32, "clos": 87, "let": 36.8, "lo": 27.4, "hi": 47.3, "ct": 27.0, "delai": 4, "pct_f": 47.8}, {"age": "6\u201311", "n": 65, "deces": 12, "clos": 62, "let": 19.4, "lo": 11.4, "hi": 30.9, "ct": 28.0, "delai": 4, "pct_f": 49.2}, {"age": "12\u201317", "n": 72, "deces": 16, "clos": 70, "let": 22.9, "lo": 14.6, "hi": 34.0, "ct": 28.0, "delai": 3, "pct_f": 73.6}, {"age": "0\u201317", "n": 229, "deces": 60, "clos": 219, "let": 27.4, "lo": 21.9, "hi": 33.7, "ct": 27.9, "delai": 4, "pct_f": 56.3}, {"age": "18+", "n": 608, "deces": 136, "clos": 560, "let": 24.3, "lo": 20.9, "hi": 28.0, "ct": 28.0, "delai": 4, "pct_f": 60.2}]</script><script id="bpsemd" type="application/json">[{"semaine": "29/06", "enfants": 0, "adultes": 7}, {"semaine": "06/07", "enfants": 0, "adultes": 6}, {"semaine": "13/07", "enfants": 3, "adultes": 8}, {"semaine": "20/07", "enfants": 0, "adultes": 13}, {"semaine": "27/07", "enfants": 4, "adultes": 19}, {"semaine": "03/08", "enfants": 19, "adultes": 44}, {"semaine": "10/08", "enfants": 14, "adultes": 52}, {"semaine": "17/08", "enfants": 14, "adultes": 51}, {"semaine": "24/08", "enfants": 23, "adultes": 32}, {"semaine": "31/08", "enfants": 15, "adultes": 35}, {"semaine": "07/09", "enfants": 16, "adultes": 50}, {"semaine": "14/09", "enfants": 21, "adultes": 37}, {"semaine": "21/09", "enfants": 13, "adultes": 30}, {"semaine": "28/09", "enfants": 21, "adultes": 30}, {"semaine": "05/10", "enfants": 14, "adultes": 37}, {"semaine": "12/10", "enfants": 11, "adultes": 41}, {"semaine": "19/10", "enfants": 5, "adultes": 19}, {"semaine": "26/10", "enfants": 14, "adultes": 23}, {"semaine": "02/11", "enfants": 11, "adultes": 20}, {"semaine": "09/11", "enfants": 6, "adultes": 33}, {"semaine": "16/11", "enfants": 5, "adultes": 21}]</script>
 
 
 <div class="card" style="margin-top:12px">

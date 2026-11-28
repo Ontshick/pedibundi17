@@ -43,19 +43,18 @@
       <a href="../ituri/index.html" class="">Ituri</a><a href="index.html" class="actif">Nord-Kivu</a>
     </div></div>
   </header>
-  
-  <div class="bandeau" style="background:#eef3ee;border-color:#b9d3bd;color:#24452b"><b>Version statique publique de démonstration.</b> Les pages de la cohorte utilisent des données <b>simulées</b> ; la page Contexte reprend uniquement des chiffres déjà publiés. Aucune donnée individuelle de patient n'est incluse.</div>
-  <div class="bandeau"><b>Données simulées</b> (codes SIM-…) calibrées sur les hypothèses du protocole et les données partenaires — à remplacer par les CRF réels. Aucune conclusion clinique ne doit en être tirée.</div>
+  <div class="bandeau" style="background:#e8f1f8;border-color:#a9c8e0;color:#1d3d55"><b>Source : bases partenaires réelles</b> — exports OpenClinica de l'essai PARTNERS (CME ALIMA Bunia, Elikya MSF Bunia, IMC HGR Bunia, ALIMA Nizi, IMC Beni ; 20–22 nov. 2026), enfants de 0 à 17 ans confirmés. Ces CRF ne contiennent ni les 14 signes quotidiens (seuls fièvre et conscience à l'admission), ni de test-négatifs, ni le suivi J90 : les cases correspondantes restent « non renseignées ».</div>
+  <div class="bandeau" style="background:#eef3ee;border-color:#b9d3bd;color:#24452b"><b>Version publique.</b> Indicateurs <b>agrégés</b> calculés sur les bases partenaires (essai PARTNERS, 5 CTE de l'Ituri et du Nord-Kivu) et chiffres déjà publiés. Aucune donnée individuelle ni identifiant de patient ; effectifs &lt; 5 masqués. Données préliminaires : à citer avec l'accord des partenaires.</div>
   
 <div class="grid g6">
-  <div class="card kpi"><div class="l">Enfants confirmés inclus</div><div class="v">160</div>
-    <div class="barre"><i style="width:40%"></i></div><div class="s">40 % de la cible de 400</div></div>
-  <div class="card kpi"><div class="l">Enfants test-négatifs</div><div class="v">160</div>
-    <div class="barre"><i style="width:40%;background:var(--a1217)"></i></div><div class="s">40 % de la cible de 400</div></div>
-  <div class="card kpi"><div class="l">Observations enfant-jour</div><div class="v">1268</div><div class="s">7,9 évaluations / enfant confirmé</div></div>
-  <div class="card kpi"><div class="l">Décès en CTE (confirmés)</div><div class="v" style="color:var(--complication)">81</div><div class="s">Létalité 50.6 % parmi les issues connues</div></div>
-  <div class="card kpi"><div class="l">Sortis guéris</div><div class="v" style="color:var(--convalescence)">79</div><div class="s">0 encore hospitalisés</div></div>
-  <div class="card kpi"><div class="l">Orphelins ou séparés</div><div class="v">31</div><div class="s">à la sortie — orientation protection</div></div>
+  <div class="card kpi"><div class="l">Enfants confirmés inclus</div><div class="v">14</div>
+    <div class="barre"><i style="width:4%"></i></div><div class="s">4 % de la cible de 400</div></div>
+  <div class="card kpi"><div class="l">Enfants test-négatifs</div><div class="v">0</div>
+    <div class="barre"><i style="width:0%;background:var(--a1217)"></i></div><div class="s">0 % de la cible de 400</div></div>
+  <div class="card kpi"><div class="l">Observations enfant-jour</div><div class="v">60</div><div class="s">4,3 évaluations / enfant confirmé</div></div>
+  <div class="card kpi"><div class="l">Décès en CTE (confirmés)</div><div class="v" style="color:var(--complication)">5</div><div class="s">Létalité 38.5 % parmi les issues connues</div></div>
+  <div class="card kpi"><div class="l">Sortis guéris</div><div class="v" style="color:var(--convalescence)">8</div><div class="s">1 encore hospitalisés</div></div>
+  <div class="card kpi"><div class="l">Orphelins ou séparés</div><div class="v">0</div><div class="s">à la sortie — orientation protection</div></div>
 </div>
 
 <div class="grid g2" style="margin-top:16px">
@@ -77,7 +76,7 @@
     <p class="sous">Appariement de fréquence 1:1 sur l'âge ; attendu 35 / 30 / 35 %.</p>
     <table>
       <thead><tr><th>Âge</th><th>Confirmés</th><th>Attendus</th><th>Test-négatifs</th></tr></thead>
-      <tbody><tr><td>0–5 ans</td><td>56</td><td>140</td><td>56</td></tr><tr><td>6–11 ans</td><td>47</td><td>120</td><td>47</td></tr><tr><td>12–17 ans</td><td>57</td><td>140</td><td>57</td></tr></tbody>
+      <tbody><tr><td>0–5 ans</td><td>10</td><td>140</td><td>0</td></tr><tr><td>6–11 ans</td><td>3</td><td>120</td><td>0</td></tr><tr><td>12–17 ans</td><td>1</td><td>140</td><td>0</td></tr></tbody>
     </table>
     <canvas id="ages" height="160" style="margin-top:12px"></canvas>
   </div>
@@ -86,32 +85,32 @@
     <p class="sous">Effectifs inclus et progression vers l'effectif attendu.</p>
     <table>
       <thead><tr><th>ZS</th><th>Province</th><th>Inclus</th><th>Attendu</th><th>%</th></tr></thead>
-      <tbody><tr><td>Beni</td><td>Nord-Kivu</td><td>97</td><td>81</td><td>120 %</td></tr><tr><td>Katwa</td><td>Nord-Kivu</td><td>35</td><td>33</td><td>106 %</td></tr><tr><td>Butembo</td><td>Nord-Kivu</td><td>12</td><td>23</td><td>52 %</td></tr><tr><td>Mabalako</td><td>Nord-Kivu</td><td>16</td><td>20</td><td>80 %</td></tr></tbody>
+      <tbody><tr><td>Beni</td><td>Nord-Kivu</td><td>14</td><td>81</td><td>17 %</td></tr><tr><td>Katwa</td><td>Nord-Kivu</td><td>0</td><td>33</td><td>0 %</td></tr><tr><td>Butembo</td><td>Nord-Kivu</td><td>0</td><td>23</td><td>0 %</td></tr><tr><td>Mabalako</td><td>Nord-Kivu</td><td>0</td><td>20</td><td>0 %</td></tr></tbody>
     </table>
   </div>
   <div class="card">
     <h2>Diagramme de flux STROBE (F1)</h2>
     <p class="sous">D'après le registre de screening et les CRF.</p>
     <div class="flux">
-      <div class="b">Enfants screenés<b>367</b></div><div class="f">↓</div>
+      <div class="b">Enfants screenés<b>0</b></div><div class="f">↓</div>
       <div class="cote">
-        <div class="b">Éligibles<b>353</b></div>
-        <div class="b ex">Non inclus : 33<br>· Refus du parent / tuteur : 20<br>· Transfert hors site &lt; 24 h : 6<br>· Décès avant toute évaluation : 4<br>· Autre : 3<br></div>
+        <div class="b">Éligibles<b>0</b></div>
+        <div class="b ex">Non inclus : 0<br></div>
       </div><div class="f">↓</div>
       <div class="cote">
-        <div class="b">Confirmés<b>160</b></div>
-        <div class="b">Test-négatifs<b>160</b></div>
+        <div class="b">Confirmés<b>14</b></div>
+        <div class="b">Test-négatifs<b>0</b></div>
       </div><div class="f">↓</div>
-      <div class="b ex" style="min-width:230px">Issue des confirmés :<br>· Sorti guéri : 79<br>· Décédé en CTE : 81<br></div>
+      <div class="b ex" style="min-width:230px">Issue des confirmés :<br>· Hospitalisé (en cours) : 1<br>· Sorti guéri : 8<br>· Décédé en CTE : 5<br></div>
       <div class="f">↓</div>
       <div class="cote">
-        <div class="b">J30 évalués<b>71</b><small>8 perdus de vue</small></div>
-        <div class="b">J90 évalués<b>66</b><small>13 perdus de vue</small></div>
+        <div class="b">J30 évalués<b>0</b><small>0 perdus de vue</small></div>
+        <div class="b">J90 évalués<b>0</b><small>0 perdus de vue</small></div>
       </div>
     </div>
   </div>
 </div>
-<script id="sem" type="application/json">[{"semaine": "11/01", "conf": 23, "neg": 20, "cum_conf": 23, "cum_neg": 20}, {"semaine": "18/01", "conf": 21, "neg": 20, "cum_conf": 44, "cum_neg": 40}, {"semaine": "25/01", "conf": 19, "neg": 21, "cum_conf": 63, "cum_neg": 61}, {"semaine": "01/02", "conf": 19, "neg": 16, "cum_conf": 82, "cum_neg": 77}, {"semaine": "08/02", "conf": 18, "neg": 20, "cum_conf": 100, "cum_neg": 97}, {"semaine": "15/02", "conf": 11, "neg": 11, "cum_conf": 111, "cum_neg": 108}, {"semaine": "22/02", "conf": 14, "neg": 17, "cum_conf": 125, "cum_neg": 125}, {"semaine": "01/03", "conf": 14, "neg": 10, "cum_conf": 139, "cum_neg": 135}, {"semaine": "08/03", "conf": 11, "neg": 13, "cum_conf": 150, "cum_neg": 148}, {"semaine": "15/03", "conf": 10, "neg": 9, "cum_conf": 160, "cum_neg": 157}, {"semaine": "22/03", "conf": 0, "neg": 3, "cum_conf": 160, "cum_neg": 160}]</script><script id="zs" type="application/json">[{"nom": "Beni", "province": "Nord-Kivu", "attendu": 81, "inclus": 97, "pct": 120, "plafond": false}, {"nom": "Katwa", "province": "Nord-Kivu", "attendu": 33, "inclus": 35, "pct": 106, "plafond": false}, {"nom": "Butembo", "province": "Nord-Kivu", "attendu": 23, "inclus": 12, "pct": 52, "plafond": false}, {"nom": "Mabalako", "province": "Nord-Kivu", "attendu": 20, "inclus": 16, "pct": 80, "plafond": false}]</script><script id="ag" type="application/json">[{"age": "0\u20135", "conf": 56, "neg": 56, "attendu": 140}, {"age": "6\u201311", "conf": 47, "neg": 47, "attendu": 120}, {"age": "12\u201317", "conf": 57, "neg": 57, "attendu": 140}]</script>
+<script id="sem" type="application/json">[{"semaine": "19/10", "conf": 1, "neg": 0, "cum_conf": 1, "cum_neg": 0}, {"semaine": "26/10", "conf": 7, "neg": 0, "cum_conf": 8, "cum_neg": 0}, {"semaine": "02/11", "conf": 3, "neg": 0, "cum_conf": 11, "cum_neg": 0}, {"semaine": "09/11", "conf": 2, "neg": 0, "cum_conf": 13, "cum_neg": 0}, {"semaine": "16/11", "conf": 1, "neg": 0, "cum_conf": 14, "cum_neg": 0}]</script><script id="zs" type="application/json">[{"nom": "Beni", "province": "Nord-Kivu", "attendu": 81, "inclus": 14, "pct": 17, "plafond": false}, {"nom": "Katwa", "province": "Nord-Kivu", "attendu": 33, "inclus": 0, "pct": 0, "plafond": false}, {"nom": "Butembo", "province": "Nord-Kivu", "attendu": 23, "inclus": 0, "pct": 0, "plafond": false}, {"nom": "Mabalako", "province": "Nord-Kivu", "attendu": 20, "inclus": 0, "pct": 0, "plafond": false}]</script><script id="ag" type="application/json">[{"age": "0\u20135", "conf": 10, "neg": 0, "attendu": 140}, {"age": "6\u201311", "conf": 3, "neg": 0, "attendu": 120}, {"age": "12\u201317", "conf": 1, "neg": 0, "attendu": 140}]</script>
 
 </main>
 </div>

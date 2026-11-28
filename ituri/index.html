@@ -43,19 +43,18 @@
       <a href="index.html" class="actif">Ituri</a><a href="../nord-kivu/index.html" class="">Nord-Kivu</a>
     </div></div>
   </header>
-  
-  <div class="bandeau" style="background:#eef3ee;border-color:#b9d3bd;color:#24452b"><b>Version statique publique de démonstration.</b> Les pages de la cohorte utilisent des données <b>simulées</b> ; la page Contexte reprend uniquement des chiffres déjà publiés. Aucune donnée individuelle de patient n'est incluse.</div>
-  <div class="bandeau"><b>Données simulées</b> (codes SIM-…) calibrées sur les hypothèses du protocole et les données partenaires — à remplacer par les CRF réels. Aucune conclusion clinique ne doit en être tirée.</div>
+  <div class="bandeau" style="background:#e8f1f8;border-color:#a9c8e0;color:#1d3d55"><b>Source : bases partenaires réelles</b> — exports OpenClinica de l'essai PARTNERS (CME ALIMA Bunia, Elikya MSF Bunia, IMC HGR Bunia, ALIMA Nizi, IMC Beni ; 20–22 nov. 2026), enfants de 0 à 17 ans confirmés. Ces CRF ne contiennent ni les 14 signes quotidiens (seuls fièvre et conscience à l'admission), ni de test-négatifs, ni le suivi J90 : les cases correspondantes restent « non renseignées ».</div>
+  <div class="bandeau" style="background:#eef3ee;border-color:#b9d3bd;color:#24452b"><b>Version publique.</b> Indicateurs <b>agrégés</b> calculés sur les bases partenaires (essai PARTNERS, 5 CTE de l'Ituri et du Nord-Kivu) et chiffres déjà publiés. Aucune donnée individuelle ni identifiant de patient ; effectifs &lt; 5 masqués. Données préliminaires : à citer avec l'accord des partenaires.</div>
   
 <div class="grid g6">
-  <div class="card kpi"><div class="l">Enfants confirmés inclus</div><div class="v">240</div>
-    <div class="barre"><i style="width:60%"></i></div><div class="s">60 % de la cible de 400</div></div>
-  <div class="card kpi"><div class="l">Enfants test-négatifs</div><div class="v">240</div>
-    <div class="barre"><i style="width:60%;background:var(--a1217)"></i></div><div class="s">60 % de la cible de 400</div></div>
-  <div class="card kpi"><div class="l">Observations enfant-jour</div><div class="v">1906</div><div class="s">7,9 évaluations / enfant confirmé</div></div>
-  <div class="card kpi"><div class="l">Décès en CTE (confirmés)</div><div class="v" style="color:var(--complication)">108</div><div class="s">Létalité 45.8 % parmi les issues connues</div></div>
-  <div class="card kpi"><div class="l">Sortis guéris</div><div class="v" style="color:var(--convalescence)">128</div><div class="s">0 encore hospitalisés</div></div>
-  <div class="card kpi"><div class="l">Orphelins ou séparés</div><div class="v">42</div><div class="s">à la sortie — orientation protection</div></div>
+  <div class="card kpi"><div class="l">Enfants confirmés inclus</div><div class="v">215</div>
+    <div class="barre"><i style="width:54%"></i></div><div class="s">54 % de la cible de 400</div></div>
+  <div class="card kpi"><div class="l">Enfants test-négatifs</div><div class="v">0</div>
+    <div class="barre"><i style="width:0%;background:var(--a1217)"></i></div><div class="s">0 % de la cible de 400</div></div>
+  <div class="card kpi"><div class="l">Observations enfant-jour</div><div class="v">959</div><div class="s">4,5 évaluations / enfant confirmé</div></div>
+  <div class="card kpi"><div class="l">Décès en CTE (confirmés)</div><div class="v" style="color:var(--complication)">55</div><div class="s">Létalité 26.7 % parmi les issues connues</div></div>
+  <div class="card kpi"><div class="l">Sortis guéris</div><div class="v" style="color:var(--convalescence)">151</div><div class="s">8 encore hospitalisés</div></div>
+  <div class="card kpi"><div class="l">Orphelins ou séparés</div><div class="v">0</div><div class="s">à la sortie — orientation protection</div></div>
 </div>
 
 <div class="grid g2" style="margin-top:16px">
@@ -77,7 +76,7 @@
     <p class="sous">Appariement de fréquence 1:1 sur l'âge ; attendu 35 / 30 / 35 %.</p>
     <table>
       <thead><tr><th>Âge</th><th>Confirmés</th><th>Attendus</th><th>Test-négatifs</th></tr></thead>
-      <tbody><tr><td>0–5 ans</td><td>86</td><td>140</td><td>86</td></tr><tr><td>6–11 ans</td><td>74</td><td>120</td><td>74</td></tr><tr><td>12–17 ans</td><td>80</td><td>140</td><td>80</td></tr></tbody>
+      <tbody><tr><td>0–5 ans</td><td>82</td><td>140</td><td>0</td></tr><tr><td>6–11 ans</td><td>62</td><td>120</td><td>0</td></tr><tr><td>12–17 ans</td><td>71</td><td>140</td><td>0</td></tr></tbody>
     </table>
     <canvas id="ages" height="160" style="margin-top:12px"></canvas>
   </div>
@@ -86,32 +85,32 @@
     <p class="sous">Effectifs inclus et progression vers l'effectif attendu.</p>
     <table>
       <thead><tr><th>ZS</th><th>Province</th><th>Inclus</th><th>Attendu</th><th>%</th></tr></thead>
-      <tbody><tr><td>Mandima</td><td>Ituri</td><td>89</td><td>101</td><td>88 %</td></tr><tr><td>Bunia</td><td>Ituri</td><td>79</td><td>79</td><td>100 %</td></tr><tr><td>Rwampara</td><td>Ituri</td><td>44</td><td>37</td><td>119 %</td></tr><tr><td>Nizi</td><td>Ituri</td><td>28</td><td>25</td><td>112 %</td></tr></tbody>
+      <tbody><tr><td>Mandima</td><td>Ituri</td><td>0</td><td>101</td><td>0 %</td></tr><tr><td>Bunia</td><td>Ituri</td><td>132</td><td>79</td><td>167 %</td></tr><tr><td>Rwampara</td><td>Ituri</td><td>0</td><td>37</td><td>0 %</td></tr><tr><td>Nizi</td><td>Ituri</td><td>83</td><td>25</td><td>332 %</td></tr></tbody>
     </table>
   </div>
   <div class="card">
     <h2>Diagramme de flux STROBE (F1)</h2>
     <p class="sous">D'après le registre de screening et les CRF.</p>
     <div class="flux">
-      <div class="b">Enfants screenés<b>537</b></div><div class="f">↓</div>
+      <div class="b">Enfants screenés<b>0</b></div><div class="f">↓</div>
       <div class="cote">
-        <div class="b">Éligibles<b>522</b></div>
-        <div class="b ex">Non inclus : 42<br>· Refus du parent / tuteur : 28<br>· Décès avant toute évaluation : 7<br>· Autre : 4<br>· Inclusion antérieure : 2<br>· Transfert hors site &lt; 24 h : 1<br></div>
+        <div class="b">Éligibles<b>0</b></div>
+        <div class="b ex">Non inclus : 0<br></div>
       </div><div class="f">↓</div>
       <div class="cote">
-        <div class="b">Confirmés<b>240</b></div>
-        <div class="b">Test-négatifs<b>240</b></div>
+        <div class="b">Confirmés<b>215</b></div>
+        <div class="b">Test-négatifs<b>0</b></div>
       </div><div class="f">↓</div>
-      <div class="b ex" style="min-width:230px">Issue des confirmés :<br>· Sorti guéri : 128<br>· Décédé en CTE : 108<br>· Transféré : 3<br>· Abandon / sortie contre avis : 1<br></div>
+      <div class="b ex" style="min-width:230px">Issue des confirmés :<br>· Hospitalisé (en cours) : 8<br>· Sorti guéri : 151<br>· Décédé en CTE : 55<br>· Transféré : 1<br></div>
       <div class="f">↓</div>
       <div class="cote">
-        <div class="b">J30 évalués<b>120</b><small>8 perdus de vue</small></div>
-        <div class="b">J90 évalués<b>103</b><small>25 perdus de vue</small></div>
+        <div class="b">J30 évalués<b>143</b><small>1 perdus de vue</small></div>
+        <div class="b">J90 évalués<b>0</b><small>0 perdus de vue</small></div>
       </div>
     </div>
   </div>
 </div>
-<script id="sem" type="application/json">[{"semaine": "11/01", "conf": 34, "neg": 30, "cum_conf": 34, "cum_neg": 30}, {"semaine": "18/01", "conf": 27, "neg": 26, "cum_conf": 61, "cum_neg": 56}, {"semaine": "25/01", "conf": 34, "neg": 36, "cum_conf": 95, "cum_neg": 92}, {"semaine": "01/02", "conf": 30, "neg": 28, "cum_conf": 125, "cum_neg": 120}, {"semaine": "08/02", "conf": 17, "neg": 18, "cum_conf": 142, "cum_neg": 138}, {"semaine": "15/02", "conf": 23, "neg": 24, "cum_conf": 165, "cum_neg": 162}, {"semaine": "22/02", "conf": 18, "neg": 19, "cum_conf": 183, "cum_neg": 181}, {"semaine": "01/03", "conf": 22, "neg": 21, "cum_conf": 205, "cum_neg": 202}, {"semaine": "08/03", "conf": 21, "neg": 18, "cum_conf": 226, "cum_neg": 220}, {"semaine": "15/03", "conf": 14, "neg": 18, "cum_conf": 240, "cum_neg": 238}, {"semaine": "22/03", "conf": 0, "neg": 2, "cum_conf": 240, "cum_neg": 240}]</script><script id="zs" type="application/json">[{"nom": "Mandima", "province": "Ituri", "attendu": 101, "inclus": 89, "pct": 88, "plafond": false}, {"nom": "Bunia", "province": "Ituri", "attendu": 79, "inclus": 79, "pct": 100, "plafond": false}, {"nom": "Rwampara", "province": "Ituri", "attendu": 37, "inclus": 44, "pct": 119, "plafond": false}, {"nom": "Nizi", "province": "Ituri", "attendu": 25, "inclus": 28, "pct": 112, "plafond": false}]</script><script id="ag" type="application/json">[{"age": "0\u20135", "conf": 86, "neg": 86, "attendu": 140}, {"age": "6\u201311", "conf": 74, "neg": 74, "attendu": 120}, {"age": "12\u201317", "conf": 80, "neg": 80, "attendu": 140}]</script>
+<script id="sem" type="application/json">[{"semaine": "13/07", "conf": 3, "neg": 0, "cum_conf": 3, "cum_neg": 0}, {"semaine": "20/07", "conf": 0, "neg": 0, "cum_conf": 3, "cum_neg": 0}, {"semaine": "27/07", "conf": 4, "neg": 0, "cum_conf": 7, "cum_neg": 0}, {"semaine": "03/08", "conf": 19, "neg": 0, "cum_conf": 26, "cum_neg": 0}, {"semaine": "10/08", "conf": 14, "neg": 0, "cum_conf": 40, "cum_neg": 0}, {"semaine": "17/08", "conf": 14, "neg": 0, "cum_conf": 54, "cum_neg": 0}, {"semaine": "24/08", "conf": 23, "neg": 0, "cum_conf": 77, "cum_neg": 0}, {"semaine": "31/08", "conf": 15, "neg": 0, "cum_conf": 92, "cum_neg": 0}, {"semaine": "07/09", "conf": 16, "neg": 0, "cum_conf": 108, "cum_neg": 0}, {"semaine": "14/09", "conf": 21, "neg": 0, "cum_conf": 129, "cum_neg": 0}, {"semaine": "21/09", "conf": 13, "neg": 0, "cum_conf": 142, "cum_neg": 0}, {"semaine": "28/09", "conf": 21, "neg": 0, "cum_conf": 163, "cum_neg": 0}, {"semaine": "05/10", "conf": 14, "neg": 0, "cum_conf": 177, "cum_neg": 0}, {"semaine": "12/10", "conf": 11, "neg": 0, "cum_conf": 188, "cum_neg": 0}, {"semaine": "19/10", "conf": 4, "neg": 0, "cum_conf": 192, "cum_neg": 0}, {"semaine": "26/10", "conf": 7, "neg": 0, "cum_conf": 199, "cum_neg": 0}, {"semaine": "02/11", "conf": 8, "neg": 0, "cum_conf": 207, "cum_neg": 0}, {"semaine": "09/11", "conf": 4, "neg": 0, "cum_conf": 211, "cum_neg": 0}, {"semaine": "16/11", "conf": 4, "neg": 0, "cum_conf": 215, "cum_neg": 0}]</script><script id="zs" type="application/json">[{"nom": "Mandima", "province": "Ituri", "attendu": 101, "inclus": 0, "pct": 0, "plafond": false}, {"nom": "Bunia", "province": "Ituri", "attendu": 79, "inclus": 132, "pct": 167, "plafond": false}, {"nom": "Rwampara", "province": "Ituri", "attendu": 37, "inclus": 0, "pct": 0, "plafond": false}, {"nom": "Nizi", "province": "Ituri", "attendu": 25, "inclus": 83, "pct": 332, "plafond": false}]</script><script id="ag" type="application/json">[{"age": "0\u20135", "conf": 82, "neg": 0, "attendu": 140}, {"age": "6\u201311", "conf": 62, "neg": 0, "attendu": 120}, {"age": "12\u201317", "conf": 71, "neg": 0, "attendu": 140}]</script>
 
 </main>
 </div>
