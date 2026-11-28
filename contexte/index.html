@@ -15,7 +15,7 @@
   </div>
   <nav>
     <div class="sep">Contexte</div>
-    <a href="index.html" class="actif">Épidémie — données partenaires</a>
+    <a href="index.html" class="actif">Épidémie — données publiées</a>
     <div class="sep">Cohorte</div>
     <a href="../index.html" class="">Vue d'ensemble &amp; recrutement</a>
     <div class="sep">Objectifs (Aims)</div>
@@ -33,13 +33,13 @@
 <main>
   <header class="top">
     <div>
-      <h1>17ᵉ épidémie de MVE-Bundibugyo — ce que disent les partenaires sur les enfants</h1>
+      <h1>17ᵉ épidémie de MVE-Bundibugyo — ce que disent les données sur les enfants</h1>
       <p>Données publiées par l'INSP (SitRep), l'INRB-UMIE, l'OMS, l'UNICEF et Save the Children, reprises du protocole PEDI-BUNDI 17 (situation au 21 octobre 2026). Elles justifient l'étude et servent de repères pour la cohorte.</p>
     </div>
     
   </header>
   
-  <div class="bandeau" style="background:#eef3ee;border-color:#b9d3bd;color:#24452b"><b>Version publique.</b> Indicateurs <b>agrégés</b> calculés sur les bases partenaires (essai PARTNERS, 5 CTE de l'Ituri et du Nord-Kivu) et chiffres déjà publiés. Aucune donnée individuelle ni identifiant de patient ; effectifs &lt; 5 masqués. Données préliminaires : à citer avec l'accord des partenaires.</div>
+  <div class="bandeau" style="background:#eef3ee;border-color:#b9d3bd;color:#24452b"><b>Version publique.</b> Indicateurs <b>agrégés</b> calculés sur la cohorte des centres de traitement (5 CTE de l'Ituri et du Nord-Kivu) et chiffres déjà publiés. Aucune donnée individuelle ni identifiant de patient ; effectifs &lt; 5 masqués. Données préliminaires : à citer avec l'accord des centres de traitement.</div>
   
 <div class="grid g6">
   <div class="card kpi"><div class="l">Cas confirmés</div><div class="v">9765</div><div class="s">depuis la déclaration du 15 mai 2026</div></div>
@@ -53,7 +53,7 @@
 
 
 <div class="card" style="margin-top:12px;border-left:4px solid var(--a1217)">
-  <h2>Bases partenaires — indicateurs agrégés des CTE (essai PARTNERS, exports OpenClinica)</h2>
+  <h2>Cohorte des centres de traitement — indicateurs agrégés des CTE</h2>
   <p class="sous">950 patients de 6 sites, admis du 29/06/2026 au 21/11/2026 ; <b>229 enfants de 0 à 17 ans (27,4 % des patients d'âge connu)</b>. Létalité = décès / (décès + sortis guéris), IC 95 % de Wilson. Population d'essai thérapeutique : patients admis, consentants et traités, donc moins graves que l'ensemble des cas notifiés.</p>
   <div class="grid g2">
     <div style="min-width:0;overflow-x:auto">
@@ -124,7 +124,7 @@
   
   <div class="card">
     <h2>Contre-mesures disponibles pour l'enfant</h2>
-    <table><tbody><tr><td><b>PARTNERS (MBP134, remdesivir)</b></td><td style="text-align:left;white-space:normal">admet des enfants avec consentement parental</td></tr><tr><td><b>EBO-PEP BUNDI (obeldesivir)</b></td><td style="text-align:left;white-space:normal">exclut les moins de 12 ans</td></tr><tr><td><b>TUMAINI (vaccin)</b></td><td style="text-align:left;white-space:normal">a débuté à Bunia le 23 octobre 2026</td></tr><tr><td><b>Homologation</b></td><td style="text-align:left;white-space:normal">aucun anticorps monoclonal ni vaccin homologué contre le BDBV</td></tr></tbody></table>
+    <table><tbody><tr><td><b>Essai thérapeutique (MBP134, remdesivir)</b></td><td style="text-align:left;white-space:normal">admet des enfants avec consentement parental</td></tr><tr><td><b>EBO-PEP BUNDI (obeldesivir)</b></td><td style="text-align:left;white-space:normal">exclut les moins de 12 ans</td></tr><tr><td><b>TUMAINI (vaccin)</b></td><td style="text-align:left;white-space:normal">a débuté à Bunia le 23 octobre 2026</td></tr><tr><td><b>Homologation</b></td><td style="text-align:left;white-space:normal">aucun anticorps monoclonal ni vaccin homologué contre le BDBV</td></tr></tbody></table>
     <p class="note">University of Oxford, 2026 ; OMS AFRO, 2026 ; IPPS, 2026 ; OMS, 2026. Les soins de support restent la seule intervention disponible.</p>
   </div>
 </div>
@@ -192,15 +192,15 @@ if (bpa) {
   const A = JSON.parse(bpa.textContent).filter(a=>a.age!=='0–17');
   const lab = {'0–5':'0–5 ans','6–11':'6–11 ans','12–17':'12–17 ans','18+':'Adultes'};
   new Chart(document.getElementById('bpage'), {type:'bar', data:{labels:A.map(a=>lab[a.age]), datasets:[
-    {label:'Létalité (%) — bases partenaires', data:A.map(a=>a.let), backgroundColor:A.map(a=>AGE_COUL[a.age]||'#a8a597')},
+    {label:'Létalité (%) — cohorte des centres de traitement', data:A.map(a=>a.let), backgroundColor:A.map(a=>AGE_COUL[a.age]||'#a8a597')},
     {label:'IC bas', data:A.map(a=>a.lo), type:'line', showLine:false, pointStyle:'line', pointRadius:10, borderColor:'#333'},
     {label:'IC haut', data:A.map(a=>a.hi), type:'line', showLine:false, pointStyle:'line', pointRadius:10, borderColor:'#333'}]},
-    options:{plugins:{legend:{display:false}, title:{display:true,text:'Létalité par âge dans les bases partenaires (IC 95 %)'}}, scales:{y:{min:0,max:70}}}});
+    options:{plugins:{legend:{display:false}, title:{display:true,text:'Létalité par âge — cohorte des centres de traitement (IC 95 %)'}}, scales:{y:{min:0,max:70}}}});
   const S = JSON.parse(document.getElementById('bpsemd').textContent);
   new Chart(document.getElementById('bpsem'), {type:'bar', data:{labels:S.map(s=>s.semaine), datasets:[
     {label:'Enfants', data:S.map(s=>s.enfants), backgroundColor:'#8a1c1c'},
     {label:'Adultes', data:S.map(s=>s.adultes), backgroundColor:'#c9c3b8'}]},
-    options:{plugins:{title:{display:true,text:'Admissions hebdomadaires dans les sites partenaires'}, legend:{position:'bottom'}}, scales:{x:{stacked:true}, y:{stacked:true}}}});
+    options:{plugins:{title:{display:true,text:'Admissions hebdomadaires dans les centres de traitement'}, legend:{position:'bottom'}}, scales:{x:{stacked:true}, y:{stacked:true}}}});
 }
 const sem = JSON.parse(document.getElementById('semd').textContent);
 new Chart(document.getElementById('hebdo'), {data:{labels:sem.map(s=>s.semaine), datasets:[
