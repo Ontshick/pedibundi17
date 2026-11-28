@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEDI-BUNDI 17 — Tableau de bord</title>
+<link rel="stylesheet" href="../../static/cohorte/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">PEDI-BUNDI 17
+    <small>Cohorte prospective MVE-Bundibugyo chez l'enfant de 0 à 17 ans — 17ᵉ épidémie, RDC</small>
+  </div>
+  <nav>
+    <div class="sep">Contexte</div>
+    <a href="../../contexte/index.html" class="">Épidémie — données partenaires</a>
+    <div class="sep">Cohorte</div>
+    <a href="../index.html" class="">Vue d'ensemble &amp; recrutement</a>
+    <div class="sep">Objectifs (Aims)</div>
+    <a href="../aim1-trajectoire/index.html" class="">Aim 1 · Signes Temps × Phase × Âge</a>
+    <a href="../aim2-score-48h/index.html" class="">Aim 2 · Score de complication 48 h</a>
+    <a href="index.html" class="actif">Aim 3 · Spécificité (test-négatifs)</a>
+    <a href="../aim4-letalite/index.html" class="">Aim 4 · Létalité &amp; transitions</a>
+    <a href="../aim5-survivants/index.html" class="">Aim 5 · Survivants J30 / J90</a>
+    <div class="sep">Suivi de l'étude</div>
+    <a href="../qualite/index.html" class="">Qualité des données</a>
+    
+  </nav>
+  <div class="pied">Protocole v0.1 du 23/10/2026.<br>Cellules &lt; 5 observations masquées.<br>Case vide ≠ absence.</div>
+</aside>
+<main>
+  <header class="top">
+    <div>
+      <h1>Aim 3 — Spécificité des signes précoces et définition de cas</h1>
+      <p>Schéma test-négatif : enfants confirmés vs enfants suspects à RT-PCR BDBV négative (≥ 72 h après le début), évalués avec la même fiche. Un signe est « présent dans la fenêtre » s'il est noté au moins une fois entre les jours indiqués depuis le début des symptômes. IC 95 % de Wilson (Se, Sp) et log-normal (RV+).</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+    
+    <div class="filtre">
+      <a href="../../aim3-specificite/index.html" class="">Ituri + Nord-Kivu</a>
+      <a href="index.html" class="actif">Ituri</a><a href="../../nord-kivu/aim3-specificite/index.html" class="">Nord-Kivu</a>
+    </div></div>
+  </header>
+  
+  <div class="bandeau" style="background:#eef3ee;border-color:#b9d3bd;color:#24452b"><b>Version statique publique de démonstration.</b> Les pages de la cohorte utilisent des données <b>simulées</b> ; la page Contexte reprend uniquement des chiffres déjà publiés. Aucune donnée individuelle de patient n'est incluse.</div>
+  <div class="bandeau"><b>Données simulées</b> (codes SIM-…) calibrées sur les hypothèses du protocole et les données partenaires — à remplacer par les CRF réels. Aucune conclusion clinique ne doit en être tirée.</div>
+  
+
+<div class="okbox">
+  <b>H3 — au moins trois signes observables avec RV+ ≥ 2 (borne basse &gt; 1) chez l'enfant de moins de 6 ans (J0–J5) :</b>
+  soutenue — 6 signe(s) : Altération de la conscience, Convulsions, Diarrhée, Déshydratation (signes OMS), Hoquet, Hémorragie.
+</div>
+
+<div class="card" style="margin-top:16px">
+  <h2>T6 — Sensibilité, spécificité, RV+ et RV– par fenêtre et par âge</h2>
+  <div class="tabs" data-tabs="age">
+    <button data-val="tous" class="actif">Tous âges</button><button data-val="0–5">0–5 ans</button><button data-val="6–11">6–11 ans</button><button data-val="12–17">12–17 ans</button>
+  </div>
+  
+  <div data-pane="age" data-val="tous" class="">
+    <p class="sous">240 confirmés · 240 test-négatifs</p>
+    <div class="tabs" data-tabs="f1">
+      <button data-val="J0–J2" class="actif">J0–J2 (0 signes RV+ ≥ 2)</button><button data-val="J3–J5" class="">J3–J5 (4 signes RV+ ≥ 2)</button><button data-val="J6+" class="">J6+ (10 signes RV+ ≥ 2)</button>
+    </div>
+    
+    <div data-pane="f1" data-val="J0–J2" class="scroll ">
+      <table>
+        <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr><td>Fièvre (≥ 38 °C)</td><td>94</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Asthénie</td><td>94</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Anorexie</td><td>92</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Céphalées</td><td>48</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Myalgies / arthralgies</td><td>50</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Douleurs abdominales</td><td>49</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Vomissements</td><td>93</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Diarrhée</td><td>90</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Déshydratation (signes OMS)</td><td>92</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Hémorragie</td><td>92</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Dyspnée</td><td>93</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Altération de la conscience</td><td>88</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Convulsions</td><td>90</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Hoquet</td><td>92</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+        </tbody>
+      </table>
+    </div>
+    
+    <div data-pane="f1" data-val="J3–J5" class="scroll cache">
+      <table>
+        <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr><td>Fièvre (≥ 38 °C)</td><td>223</td><td>240</td><td>91,0 %</td><td>90,4 %</td>
+            <td>91,0 % (86,6–94,1)</td><td>9,6 % (6,5–14,0)</td>
+            <td><b>1.01</b> (0,95–1,07)</td><td>0.94</td>
+            <td></td></tr>
+        
+          <tr><td>Asthénie</td><td>223</td><td>240</td><td>95,5 %</td><td>81,2 %</td>
+            <td>95,5 % (91,9–97,5)</td><td>18,8 % (14,3–24,2)</td>
+            <td><b>1.18</b> (1,1–1,26)</td><td>0.24</td>
+            <td></td></tr>
+        
+          <tr><td>Anorexie</td><td>222</td><td>240</td><td>88,3 %</td><td>76,7 %</td>
+            <td>88,3 % (83,4–91,9)</td><td>23,3 % (18,4–29,1)</td>
+            <td><b>1.15</b> (1,06–1,25)</td><td>0.5</td>
+            <td></td></tr>
+        
+          <tr><td>Céphalées</td><td>145</td><td>174</td><td>72,4 %</td><td>69,0 %</td>
+            <td>72,4 % (64,6–79,0)</td><td>31,0 % (24,6–38,3)</td>
+            <td><b>1.05</b> (0,91–1,21)</td><td>0.89</td>
+            <td></td></tr>
+        
+          <tr><td>Myalgies / arthralgies</td><td>145</td><td>174</td><td>66,9 %</td><td>63,8 %</td>
+            <td>66,9 % (58,9–74,0)</td><td>36,2 % (29,4–43,6)</td>
+            <td><b>1.05</b> (0,89–1,23)</td><td>0.91</td>
+            <td></td></tr>
+        
+          <tr><td>Douleurs abdominales</td><td>145</td><td>174</td><td>69,0 %</td><td>52,3 %</td>
+            <td>69,0 % (61,0–75,9)</td><td>47,7 % (40,4–55,1)</td>
+            <td><b>1.32</b> (1,1–1,58)</td><td>0.65</td>
+            <td></td></tr>
+        
+          <tr><td>Vomissements</td><td>221</td><td>240</td><td>83,7 %</td><td>52,9 %</td>
+            <td>83,7 % (78,3–88,0)</td><td>47,1 % (40,9–53,4)</td>
+            <td><b>1.58</b> (1,39–1,81)</td><td>0.35</td>
+            <td></td></tr>
+        
+          <tr><td>Diarrhée</td><td>222</td><td>240</td><td>85,1 %</td><td>44,2 %</td>
+            <td>85,1 % (79,9–89,2)</td><td>55,8 % (49,5–62,0)</td>
+            <td><b>1.93</b> (1,65–2,25)</td><td>0.27</td>
+            <td></td></tr>
+        
+          <tr><td>Déshydratation (signes OMS)</td><td>223</td><td>240</td><td>75,8 %</td><td>31,2 %</td>
+            <td>75,8 % (69,8–80,9)</td><td>68,8 % (62,6–74,3)</td>
+            <td><b>2.43</b> (1,98–2,97)</td><td>0.35</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Hémorragie</td><td>223</td><td>240</td><td>21,1 %</td><td>7,1 %</td>
+            <td>21,1 % (16,2–26,9)</td><td>92,9 % (89,0–95,5)</td>
+            <td><b>2.98</b> (1,76–5,02)</td><td>0.85</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Dyspnée</td><td>223</td><td>240</td><td>27,4 %</td><td>27,9 %</td>
+            <td>27,4 % (21,9–33,6)</td><td>72,1 % (66,1–77,4)</td>
+            <td><b>0.98</b> (0,73–1,32)</td><td>1.01</td>
+            <td></td></tr>
+        
+          <tr><td>Altération de la conscience</td><td>221</td><td>240</td><td>21,7 %</td><td>11,2 %</td>
+            <td>21,7 % (16,8–27,6)</td><td>88,8 % (84,1–92,2)</td>
+            <td><b>1.93</b> (1,25–2,98)</td><td>0.88</td>
+            <td></td></tr>
+        
+          <tr><td>Convulsions</td><td>223</td><td>239</td><td>9,0 %</td><td>2,9 %</td>
+            <td>9,0 % (5,9–13,4)</td><td>97,1 % (94,1–98,6)</td>
+            <td><b>3.06</b> (1,32–7,1)</td><td>0.94</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Hoquet</td><td>222</td><td>240</td><td>19,8 %</td><td>3,8 %</td>
+            <td>19,8 % (15,1–25,6)</td><td>96,2 % (93,0–98,0)</td>
+            <td><b>5.29</b> (2,64–10,57)</td><td>0.83</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+        </tbody>
+      </table>
+    </div>
+    
+    <div data-pane="f1" data-val="J6+" class="scroll cache">
+      <table>
+        <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr><td>Fièvre (≥ 38 °C)</td><td>212</td><td>90</td><td>80,7 %</td><td>42,2 %</td>
+            <td>80,7 % (74,8–85,4)</td><td>57,8 % (47,5–67,5)</td>
+            <td><b>1.91</b> (1,49–2,45)</td><td>0.33</td>
+            <td></td></tr>
+        
+          <tr><td>Asthénie</td><td>211</td><td>90</td><td>95,3 %</td><td>63,3 %</td>
+            <td>95,3 % (91,5–97,4)</td><td>36,7 % (27,4–47,0)</td>
+            <td><b>1.5</b> (1,28–1,77)</td><td>0.13</td>
+            <td></td></tr>
+        
+          <tr><td>Anorexie</td><td>212</td><td>86</td><td>95,8 %</td><td>48,8 %</td>
+            <td>95,8 % (92,1–97,8)</td><td>51,2 % (40,8–61,4)</td>
+            <td><b>1.96</b> (1,58–2,44)</td><td>0.08</td>
+            <td></td></tr>
+        
+          <tr><td>Céphalées</td><td>157</td><td>63</td><td>70,1 %</td><td>34,9 %</td>
+            <td>70,1 % (62,5–76,7)</td><td>65,1 % (52,8–75,7)</td>
+            <td><b>2.01</b> (1,41–2,85)</td><td>0.46</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Myalgies / arthralgies</td><td>157</td><td>63</td><td>77,1 %</td><td>39,7 %</td>
+            <td>77,1 % (69,9–83,0)</td><td>60,3 % (48,0–71,5)</td>
+            <td><b>1.94</b> (1,42–2,66)</td><td>0.38</td>
+            <td></td></tr>
+        
+          <tr><td>Douleurs abdominales</td><td>157</td><td>64</td><td>76,4 %</td><td>26,6 %</td>
+            <td>76,4 % (69,2–82,4)</td><td>73,4 % (61,5–82,7)</td>
+            <td><b>2.88</b> (1,9–4,36)</td><td>0.32</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Vomissements</td><td>211</td><td>90</td><td>71,6 %</td><td>18,9 %</td>
+            <td>71,6 % (65,1–77,2)</td><td>81,1 % (71,8–87,9)</td>
+            <td><b>3.79</b> (2,45–5,86)</td><td>0.35</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Diarrhée</td><td>212</td><td>90</td><td>75,9 %</td><td>16,7 %</td>
+            <td>75,9 % (69,8–81,2)</td><td>83,3 % (74,3–89,6)</td>
+            <td><b>4.56</b> (2,85–7,28)</td><td>0.29</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Déshydratation (signes OMS)</td><td>212</td><td>89</td><td>79,2 %</td><td>18,0 %</td>
+            <td>79,2 % (73,3–84,2)</td><td>82,0 % (72,8–88,6)</td>
+            <td><b>4.41</b> (2,81–6,91)</td><td>0.25</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Hémorragie</td><td>212</td><td>89</td><td>36,8 %</td><td>2,2 %</td>
+            <td>36,8 % (30,6–43,5)</td><td>97,8 % (92,2–99,4)</td>
+            <td><b>16.37</b> (4,11–65,18)</td><td>0.65</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Dyspnée</td><td>212</td><td>88</td><td>48,1 %</td><td>13,6 %</td>
+            <td>48,1 % (41,5–54,8)</td><td>86,4 % (77,7–92,0)</td>
+            <td><b>3.53</b> (2,05–6,08)</td><td>0.6</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Altération de la conscience</td><td>212</td><td>90</td><td>42,5 %</td><td>6,7 %</td>
+            <td>42,5 % (36,0–49,2)</td><td>93,3 % (86,2–96,9)</td>
+            <td><b>6.37</b> (2,89–14,01)</td><td>0.62</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Convulsions</td><td>212</td><td>88</td><td>21,7 %</td><td>0,0 %</td>
+            <td>21,7 % (16,7–27,7)</td><td>100,0 % (95,8–100,0)</td>
+            <td><b>38.19</b> (2,38–612,97)</td><td>0.78</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Hoquet</td><td>211</td><td>88</td><td>37,4 %</td><td>0,0 %</td>
+            <td>37,4 % (31,2–44,1)</td><td>100,0 % (95,8–100,0)</td>
+            <td><b>65.9</b> (4,13–1051,05)</td><td>0.63</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+        </tbody>
+      </table>
+    </div>
+    
+  </div>
+  
+  <div data-pane="age" data-val="0–5" class="cache">
+    <p class="sous">86 confirmés · 86 test-négatifs</p>
+    <div class="tabs" data-tabs="f2">
+      <button data-val="J0–J2" class="actif">J0–J2 (0 signes RV+ ≥ 2)</button><button data-val="J3–J5" class="">J3–J5 (6 signes RV+ ≥ 2)</button><button data-val="J6+" class="">J6+ (9 signes RV+ ≥ 2)</button>
+    </div>
+    
+    <div data-pane="f2" data-val="J0–J2" class="scroll ">
+      <table>
+        <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr><td>Fièvre (≥ 38 °C)</td><td>46</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Asthénie</td><td>47</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Anorexie</td><td>45</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Céphalées</td><td>4</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Myalgies / arthralgies</td><td>4</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Douleurs abdominales</td><td>4</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Vomissements</td><td>45</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Diarrhée</td><td>45</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Déshydratation (signes OMS)</td><td>47</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Hémorragie</td><td>46</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Dyspnée</td><td>46</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Altération de la conscience</td><td>44</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Convulsions</td><td>45</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Hoquet</td><td>46</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+        </tbody>
+      </table>
+    </div>
+    
+    <div data-pane="f2" data-val="J3–J5" class="scroll cache">
+      <table>
+        <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr><td>Fièvre (≥ 38 °C)</td><td>84</td><td>86</td><td>94,0 %</td><td>89,5 %</td>
+            <td>94,0 % (86,8–97,4)</td><td>10,5 % (5,6–18,7)</td>
+            <td><b>1.05</b> (0,96–1,15)</td><td>0.57</td>
+            <td></td></tr>
+        
+          <tr><td>Asthénie</td><td>84</td><td>86</td><td>98,8 %</td><td>79,1 %</td>
+            <td>98,8 % (93,6–99,8)</td><td>20,9 % (13,7–30,7)</td>
+            <td><b>1.25</b> (1,12–1,4)</td><td>0.06</td>
+            <td></td></tr>
+        
+          <tr><td>Anorexie</td><td>83</td><td>86</td><td>88,0 %</td><td>75,6 %</td>
+            <td>88,0 % (79,2–93,3)</td><td>24,4 % (16,6–34,5)</td>
+            <td><b>1.16</b> (1,01–1,34)</td><td>0.49</td>
+            <td></td></tr>
+        
+          <tr><td>Céphalées</td><td>6</td><td>20</td><td>83,3 %</td><td>75,0 %</td>
+            <td>83,3 % (43,6–97,0)</td><td>25,0 % (11,2–46,9)</td>
+            <td><b>1.11</b> (0,72–1,72)</td><td>0.67</td>
+            <td></td></tr>
+        
+          <tr><td>Myalgies / arthralgies</td><td>6</td><td>20</td><td>50,0 %</td><td>60,0 %</td>
+            <td>50,0 % (18,8–81,2)</td><td>40,0 % (21,9–61,3)</td>
+            <td><b>0.83</b> (0,35–2,0)</td><td>1.25</td>
+            <td></td></tr>
+        
+          <tr><td>Douleurs abdominales</td><td>6</td><td>20</td><td>83,3 %</td><td>70,0 %</td>
+            <td>83,3 % (43,6–97,0)</td><td>30,0 % (14,5–51,9)</td>
+            <td><b>1.19</b> (0,75–1,88)</td><td>0.56</td>
+            <td></td></tr>
+        
+          <tr><td>Vomissements</td><td>82</td><td>86</td><td>86,6 %</td><td>59,3 %</td>
+            <td>86,6 % (77,6–92,3)</td><td>40,7 % (30,9–51,3)</td>
+            <td><b>1.46</b> (1,2–1,77)</td><td>0.33</td>
+            <td></td></tr>
+        
+          <tr><td>Diarrhée</td><td>84</td><td>86</td><td>83,3 %</td><td>37,2 %</td>
+            <td>83,3 % (73,9–89,8)</td><td>62,8 % (52,2–72,3)</td>
+            <td><b>2.24</b> (1,67–3,0)</td><td>0.27</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Déshydratation (signes OMS)</td><td>84</td><td>86</td><td>88,1 %</td><td>29,1 %</td>
+            <td>88,1 % (79,5–93,4)</td><td>70,9 % (60,6–79,5)</td>
+            <td><b>3.03</b> (2,16–4,25)</td><td>0.17</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Hémorragie</td><td>84</td><td>86</td><td>29,8 %</td><td>7,0 %</td>
+            <td>29,8 % (21,0–40,2)</td><td>93,0 % (85,6–96,8)</td>
+            <td><b>4.27</b> (1,84–9,87)</td><td>0.76</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Dyspnée</td><td>84</td><td>86</td><td>41,7 %</td><td>30,2 %</td>
+            <td>41,7 % (31,7–52,3)</td><td>69,8 % (59,4–78,5)</td>
+            <td><b>1.38</b> (0,92–2,07)</td><td>0.84</td>
+            <td></td></tr>
+        
+          <tr><td>Altération de la conscience</td><td>83</td><td>86</td><td>33,7 %</td><td>9,3 %</td>
+            <td>33,7 % (24,5–44,4)</td><td>90,7 % (82,7–95,2)</td>
+            <td><b>3.63</b> (1,76–7,49)</td><td>0.73</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Convulsions</td><td>84</td><td>86</td><td>21,4 %</td><td>8,1 %</td>
+            <td>21,4 % (14,0–31,3)</td><td>91,9 % (84,1–96,0)</td>
+            <td><b>2.63</b> (1,16–5,98)</td><td>0.86</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Hoquet</td><td>84</td><td>86</td><td>33,3 %</td><td>4,7 %</td>
+            <td>33,3 % (24,2–43,9)</td><td>95,3 % (88,6–98,2)</td>
+            <td><b>7.17</b> (2,63–19,55)</td><td>0.7</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+        </tbody>
+      </table>
+    </div>
+    
+    <div data-pane="f2" data-val="J6+" class="scroll cache">
+      <table>
+        <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr><td>Fièvre (≥ 38 °C)</td><td>59</td><td>31</td><td>74,6 %</td><td>51,6 %</td>
+            <td>74,6 % (62,2–83,9)</td><td>48,4 % (32,0–65,2)</td>
+            <td><b>1.44</b> (1,0–2,1)</td><td>0.53</td>
+            <td></td></tr>
+        
+          <tr><td>Asthénie</td><td>59</td><td>31</td><td>91,5 %</td><td>74,2 %</td>
+            <td>91,5 % (81,6–96,3)</td><td>25,8 % (13,7–43,2)</td>
+            <td><b>1.23</b> (0,99–1,54)</td><td>0.33</td>
+            <td></td></tr>
+        
+          <tr><td>Anorexie</td><td>59</td><td>28</td><td>96,6 %</td><td>46,4 %</td>
+            <td>96,6 % (88,5–99,1)</td><td>53,6 % (35,8–70,5)</td>
+            <td><b>2.08</b> (1,39–3,11)</td><td>0.06</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Céphalées</td><td>4</td><td>5</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Myalgies / arthralgies</td><td>4</td><td>5</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Douleurs abdominales</td><td>4</td><td>5</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Vomissements</td><td>58</td><td>31</td><td>58,6 %</td><td>29,0 %</td>
+            <td>58,6 % (45,8–70,4)</td><td>71,0 % (53,4–83,9)</td>
+            <td><b>2.02</b> (1,12–3,65)</td><td>0.58</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Diarrhée</td><td>59</td><td>31</td><td>69,5 %</td><td>6,5 %</td>
+            <td>69,5 % (56,9–79,7)</td><td>93,5 % (79,3–98,2)</td>
+            <td><b>10.77</b> (2,79–41,59)</td><td>0.33</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Déshydratation (signes OMS)</td><td>59</td><td>31</td><td>76,3 %</td><td>19,4 %</td>
+            <td>76,3 % (64,0–85,3)</td><td>80,6 % (63,7–90,8)</td>
+            <td><b>3.94</b> (1,89–8,2)</td><td>0.29</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Hémorragie</td><td>59</td><td>31</td><td>37,3 %</td><td>3,2 %</td>
+            <td>37,3 % (26,1–50,0)</td><td>96,8 % (83,8–99,4)</td>
+            <td><b>11.56</b> (1,63–81,76)</td><td>0.65</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Dyspnée</td><td>59</td><td>30</td><td>45,8 %</td><td>16,7 %</td>
+            <td>45,8 % (33,7–58,3)</td><td>83,3 % (66,4–92,7)</td>
+            <td><b>2.75</b> (1,18–6,4)</td><td>0.65</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Altération de la conscience</td><td>59</td><td>31</td><td>50,8 %</td><td>3,2 %</td>
+            <td>50,8 % (38,4–63,2)</td><td>96,8 % (83,8–99,4)</td>
+            <td><b>15.76</b> (2,26–110,17)</td><td>0.51</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Convulsions</td><td>59</td><td>29</td><td>32,2 %</td><td>0,0 %</td>
+            <td>32,2 % (21,7–44,9)</td><td>100,0 % (88,3–100,0)</td>
+            <td><b>18.68</b> (1,17–298,88)</td><td>0.68</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Hoquet</td><td>58</td><td>31</td><td>44,8 %</td><td>0,0 %</td>
+            <td>44,8 % (32,7–57,5)</td><td>100,0 % (89,0–100,0)</td>
+            <td><b>27.79</b> (1,75–440,97)</td><td>0.55</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+        </tbody>
+      </table>
+    </div>
+    
+  </div>
+  
+  <div data-pane="age" data-val="6–11" class="cache">
+    <p class="sous">74 confirmés · 74 test-négatifs</p>
+    <div class="tabs" data-tabs="f3">
+      <button data-val="J0–J2" class="actif">J0–J2 (0 signes RV+ ≥ 2)</button><button data-val="J3–J5" class="">J3–J5 (0 signes RV+ ≥ 2)</button><button data-val="J6+" class="">J6+ (9 signes RV+ ≥ 2)</button>
+    </div>
+    
+    <div data-pane="f3" data-val="J0–J2" class="scroll ">
+      <table>
+        <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr><td>Fièvre (≥ 38 °C)</td><td>24</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Asthénie</td><td>24</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Anorexie</td><td>24</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Céphalées</td><td>23</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Myalgies / arthralgies</td><td>22</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Douleurs abdominales</td><td>23</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Vomissements</td><td>24</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Diarrhée</td><td>22</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Déshydratation (signes OMS)</td><td>22</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Hémorragie</td><td>22</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Dyspnée</td><td>24</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Altération de la conscience</td><td>22</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Convulsions</td><td>21</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Hoquet</td><td>23</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+        </tbody>
+      </table>
+    </div>
+    
+    <div data-pane="f3" data-val="J3–J5" class="scroll cache">
+      <table>
+        <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr><td>Fièvre (≥ 38 °C)</td><td>70</td><td>74</td><td>91,4 %</td><td>91,9 %</td>
+            <td>91,4 % (82,5–96,0)</td><td>8,1 % (3,8–16,6)</td>
+            <td><b>0.99</b> (0,9–1,1)</td><td>1.06</td>
+            <td></td></tr>
+        
+          <tr><td>Asthénie</td><td>70</td><td>74</td><td>95,7 %</td><td>85,1 %</td>
+            <td>95,7 % (88,1–98,5)</td><td>14,9 % (8,5–24,7)</td>
+            <td><b>1.12</b> (1,01–1,25)</td><td>0.29</td>
+            <td></td></tr>
+        
+          <tr><td>Anorexie</td><td>70</td><td>74</td><td>97,1 %</td><td>75,7 %</td>
+            <td>97,1 % (90,2–99,2)</td><td>24,3 % (16,0–35,2)</td>
+            <td><b>1.28</b> (1,12–1,47)</td><td>0.12</td>
+            <td></td></tr>
+        
+          <tr><td>Céphalées</td><td>70</td><td>74</td><td>77,1 %</td><td>70,3 %</td>
+            <td>77,1 % (66,0–85,4)</td><td>29,7 % (20,5–40,9)</td>
+            <td><b>1.1</b> (0,9–1,33)</td><td>0.77</td>
+            <td></td></tr>
+        
+          <tr><td>Myalgies / arthralgies</td><td>70</td><td>74</td><td>72,9 %</td><td>66,2 %</td>
+            <td>72,9 % (61,5–81,9)</td><td>33,8 % (24,0–45,1)</td>
+            <td><b>1.1</b> (0,89–1,37)</td><td>0.8</td>
+            <td></td></tr>
+        
+          <tr><td>Douleurs abdominales</td><td>70</td><td>74</td><td>71,4 %</td><td>48,6 %</td>
+            <td>71,4 % (59,9–80,7)</td><td>51,4 % (40,2–62,4)</td>
+            <td><b>1.47</b> (1,11–1,94)</td><td>0.56</td>
+            <td></td></tr>
+        
+          <tr><td>Vomissements</td><td>70</td><td>74</td><td>81,4 %</td><td>52,7 %</td>
+            <td>81,4 % (70,8–88,8)</td><td>47,3 % (36,3–58,5)</td>
+            <td><b>1.55</b> (1,21–1,97)</td><td>0.39</td>
+            <td></td></tr>
+        
+          <tr><td>Diarrhée</td><td>69</td><td>74</td><td>85,5 %</td><td>47,3 %</td>
+            <td>85,5 % (75,3–91,9)</td><td>52,7 % (41,5–63,7)</td>
+            <td><b>1.81</b> (1,39–2,34)</td><td>0.27</td>
+            <td></td></tr>
+        
+          <tr><td>Déshydratation (signes OMS)</td><td>70</td><td>74</td><td>70,0 %</td><td>35,1 %</td>
+            <td>70,0 % (58,5–79,5)</td><td>64,9 % (53,5–74,8)</td>
+            <td><b>1.99</b> (1,41–2,81)</td><td>0.46</td>
+            <td></td></tr>
+        
+          <tr><td>Hémorragie</td><td>70</td><td>74</td><td>15,7 %</td><td>6,8 %</td>
+            <td>15,7 % (9,0–26,0)</td><td>93,2 % (85,1–97,1)</td>
+            <td><b>2.33</b> (0,85–6,36)</td><td>0.9</td>
+            <td></td></tr>
+        
+          <tr><td>Dyspnée</td><td>70</td><td>74</td><td>17,1 %</td><td>24,3 %</td>
+            <td>17,1 % (10,1–27,6)</td><td>75,7 % (64,8–84,0)</td>
+            <td><b>0.7</b> (0,37–1,35)</td><td>1.09</td>
+            <td></td></tr>
+        
+          <tr><td>Altération de la conscience</td><td>69</td><td>74</td><td>13,0 %</td><td>14,9 %</td>
+            <td>13,0 % (7,0–23,0)</td><td>85,1 % (75,3–91,5)</td>
+            <td><b>0.88</b> (0,39–1,99)</td><td>1.02</td>
+            <td></td></tr>
+        
+          <tr><td>Convulsions</td><td>70</td><td>74</td><td>2,9 %</td><td>0,0 %</td>
+            <td>2,9 % (0,8–9,8)</td><td>100,0 % (95,1–100,0)</td>
+            <td><b>4.23</b> (0,19–92,17)</td><td>0.97</td>
+            <td></td></tr>
+        
+          <tr><td>Hoquet</td><td>69</td><td>74</td><td>11,6 %</td><td>4,1 %</td>
+            <td>11,6 % (6,0–21,2)</td><td>95,9 % (88,7–98,6)</td>
+            <td><b>2.86</b> (0,79–10,35)</td><td>0.92</td>
+            <td></td></tr>
+        
+        </tbody>
+      </table>
+    </div>
+    
+    <div data-pane="f3" data-val="J6+" class="scroll cache">
+      <table>
+        <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr><td>Fièvre (≥ 38 °C)</td><td>74</td><td>29</td><td>86,5 %</td><td>34,5 %</td>
+            <td>86,5 % (76,9–92,5)</td><td>65,5 % (47,3–80,1)</td>
+            <td><b>2.51</b> (1,51–4,18)</td><td>0.21</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Asthénie</td><td>73</td><td>29</td><td>97,3 %</td><td>58,6 %</td>
+            <td>97,3 % (90,5–99,2)</td><td>41,4 % (25,5–59,3)</td>
+            <td><b>1.66</b> (1,22–2,26)</td><td>0.07</td>
+            <td></td></tr>
+        
+          <tr><td>Anorexie</td><td>74</td><td>28</td><td>97,3 %</td><td>57,1 %</td>
+            <td>97,3 % (90,7–99,3)</td><td>42,9 % (26,5–60,9)</td>
+            <td><b>1.7</b> (1,23–2,35)</td><td>0.06</td>
+            <td></td></tr>
+        
+          <tr><td>Céphalées</td><td>74</td><td>29</td><td>68,9 %</td><td>58,6 %</td>
+            <td>68,9 % (57,7–78,3)</td><td>41,4 % (25,5–59,3)</td>
+            <td><b>1.18</b> (0,84–1,65)</td><td>0.75</td>
+            <td></td></tr>
+        
+          <tr><td>Myalgies / arthralgies</td><td>74</td><td>29</td><td>73,0 %</td><td>44,8 %</td>
+            <td>73,0 % (61,9–81,8)</td><td>55,2 % (37,5–71,6)</td>
+            <td><b>1.63</b> (1,06–2,49)</td><td>0.49</td>
+            <td></td></tr>
+        
+          <tr><td>Douleurs abdominales</td><td>74</td><td>29</td><td>78,4 %</td><td>31,0 %</td>
+            <td>78,4 % (67,7–86,2)</td><td>69,0 % (50,8–82,7)</td>
+            <td><b>2.53</b> (1,45–4,4)</td><td>0.31</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Vomissements</td><td>74</td><td>29</td><td>77,0 %</td><td>10,3 %</td>
+            <td>77,0 % (66,3–85,1)</td><td>89,7 % (73,6–96,4)</td>
+            <td><b>7.45</b> (2,53–21,9)</td><td>0.26</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Diarrhée</td><td>74</td><td>29</td><td>82,4 %</td><td>27,6 %</td>
+            <td>82,4 % (72,2–89,4)</td><td>72,4 % (54,3–85,3)</td>
+            <td><b>2.99</b> (1,64–5,44)</td><td>0.24</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Déshydratation (signes OMS)</td><td>74</td><td>29</td><td>87,8 %</td><td>10,3 %</td>
+            <td>87,8 % (78,5–93,5)</td><td>89,7 % (73,6–96,4)</td>
+            <td><b>8.49</b> (2,9–24,87)</td><td>0.14</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Hémorragie</td><td>74</td><td>28</td><td>36,5 %</td><td>0,0 %</td>
+            <td>36,5 % (26,4–47,9)</td><td>100,0 % (87,9–100,0)</td>
+            <td><b>20.43</b> (1,29–323,93)</td><td>0.64</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Dyspnée</td><td>74</td><td>29</td><td>48,6 %</td><td>17,2 %</td>
+            <td>48,6 % (37,6–59,8)</td><td>82,8 % (65,5–92,4)</td>
+            <td><b>2.82</b> (1,23–6,48)</td><td>0.62</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Altération de la conscience</td><td>74</td><td>29</td><td>37,8 %</td><td>6,9 %</td>
+            <td>37,8 % (27,6–49,2)</td><td>93,1 % (78,0–98,1)</td>
+            <td><b>5.49</b> (1,4–21,57)</td><td>0.67</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Convulsions</td><td>74</td><td>29</td><td>16,2 %</td><td>0,0 %</td>
+            <td>16,2 % (9,5–26,2)</td><td>100,0 % (88,3–100,0)</td>
+            <td><b>9.41</b> (0,57–154,09)</td><td>0.84</td>
+            <td></td></tr>
+        
+          <tr><td>Hoquet</td><td>74</td><td>28</td><td>29,7 %</td><td>0,0 %</td>
+            <td>29,7 % (20,5–40,9)</td><td>100,0 % (87,9–100,0)</td>
+            <td><b>16.65</b> (1,04–265,49)</td><td>0.7</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+        </tbody>
+      </table>
+    </div>
+    
+  </div>
+  
+  <div data-pane="age" data-val="12–17" class="cache">
+    <p class="sous">80 confirmés · 80 test-négatifs</p>
+    <div class="tabs" data-tabs="f4">
+      <button data-val="J0–J2" class="actif">J0–J2 (0 signes RV+ ≥ 2)</button><button data-val="J3–J5" class="">J3–J5 (2 signes RV+ ≥ 2)</button><button data-val="J6+" class="">J6+ (11 signes RV+ ≥ 2)</button>
+    </div>
+    
+    <div data-pane="f4" data-val="J0–J2" class="scroll ">
+      <table>
+        <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr><td>Fièvre (≥ 38 °C)</td><td>24</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Asthénie</td><td>23</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Anorexie</td><td>23</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Céphalées</td><td>21</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Myalgies / arthralgies</td><td>24</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Douleurs abdominales</td><td>22</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Vomissements</td><td>24</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Diarrhée</td><td>23</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Déshydratation (signes OMS)</td><td>23</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Hémorragie</td><td>24</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Dyspnée</td><td>23</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Altération de la conscience</td><td>22</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Convulsions</td><td>24</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Hoquet</td><td>23</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+        </tbody>
+      </table>
+    </div>
+    
+    <div data-pane="f4" data-val="J3–J5" class="scroll cache">
+      <table>
+        <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr><td>Fièvre (≥ 38 °C)</td><td>69</td><td>80</td><td>87,0 %</td><td>90,0 %</td>
+            <td>87,0 % (77,0–93,0)</td><td>10,0 % (5,2–18,5)</td>
+            <td><b>0.97</b> (0,86–1,09)</td><td>1.3</td>
+            <td></td></tr>
+        
+          <tr><td>Asthénie</td><td>69</td><td>80</td><td>91,3 %</td><td>80,0 %</td>
+            <td>91,3 % (82,3–96,0)</td><td>20,0 % (12,7–30,0)</td>
+            <td><b>1.14</b> (1,0–1,3)</td><td>0.43</td>
+            <td></td></tr>
+        
+          <tr><td>Anorexie</td><td>69</td><td>80</td><td>79,7 %</td><td>78,8 %</td>
+            <td>79,7 % (68,8–87,5)</td><td>21,2 % (13,7–31,4)</td>
+            <td><b>1.01</b> (0,86–1,19)</td><td>0.95</td>
+            <td></td></tr>
+        
+          <tr><td>Céphalées</td><td>69</td><td>80</td><td>66,7 %</td><td>66,2 %</td>
+            <td>66,7 % (54,9–76,6)</td><td>33,8 % (24,3–44,6)</td>
+            <td><b>1.01</b> (0,8–1,26)</td><td>0.99</td>
+            <td></td></tr>
+        
+          <tr><td>Myalgies / arthralgies</td><td>69</td><td>80</td><td>62,3 %</td><td>62,5 %</td>
+            <td>62,3 % (50,5–72,8)</td><td>37,5 % (27,7–48,5)</td>
+            <td><b>1.0</b> (0,78–1,28)</td><td>1.0</td>
+            <td></td></tr>
+        
+          <tr><td>Douleurs abdominales</td><td>69</td><td>80</td><td>65,2 %</td><td>51,2 %</td>
+            <td>65,2 % (53,4–75,4)</td><td>48,8 % (38,1–59,5)</td>
+            <td><b>1.27</b> (0,97–1,67)</td><td>0.71</td>
+            <td></td></tr>
+        
+          <tr><td>Vomissements</td><td>69</td><td>80</td><td>82,6 %</td><td>46,2 %</td>
+            <td>82,6 % (72,0–89,8)</td><td>53,8 % (42,9–64,3)</td>
+            <td><b>1.79</b> (1,38–2,32)</td><td>0.32</td>
+            <td></td></tr>
+        
+          <tr><td>Diarrhée</td><td>69</td><td>80</td><td>87,0 %</td><td>48,8 %</td>
+            <td>87,0 % (77,0–93,0)</td><td>51,2 % (40,5–61,9)</td>
+            <td><b>1.78</b> (1,4–2,27)</td><td>0.25</td>
+            <td></td></tr>
+        
+          <tr><td>Déshydratation (signes OMS)</td><td>69</td><td>80</td><td>66,7 %</td><td>30,0 %</td>
+            <td>66,7 % (54,9–76,6)</td><td>70,0 % (59,2–78,9)</td>
+            <td><b>2.22</b> (1,53–3,23)</td><td>0.48</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Hémorragie</td><td>69</td><td>80</td><td>15,9 %</td><td>7,5 %</td>
+            <td>15,9 % (9,1–26,3)</td><td>92,5 % (84,6–96,5)</td>
+            <td><b>2.13</b> (0,83–5,45)</td><td>0.91</td>
+            <td></td></tr>
+        
+          <tr><td>Dyspnée</td><td>69</td><td>80</td><td>20,3 %</td><td>28,7 %</td>
+            <td>20,3 % (12,5–31,2)</td><td>71,2 % (60,5–80,0)</td>
+            <td><b>0.71</b> (0,39–1,26)</td><td>1.12</td>
+            <td></td></tr>
+        
+          <tr><td>Altération de la conscience</td><td>69</td><td>80</td><td>15,9 %</td><td>10,0 %</td>
+            <td>15,9 % (9,1–26,3)</td><td>90,0 % (81,5–94,8)</td>
+            <td><b>1.59</b> (0,68–3,74)</td><td>0.93</td>
+            <td></td></tr>
+        
+          <tr><td>Convulsions</td><td>69</td><td>79</td><td>0,0 %</td><td>0,0 %</td>
+            <td>0,0 % (0,0–5,3)</td><td>100,0 % (95,4–100,0)</td>
+            <td><b>1.14</b> (0,02–56,94)</td><td>1.0</td>
+            <td></td></tr>
+        
+          <tr><td>Hoquet</td><td>69</td><td>80</td><td>11,6 %</td><td>2,5 %</td>
+            <td>11,6 % (6,0–21,2)</td><td>97,5 % (91,3–99,3)</td>
+            <td><b>4.64</b> (1,02–21,11)</td><td>0.91</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+        </tbody>
+      </table>
+    </div>
+    
+    <div data-pane="f4" data-val="J6+" class="scroll cache">
+      <table>
+        <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr><td>Fièvre (≥ 38 °C)</td><td>79</td><td>30</td><td>79,7 %</td><td>40,0 %</td>
+            <td>79,7 % (69,6–87,1)</td><td>60,0 % (42,3–75,4)</td>
+            <td><b>1.99</b> (1,27–3,13)</td><td>0.34</td>
+            <td></td></tr>
+        
+          <tr><td>Asthénie</td><td>79</td><td>30</td><td>96,2 %</td><td>56,7 %</td>
+            <td>96,2 % (89,4–98,7)</td><td>43,3 % (27,4–60,8)</td>
+            <td><b>1.7</b> (1,24–2,33)</td><td>0.09</td>
+            <td></td></tr>
+        
+          <tr><td>Anorexie</td><td>79</td><td>30</td><td>93,7 %</td><td>43,3 %</td>
+            <td>93,7 % (86,0–97,3)</td><td>56,7 % (39,2–72,6)</td>
+            <td><b>2.16</b> (1,43–3,27)</td><td>0.11</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Céphalées</td><td>79</td><td>29</td><td>70,9 %</td><td>13,8 %</td>
+            <td>70,9 % (60,1–79,7)</td><td>86,2 % (69,4–94,5)</td>
+            <td><b>5.14</b> (2,05–12,91)</td><td>0.34</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Myalgies / arthralgies</td><td>79</td><td>29</td><td>83,5 %</td><td>34,5 %</td>
+            <td>83,5 % (73,9–90,1)</td><td>65,5 % (47,3–80,1)</td>
+            <td><b>2.42</b> (1,45–4,04)</td><td>0.25</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Douleurs abdominales</td><td>79</td><td>30</td><td>75,9 %</td><td>16,7 %</td>
+            <td>75,9 % (65,5–84,0)</td><td>83,3 % (66,4–92,7)</td>
+            <td><b>4.56</b> (2,03–10,24)</td><td>0.29</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Vomissements</td><td>79</td><td>30</td><td>75,9 %</td><td>16,7 %</td>
+            <td>75,9 % (65,5–84,0)</td><td>83,3 % (66,4–92,7)</td>
+            <td><b>4.56</b> (2,03–10,24)</td><td>0.29</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Diarrhée</td><td>79</td><td>30</td><td>74,7 %</td><td>16,7 %</td>
+            <td>74,7 % (64,1–83,0)</td><td>83,3 % (66,4–92,7)</td>
+            <td><b>4.48</b> (1,99–10,08)</td><td>0.3</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Déshydratation (signes OMS)</td><td>79</td><td>29</td><td>73,4 %</td><td>24,1 %</td>
+            <td>73,4 % (62,8–81,9)</td><td>75,9 % (57,9–87,8)</td>
+            <td><b>3.04</b> (1,57–5,88)</td><td>0.35</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Hémorragie</td><td>79</td><td>30</td><td>36,7 %</td><td>3,3 %</td>
+            <td>36,7 % (26,9–47,7)</td><td>96,7 % (83,3–99,4)</td>
+            <td><b>11.01</b> (1,57–77,3)</td><td>0.65</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Dyspnée</td><td>79</td><td>29</td><td>49,4 %</td><td>6,9 %</td>
+            <td>49,4 % (38,6–60,2)</td><td>93,1 % (78,0–98,1)</td>
+            <td><b>7.16</b> (1,84–27,77)</td><td>0.54</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Altération de la conscience</td><td>79</td><td>30</td><td>40,5 %</td><td>10,0 %</td>
+            <td>40,5 % (30,4–51,5)</td><td>90,0 % (74,4–96,5)</td>
+            <td><b>4.05</b> (1,34–12,25)</td><td>0.66</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+          <tr><td>Convulsions</td><td>79</td><td>30</td><td>19,0 %</td><td>0,0 %</td>
+            <td>19,0 % (11,9–29,0)</td><td>100,0 % (88,6–100,0)</td>
+            <td><b>11.39</b> (0,7–184,77)</td><td>0.81</td>
+            <td></td></tr>
+        
+          <tr><td>Hoquet</td><td>79</td><td>29</td><td>39,2 %</td><td>0,0 %</td>
+            <td>39,2 % (29,2–50,3)</td><td>100,0 % (88,3–100,0)</td>
+            <td><b>22.76</b> (1,44–360,15)</td><td>0.61</td>
+            <td><span class="pill ok">RV+ ≥ 2</span></td></tr>
+        
+        </tbody>
+      </table>
+    </div>
+    
+  </div>
+  
+</div>
+
+<div class="card" style="margin-top:16px">
+  <h2>Prévalence précoce (J0–J2) : confirmés vs test-négatifs, tous âges</h2>
+  <canvas id="comp" height="110"></canvas>
+</div>
+<script id="precoce" type="application/json">[{"label": "Fi\u00e8vre (\u2265 38 \u00b0C)", "masque": true, "nc": 94, "nn": 0}, {"label": "Asth\u00e9nie", "masque": true, "nc": 94, "nn": 0}, {"label": "Anorexie", "masque": true, "nc": 92, "nn": 0}, {"label": "C\u00e9phal\u00e9es", "masque": true, "nc": 48, "nn": 0}, {"label": "Myalgies / arthralgies", "masque": true, "nc": 50, "nn": 0}, {"label": "Douleurs abdominales", "masque": true, "nc": 49, "nn": 0}, {"label": "Vomissements", "masque": true, "nc": 93, "nn": 0}, {"label": "Diarrh\u00e9e", "masque": true, "nc": 90, "nn": 0}, {"label": "D\u00e9shydratation (signes OMS)", "masque": true, "nc": 92, "nn": 0}, {"label": "H\u00e9morragie", "masque": true, "nc": 92, "nn": 0}, {"label": "Dyspn\u00e9e", "masque": true, "nc": 93, "nn": 0}, {"label": "Alt\u00e9ration de la conscience", "masque": true, "nc": 88, "nn": 0}, {"label": "Convulsions", "masque": true, "nc": 90, "nn": 0}, {"label": "Hoquet", "masque": true, "nc": 92, "nn": 0}]</script>
+
+</main>
+</div>
+<script>
+Chart.defaults.font.family = '"Segoe UI",system-ui,sans-serif';
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#45525c';
+const AGE_COUL = {"0–5":"#7B3FA0","6–11":"#E07A1F","12–17":"#2B7A99"};
+const PHASE_COUL = {"seche":"#E0A526","humide":"#2F7FC1","complication":"#C62828","convalescence":"#2A9D8F"};
+function onglets(groupe){
+  document.querySelectorAll('[data-tabs="'+groupe+'"] button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('[data-tabs="'+groupe+'"] button').forEach(x=>x.classList.remove('actif'));
+      b.classList.add('actif');
+      document.querySelectorAll('[data-pane="'+groupe+'"]').forEach(p=>p.classList.toggle('cache', p.dataset.val!==b.dataset.val));
+    });
+  });
+}
+</script>
+
+<script>
+onglets('age'); for (let i=1;i<=4;i++) onglets('f'+i);
+const pr = JSON.parse(document.getElementById('precoce').textContent).filter(l=>!l.masque);
+new Chart(document.getElementById('comp'), {type:'bar', data:{labels:pr.map(l=>l.label), datasets:[
+  {label:'Confirmés BDBV', data:pr.map(l=>l.prev_c), backgroundColor:'#8a1c1c'},
+  {label:'Test-négatifs', data:pr.map(l=>l.prev_n), backgroundColor:'#9aa7b0'}]},
+  options:{scales:{y:{max:100,title:{display:true,text:'% des enfants'}}}, plugins:{legend:{position:'bottom'}}}});
+</script>
+
+</body>
+</html>

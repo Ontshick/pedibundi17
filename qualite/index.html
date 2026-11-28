@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEDI-BUNDI 17 — Tableau de bord</title>
+<link rel="stylesheet" href="../static/cohorte/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">PEDI-BUNDI 17
+    <small>Cohorte prospective MVE-Bundibugyo chez l'enfant de 0 à 17 ans — 17ᵉ épidémie, RDC</small>
+  </div>
+  <nav>
+    <div class="sep">Contexte</div>
+    <a href="../contexte/index.html" class="">Épidémie — données partenaires</a>
+    <div class="sep">Cohorte</div>
+    <a href="../index.html" class="">Vue d'ensemble &amp; recrutement</a>
+    <div class="sep">Objectifs (Aims)</div>
+    <a href="../aim1-trajectoire/index.html" class="">Aim 1 · Signes Temps × Phase × Âge</a>
+    <a href="../aim2-score-48h/index.html" class="">Aim 2 · Score de complication 48 h</a>
+    <a href="../aim3-specificite/index.html" class="">Aim 3 · Spécificité (test-négatifs)</a>
+    <a href="../aim4-letalite/index.html" class="">Aim 4 · Létalité &amp; transitions</a>
+    <a href="../aim5-survivants/index.html" class="">Aim 5 · Survivants J30 / J90</a>
+    <div class="sep">Suivi de l'étude</div>
+    <a href="index.html" class="actif">Qualité des données</a>
+    
+  </nav>
+  <div class="pied">Protocole v0.1 du 23/10/2026.<br>Cellules &lt; 5 observations masquées.<br>Case vide ≠ absence.</div>
+</aside>
+<main>
+  <header class="top">
+    <div>
+      <h1>Qualité des données et pilotage du recrutement</h1>
+      <p>Tableau de bord hebdomadaire prévu en 5.12 : complétude des fiches, évaluations manquées par site, et règle d'extension pré-spécifiée (5.5.3) recalculée sur le rythme des deux dernières semaines.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+    
+    <div class="filtre">
+      <a href="index.html" class="actif">Ituri + Nord-Kivu</a>
+      <a href="../ituri/qualite/index.html" class="">Ituri</a><a href="../nord-kivu/qualite/index.html" class="">Nord-Kivu</a>
+    </div></div>
+  </header>
+  
+  <div class="bandeau" style="background:#eef3ee;border-color:#b9d3bd;color:#24452b"><b>Version statique publique de démonstration.</b> Les pages de la cohorte utilisent des données <b>simulées</b> ; la page Contexte reprend uniquement des chiffres déjà publiés. Aucune donnée individuelle de patient n'est incluse.</div>
+  <div class="bandeau"><b>Données simulées</b> (codes SIM-…) calibrées sur les hypothèses du protocole et les données partenaires — à remplacer par les CRF réels. Aucune conclusion clinique ne doit en être tirée.</div>
+  
+
+<div class="okbox">
+  <b>Règle d'extension :</b> 400 confirmés inclus en 9,9 semaines depuis l'ouverture (11/01/2027).
+  Rythme des 2 dernières semaines : 28,0 inclusions / semaine.
+  Cible de 400 atteinte.
+</div>
+
+
+<div class="grid g2" style="margin-top:16px">
+  <div class="card">
+    <h2>Cases non renseignées par signe (%)</h2>
+    <p class="sous">Toutes observations enfant-jour (confirmés et test-négatifs). Pour les signes subjectifs, la colonne « ≥ 5 ans » est la seule pertinente.</p>
+    <table><thead><tr><th>Signe</th><th>Groupe</th><th>Tous âges</th><th>≥ 5 ans</th></tr></thead>
+    <tbody><tr><td>Fièvre (≥ 38 °C)</td><td>Généraux</td>
+      <td>3.1 %</td><td>3.3 %</td></tr><tr><td>Asthénie</td><td>Généraux</td>
+      <td>2.8 %</td><td>2.8 %</td></tr><tr><td>Anorexie</td><td>Généraux</td>
+      <td>2.8 %</td><td>2.7 %</td></tr><tr><td>Céphalées</td><td>Subjectifs</td>
+      <td>26.9 %</td><td>3.2 %</td></tr><tr><td>Myalgies / arthralgies</td><td>Subjectifs</td>
+      <td>26.8 %</td><td>3.0 %</td></tr><tr><td>Douleurs abdominales</td><td>Subjectifs</td>
+      <td>26.9 %</td><td>3.2 %</td></tr><tr><td>Vomissements</td><td>Digestifs</td>
+      <td>2.8 %</td><td>2.7 %</td></tr><tr><td>Diarrhée</td><td>Digestifs</td>
+      <td>3.1 %</td><td>3.2 %</td></tr><tr><td>Déshydratation (signes OMS)</td><td>Digestifs</td>
+      <td>3.1 %</td><td>3.2 %</td></tr><tr><td>Hémorragie</td><td>Gravité</td>
+      <td>3.0 %</td><td>3.2 %</td></tr><tr><td>Dyspnée</td><td>Gravité</td>
+      <td>2.9 %</td><td>3.1 %</td></tr><tr><td>Altération de la conscience</td><td>Gravité</td>
+      <td>3.0 %</td><td>3.1 %</td></tr><tr><td>Convulsions</td><td>Gravité</td>
+      <td>3.3 %</td><td>3.3 %</td></tr><tr><td>Hoquet</td><td>Gravité</td>
+      <td>3.4 %</td><td>3.4 %</td></tr></tbody></table>
+  </div>
+  <div class="card">
+    <h2>Évaluations quotidiennes par site</h2>
+    <p class="sous">% de jours d'hospitalisation avec une évaluation ; % de fiches complètes (11 signes non subjectifs renseignés).</p>
+    <div class="scroll"><table><thead><tr><th>Site</th><th>Enfants</th><th>Évaluations</th><th>Jours d'hosp.</th><th>% évalués</th><th>% complètes</th></tr></thead>
+    <tbody><tr><td>CT Beni</td><td>67</td><td>338</td><td>419</td>
+      <td>80.7 % <span class="pill warn">bas</span></td><td>68.6 %</td></tr><tr><td>CT Bunia</td><td>51</td><td>272</td><td>327</td>
+      <td>83.2 % <span class="pill warn">bas</span></td><td>76.5 %</td></tr><tr><td>CT Butembo</td><td>6</td><td>33</td><td>41</td>
+      <td>80.5 % <span class="pill warn">bas</span></td><td>69.7 %</td></tr><tr><td>CT Katwa</td><td>21</td><td>99</td><td>122</td>
+      <td>81.1 % <span class="pill warn">bas</span></td><td>72.7 %</td></tr><tr><td>CT Mabalako</td><td>7</td><td>44</td><td>52</td>
+      <td>84.6 % <span class="pill warn">bas</span></td><td>75.0 %</td></tr><tr><td>CT Mandima</td><td>52</td><td>253</td><td>313</td>
+      <td>80.8 % <span class="pill warn">bas</span></td><td>71.1 %</td></tr><tr><td>CT Nizi</td><td>18</td><td>96</td><td>119</td>
+      <td>80.7 % <span class="pill warn">bas</span></td><td>77.1 %</td></tr><tr><td>CT Rwampara</td><td>31</td><td>123</td><td>155</td>
+      <td>79.4 % <span class="pill warn">bas</span></td><td>57.7 %</td></tr><tr><td>CTE Beni</td><td>127</td><td>802</td><td>956</td>
+      <td>83.9 % <span class="pill warn">bas</span></td><td>73.2 %</td></tr><tr><td>CTE Bunia</td><td>107</td><td>647</td><td>766</td>
+      <td>84.5 % <span class="pill warn">bas</span></td><td>73.4 %</td></tr><tr><td>CTE Butembo</td><td>18</td><td>97</td><td>118</td>
+      <td>82.2 % <span class="pill warn">bas</span></td><td>71.1 %</td></tr><tr><td>CTE Katwa</td><td>49</td><td>262</td><td>319</td>
+      <td>82.1 % <span class="pill warn">bas</span></td><td>67.2 %</td></tr><tr><td>CTE Mabalako</td><td>25</td><td>133</td><td>161</td>
+      <td>82.6 % <span class="pill warn">bas</span></td><td>68.4 %</td></tr><tr><td>CTE Mandima</td><td>126</td><td>713</td><td>863</td>
+      <td>82.6 % <span class="pill warn">bas</span></td><td>73.1 %</td></tr><tr><td>CTE Nizi</td><td>38</td><td>225</td><td>271</td>
+      <td>83.0 % <span class="pill warn">bas</span></td><td>74.2 %</td></tr><tr><td>CTE Rwampara</td><td>57</td><td>376</td><td>442</td>
+      <td>85.1 % <span class="pill warn">bas</span></td><td>65.2 %</td></tr></tbody></table></div>
+    <p class="note">Contrôles prévus hors tableau de bord : double évaluation de 10 % des enfants (κ ≥ 0,80), vérification à la source de 10 % des CRF, journal d'audit.</p>
+  </div>
+</div>
+
+</main>
+</div>
+<script>
+Chart.defaults.font.family = '"Segoe UI",system-ui,sans-serif';
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#45525c';
+const AGE_COUL = {"0–5":"#7B3FA0","6–11":"#E07A1F","12–17":"#2B7A99"};
+const PHASE_COUL = {"seche":"#E0A526","humide":"#2F7FC1","complication":"#C62828","convalescence":"#2A9D8F"};
+function onglets(groupe){
+  document.querySelectorAll('[data-tabs="'+groupe+'"] button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('[data-tabs="'+groupe+'"] button').forEach(x=>x.classList.remove('actif'));
+      b.classList.add('actif');
+      document.querySelectorAll('[data-pane="'+groupe+'"]').forEach(p=>p.classList.toggle('cache', p.dataset.val!==b.dataset.val));
+    });
+  });
+}
+</script>
+
+</body>
+</html>

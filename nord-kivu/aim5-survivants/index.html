@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEDI-BUNDI 17 — Tableau de bord</title>
+<link rel="stylesheet" href="../../static/cohorte/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">PEDI-BUNDI 17
+    <small>Cohorte prospective MVE-Bundibugyo chez l'enfant de 0 à 17 ans — 17ᵉ épidémie, RDC</small>
+  </div>
+  <nav>
+    <div class="sep">Contexte</div>
+    <a href="../../contexte/index.html" class="">Épidémie — données partenaires</a>
+    <div class="sep">Cohorte</div>
+    <a href="../index.html" class="">Vue d'ensemble &amp; recrutement</a>
+    <div class="sep">Objectifs (Aims)</div>
+    <a href="../aim1-trajectoire/index.html" class="">Aim 1 · Signes Temps × Phase × Âge</a>
+    <a href="../aim2-score-48h/index.html" class="">Aim 2 · Score de complication 48 h</a>
+    <a href="../aim3-specificite/index.html" class="">Aim 3 · Spécificité (test-négatifs)</a>
+    <a href="../aim4-letalite/index.html" class="">Aim 4 · Létalité &amp; transitions</a>
+    <a href="index.html" class="actif">Aim 5 · Survivants J30 / J90</a>
+    <div class="sep">Suivi de l'étude</div>
+    <a href="../qualite/index.html" class="">Qualité des données</a>
+    
+  </nav>
+  <div class="pied">Protocole v0.1 du 23/10/2026.<br>Cellules &lt; 5 observations masquées.<br>Case vide ≠ absence.</div>
+</aside>
+<main>
+  <header class="top">
+    <div>
+      <h1>Aim 5 — Devenir des enfants survivants à J30 et J90</h1>
+      <p>Visites J30 (± 7 j) et J90 (± 14 j) après la sortie : état nutritionnel, séquelles, développement, situation familiale et orientations vers la nutrition, la protection de l'enfant et le soutien psychosocial. Proportions parmi les visites réalisées (IC 95 % de Wilson).</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+    
+    <div class="filtre">
+      <a href="../../aim5-survivants/index.html" class="">Ituri + Nord-Kivu</a>
+      <a href="../../ituri/aim5-survivants/index.html" class="">Ituri</a><a href="index.html" class="actif">Nord-Kivu</a>
+    </div></div>
+  </header>
+  
+  <div class="bandeau" style="background:#eef3ee;border-color:#b9d3bd;color:#24452b"><b>Version statique publique de démonstration.</b> Les pages de la cohorte utilisent des données <b>simulées</b> ; la page Contexte reprend uniquement des chiffres déjà publiés. Aucune donnée individuelle de patient n'est incluse.</div>
+  <div class="bandeau"><b>Données simulées</b> (codes SIM-…) calibrées sur les hypothèses du protocole et les données partenaires — à remplacer par les CRF réels. Aucune conclusion clinique ne doit en être tirée.</div>
+  
+<div class="grid g4">
+  <div class="card kpi"><div class="l">Survivants sortis guéris</div><div class="v">79</div><div class="s">attendus ≈ 240 sur 400</div></div>
+  
+  <div class="card kpi"><div class="l">Visites J30 réalisées</div><div class="v">71<span style="font-size:15px;color:var(--muted)"> / 79</span></div>
+    <div class="s">8 perdus de vue (10.1 %) — cible ≤ 15 %
+      </div></div>
+  
+  <div class="card kpi"><div class="l">Visites J90 réalisées</div><div class="v">66<span style="font-size:15px;color:var(--muted)"> / 79</span></div>
+    <div class="s">13 perdus de vue (16.5 %) — cible ≤ 15 %
+      <span class="pill ko">au-dessus</span></div></div>
+  
+  <div class="card kpi"><div class="l">Statut familial à la sortie</div>
+    <div class="s" style="font-size:12.5px">Accompagné d&#x27;un parent : <b>60</b><br>Séparé / non accompagné : <b>6</b><br>Orphelin d&#x27;un parent : <b>9</b><br>Orphelin des deux parents / tuteurs : <b>4</b><br></div></div>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <h2>Évolution J30 → J90 (tous âges)</h2>
+  <canvas id="evol" height="100"></canvas>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <h2>T8 — Devenir des survivants par âge</h2>
+  <div class="tabs" data-tabs="v"><button data-val="J30" class="actif">J30</button><button data-val="J90">J90</button></div>
+  
+  <div data-pane="v" data-val="J30" class="">
+    <table>
+      <thead><tr><th>Indicateur</th><th>Tous âges</th><th>0–5 ans</th><th>6–11 ans</th><th>12–17 ans</th></tr></thead>
+      <tbody><tr><td>Malnutrition aiguë</td>
+        <td><b>21.1 %</b> <small>(13.2–32.0, n=71)</small></td>
+        <td>27.8 % <small>(n=18)</small></td><td>16.7 % <small>(n=24)</small></td><td>20.7 % <small>(n=29)</small></td>
+      </tr><tr><td>Séquelle ophtalmologique</td>
+        <td><b>11.3 %</b> <small>(5.8–20.7, n=71)</small></td>
+        <td>0.0 % <small>(n=18)</small></td><td>29.2 % <small>(n=24)</small></td><td>3.4 % <small>(n=29)</small></td>
+      </tr><tr><td>Séquelle auditive</td>
+        <td><b>5.6 %</b> <small>(2.2–13.6, n=71)</small></td>
+        <td>5.6 % <small>(n=18)</small></td><td>4.2 % <small>(n=24)</small></td><td>6.9 % <small>(n=29)</small></td>
+      </tr><tr><td>Séquelle neurologique</td>
+        <td><b>8.5 %</b> <small>(3.9–17.2, n=71)</small></td>
+        <td>11.1 % <small>(n=18)</small></td><td>8.3 % <small>(n=24)</small></td><td>6.9 % <small>(n=29)</small></td>
+      </tr><tr><td>Séquelle articulaire</td>
+        <td><b>15.5 %</b> <small>(8.9–25.7, n=71)</small></td>
+        <td>11.1 % <small>(n=18)</small></td><td>12.5 % <small>(n=24)</small></td><td>20.7 % <small>(n=29)</small></td>
+      </tr><tr><td>Retard de développement</td>
+        <td><b>16.7 %</b> <small>(5.8–39.2, n=18)</small></td>
+        <td>16.7 % <small>(n=18)</small></td><td>— <small>(n=0)</small></td><td>— <small>(n=0)</small></td>
+      </tr><tr><td>Orienté vers la nutrition</td>
+        <td><b>21.1 %</b> <small>(13.2–32.0, n=71)</small></td>
+        <td>27.8 % <small>(n=18)</small></td><td>16.7 % <small>(n=24)</small></td><td>20.7 % <small>(n=29)</small></td>
+      </tr><tr><td>Orienté vers la protection de l&#x27;enfant</td>
+        <td><b>25.4 %</b> <small>(16.7–36.6, n=71)</small></td>
+        <td>27.8 % <small>(n=18)</small></td><td>20.8 % <small>(n=24)</small></td><td>27.6 % <small>(n=29)</small></td>
+      </tr><tr><td>Orienté vers le soutien psychosocial</td>
+        <td><b>35.2 %</b> <small>(25.1–46.8, n=71)</small></td>
+        <td>33.3 % <small>(n=18)</small></td><td>29.2 % <small>(n=24)</small></td><td>41.4 % <small>(n=29)</small></td>
+      </tr><tr><td>Décès après la sortie</td>
+        <td><b>—</b> <small>(—–—, n=0)</small></td>
+        <td>— <small>(n=0)</small></td><td>— <small>(n=0)</small></td><td>— <small>(n=0)</small></td>
+      </tr></tbody>
+    </table>
+    <p class="note">Situation familiale à J30 : Accompagné d&#x27;un parent 53 · Séparé / non accompagné 5 · Orphelin d&#x27;un parent 9 · Orphelin des deux parents / tuteurs 4</p>
+  </div>
+  
+  <div data-pane="v" data-val="J90" class="cache">
+    <table>
+      <thead><tr><th>Indicateur</th><th>Tous âges</th><th>0–5 ans</th><th>6–11 ans</th><th>12–17 ans</th></tr></thead>
+      <tbody><tr><td>Malnutrition aiguë</td>
+        <td><b>12.1 %</b> <small>(6.3–22.1, n=66)</small></td>
+        <td>22.2 % <small>(n=18)</small></td><td>4.5 % <small>(n=22)</small></td><td>11.5 % <small>(n=26)</small></td>
+      </tr><tr><td>Séquelle ophtalmologique</td>
+        <td><b>13.6 %</b> <small>(7.3–23.9, n=66)</small></td>
+        <td>22.2 % <small>(n=18)</small></td><td>18.2 % <small>(n=22)</small></td><td>3.8 % <small>(n=26)</small></td>
+      </tr><tr><td>Séquelle auditive</td>
+        <td><b>1.5 %</b> <small>(0.3–8.1, n=66)</small></td>
+        <td>0.0 % <small>(n=18)</small></td><td>0.0 % <small>(n=22)</small></td><td>3.8 % <small>(n=26)</small></td>
+      </tr><tr><td>Séquelle neurologique</td>
+        <td><b>10.6 %</b> <small>(5.2–20.3, n=66)</small></td>
+        <td>11.1 % <small>(n=18)</small></td><td>9.1 % <small>(n=22)</small></td><td>11.5 % <small>(n=26)</small></td>
+      </tr><tr><td>Séquelle articulaire</td>
+        <td><b>15.2 %</b> <small>(8.4–25.7, n=66)</small></td>
+        <td>16.7 % <small>(n=18)</small></td><td>18.2 % <small>(n=22)</small></td><td>11.5 % <small>(n=26)</small></td>
+      </tr><tr><td>Retard de développement</td>
+        <td><b>5.6 %</b> <small>(1.0–25.8, n=18)</small></td>
+        <td>5.6 % <small>(n=18)</small></td><td>— <small>(n=0)</small></td><td>— <small>(n=0)</small></td>
+      </tr><tr><td>Orienté vers la nutrition</td>
+        <td><b>12.1 %</b> <small>(6.3–22.1, n=66)</small></td>
+        <td>22.2 % <small>(n=18)</small></td><td>4.5 % <small>(n=22)</small></td><td>11.5 % <small>(n=26)</small></td>
+      </tr><tr><td>Orienté vers la protection de l&#x27;enfant</td>
+        <td><b>25.8 %</b> <small>(16.7–37.4, n=66)</small></td>
+        <td>22.2 % <small>(n=18)</small></td><td>22.7 % <small>(n=22)</small></td><td>30.8 % <small>(n=26)</small></td>
+      </tr><tr><td>Orienté vers le soutien psychosocial</td>
+        <td><b>39.4 %</b> <small>(28.5–51.5, n=66)</small></td>
+        <td>38.9 % <small>(n=18)</small></td><td>45.5 % <small>(n=22)</small></td><td>34.6 % <small>(n=26)</small></td>
+      </tr><tr><td>Décès après la sortie</td>
+        <td><b>—</b> <small>(—–—, n=0)</small></td>
+        <td>— <small>(n=0)</small></td><td>— <small>(n=0)</small></td><td>— <small>(n=0)</small></td>
+      </tr></tbody>
+    </table>
+    <p class="note">Situation familiale à J90 : Accompagné d&#x27;un parent 49 · Séparé / non accompagné 4 · Orphelin d&#x27;un parent 9 · Orphelin des deux parents / tuteurs 4</p>
+  </div>
+  
+</div>
+<script id="vis" type="application/json">{"J30": {"attendues": 79, "faites": 71, "pdv": 8, "pdv_pct": 10.1, "ind": [{"label": "Malnutrition aigu\u00eb", "tous": {"p": 21.1, "lo": 13.2, "hi": 32.0, "n": 71}, "0\u20135": {"p": 27.8, "lo": 12.5, "hi": 50.9, "n": 18}, "6\u201311": {"p": 16.7, "lo": 6.7, "hi": 35.9, "n": 24}, "12\u201317": {"p": 20.7, "lo": 9.8, "hi": 38.4, "n": 29}}, {"label": "S\u00e9quelle ophtalmologique", "tous": {"p": 11.3, "lo": 5.8, "hi": 20.7, "n": 71}, "0\u20135": {"p": 0.0, "lo": 0.0, "hi": 17.6, "n": 18}, "6\u201311": {"p": 29.2, "lo": 14.9, "hi": 49.2, "n": 24}, "12\u201317": {"p": 3.4, "lo": 0.6, "hi": 17.2, "n": 29}}, {"label": "S\u00e9quelle auditive", "tous": {"p": 5.6, "lo": 2.2, "hi": 13.6, "n": 71}, "0\u20135": {"p": 5.6, "lo": 1.0, "hi": 25.8, "n": 18}, "6\u201311": {"p": 4.2, "lo": 0.7, "hi": 20.2, "n": 24}, "12\u201317": {"p": 6.9, "lo": 1.9, "hi": 22.0, "n": 29}}, {"label": "S\u00e9quelle neurologique", "tous": {"p": 8.5, "lo": 3.9, "hi": 17.2, "n": 71}, "0\u20135": {"p": 11.1, "lo": 3.1, "hi": 32.8, "n": 18}, "6\u201311": {"p": 8.3, "lo": 2.3, "hi": 25.8, "n": 24}, "12\u201317": {"p": 6.9, "lo": 1.9, "hi": 22.0, "n": 29}}, {"label": "S\u00e9quelle articulaire", "tous": {"p": 15.5, "lo": 8.9, "hi": 25.7, "n": 71}, "0\u20135": {"p": 11.1, "lo": 3.1, "hi": 32.8, "n": 18}, "6\u201311": {"p": 12.5, "lo": 4.3, "hi": 31.0, "n": 24}, "12\u201317": {"p": 20.7, "lo": 9.8, "hi": 38.4, "n": 29}}, {"label": "Retard de d\u00e9veloppement", "tous": {"p": 16.7, "lo": 5.8, "hi": 39.2, "n": 18}, "0\u20135": {"p": 16.7, "lo": 5.8, "hi": 39.2, "n": 18}, "6\u201311": {"p": null, "lo": null, "hi": null, "n": 0}, "12\u201317": {"p": null, "lo": null, "hi": null, "n": 0}}, {"label": "Orient\u00e9 vers la nutrition", "tous": {"p": 21.1, "lo": 13.2, "hi": 32.0, "n": 71}, "0\u20135": {"p": 27.8, "lo": 12.5, "hi": 50.9, "n": 18}, "6\u201311": {"p": 16.7, "lo": 6.7, "hi": 35.9, "n": 24}, "12\u201317": {"p": 20.7, "lo": 9.8, "hi": 38.4, "n": 29}}, {"label": "Orient\u00e9 vers la protection de l'enfant", "tous": {"p": 25.4, "lo": 16.7, "hi": 36.6, "n": 71}, "0\u20135": {"p": 27.8, "lo": 12.5, "hi": 50.9, "n": 18}, "6\u201311": {"p": 20.8, "lo": 9.2, "hi": 40.5, "n": 24}, "12\u201317": {"p": 27.6, "lo": 14.7, "hi": 45.7, "n": 29}}, {"label": "Orient\u00e9 vers le soutien psychosocial", "tous": {"p": 35.2, "lo": 25.1, "hi": 46.8, "n": 71}, "0\u20135": {"p": 33.3, "lo": 16.3, "hi": 56.3, "n": 18}, "6\u201311": {"p": 29.2, "lo": 14.9, "hi": 49.2, "n": 24}, "12\u201317": {"p": 41.4, "lo": 25.5, "hi": 59.3, "n": 29}}, {"label": "D\u00e9c\u00e8s apr\u00e8s la sortie", "tous": {"p": null, "lo": null, "hi": null, "n": 0}, "0\u20135": {"p": null, "lo": null, "hi": null, "n": 0}, "6\u201311": {"p": null, "lo": null, "hi": null, "n": 0}, "12\u201317": {"p": null, "lo": null, "hi": null, "n": 0}}], "famille": [["Accompagn\u00e9 d'un parent", 53], ["S\u00e9par\u00e9 / non accompagn\u00e9", 5], ["Orphelin d'un parent", 9], ["Orphelin des deux parents / tuteurs", 4]]}, "J90": {"attendues": 79, "faites": 66, "pdv": 13, "pdv_pct": 16.5, "ind": [{"label": "Malnutrition aigu\u00eb", "tous": {"p": 12.1, "lo": 6.3, "hi": 22.1, "n": 66}, "0\u20135": {"p": 22.2, "lo": 9.0, "hi": 45.2, "n": 18}, "6\u201311": {"p": 4.5, "lo": 0.8, "hi": 21.8, "n": 22}, "12\u201317": {"p": 11.5, "lo": 4.0, "hi": 29.0, "n": 26}}, {"label": "S\u00e9quelle ophtalmologique", "tous": {"p": 13.6, "lo": 7.3, "hi": 23.9, "n": 66}, "0\u20135": {"p": 22.2, "lo": 9.0, "hi": 45.2, "n": 18}, "6\u201311": {"p": 18.2, "lo": 7.3, "hi": 38.5, "n": 22}, "12\u201317": {"p": 3.8, "lo": 0.7, "hi": 18.9, "n": 26}}, {"label": "S\u00e9quelle auditive", "tous": {"p": 1.5, "lo": 0.3, "hi": 8.1, "n": 66}, "0\u20135": {"p": 0.0, "lo": 0.0, "hi": 17.6, "n": 18}, "6\u201311": {"p": 0.0, "lo": 0.0, "hi": 14.9, "n": 22}, "12\u201317": {"p": 3.8, "lo": 0.7, "hi": 18.9, "n": 26}}, {"label": "S\u00e9quelle neurologique", "tous": {"p": 10.6, "lo": 5.2, "hi": 20.3, "n": 66}, "0\u20135": {"p": 11.1, "lo": 3.1, "hi": 32.8, "n": 18}, "6\u201311": {"p": 9.1, "lo": 2.5, "hi": 27.8, "n": 22}, "12\u201317": {"p": 11.5, "lo": 4.0, "hi": 29.0, "n": 26}}, {"label": "S\u00e9quelle articulaire", "tous": {"p": 15.2, "lo": 8.4, "hi": 25.7, "n": 66}, "0\u20135": {"p": 16.7, "lo": 5.8, "hi": 39.2, "n": 18}, "6\u201311": {"p": 18.2, "lo": 7.3, "hi": 38.5, "n": 22}, "12\u201317": {"p": 11.5, "lo": 4.0, "hi": 29.0, "n": 26}}, {"label": "Retard de d\u00e9veloppement", "tous": {"p": 5.6, "lo": 1.0, "hi": 25.8, "n": 18}, "0\u20135": {"p": 5.6, "lo": 1.0, "hi": 25.8, "n": 18}, "6\u201311": {"p": null, "lo": null, "hi": null, "n": 0}, "12\u201317": {"p": null, "lo": null, "hi": null, "n": 0}}, {"label": "Orient\u00e9 vers la nutrition", "tous": {"p": 12.1, "lo": 6.3, "hi": 22.1, "n": 66}, "0\u20135": {"p": 22.2, "lo": 9.0, "hi": 45.2, "n": 18}, "6\u201311": {"p": 4.5, "lo": 0.8, "hi": 21.8, "n": 22}, "12\u201317": {"p": 11.5, "lo": 4.0, "hi": 29.0, "n": 26}}, {"label": "Orient\u00e9 vers la protection de l'enfant", "tous": {"p": 25.8, "lo": 16.7, "hi": 37.4, "n": 66}, "0\u20135": {"p": 22.2, "lo": 9.0, "hi": 45.2, "n": 18}, "6\u201311": {"p": 22.7, "lo": 10.1, "hi": 43.4, "n": 22}, "12\u201317": {"p": 30.8, "lo": 16.5, "hi": 50.0, "n": 26}}, {"label": "Orient\u00e9 vers le soutien psychosocial", "tous": {"p": 39.4, "lo": 28.5, "hi": 51.5, "n": 66}, "0\u20135": {"p": 38.9, "lo": 20.3, "hi": 61.4, "n": 18}, "6\u201311": {"p": 45.5, "lo": 26.9, "hi": 65.3, "n": 22}, "12\u201317": {"p": 34.6, "lo": 19.4, "hi": 53.8, "n": 26}}, {"label": "D\u00e9c\u00e8s apr\u00e8s la sortie", "tous": {"p": null, "lo": null, "hi": null, "n": 0}, "0\u20135": {"p": null, "lo": null, "hi": null, "n": 0}, "6\u201311": {"p": null, "lo": null, "hi": null, "n": 0}, "12\u201317": {"p": null, "lo": null, "hi": null, "n": 0}}], "famille": [["Accompagn\u00e9 d'un parent", 49], ["S\u00e9par\u00e9 / non accompagn\u00e9", 4], ["Orphelin d'un parent", 9], ["Orphelin des deux parents / tuteurs", 4]]}}</script>
+
+</main>
+</div>
+<script>
+Chart.defaults.font.family = '"Segoe UI",system-ui,sans-serif';
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#45525c';
+const AGE_COUL = {"0–5":"#7B3FA0","6–11":"#E07A1F","12–17":"#2B7A99"};
+const PHASE_COUL = {"seche":"#E0A526","humide":"#2F7FC1","complication":"#C62828","convalescence":"#2A9D8F"};
+function onglets(groupe){
+  document.querySelectorAll('[data-tabs="'+groupe+'"] button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('[data-tabs="'+groupe+'"] button').forEach(x=>x.classList.remove('actif'));
+      b.classList.add('actif');
+      document.querySelectorAll('[data-pane="'+groupe+'"]').forEach(p=>p.classList.toggle('cache', p.dataset.val!==b.dataset.val));
+    });
+  });
+}
+</script>
+
+<script>
+onglets('v');
+const vis = JSON.parse(document.getElementById('vis').textContent);
+const lab = vis.J30.ind.map(r=>r.label);
+new Chart(document.getElementById('evol'), {type:'bar', data:{labels:lab, datasets:[
+  {label:'J30', data:vis.J30.ind.map(r=>r.tous.p), backgroundColor:'#E07A1F'},
+  {label:'J90', data:vis.J90.ind.map(r=>r.tous.p), backgroundColor:'#2A9D8F'}]},
+  options:{scales:{y:{beginAtZero:true,title:{display:true,text:'% des survivants évalués'}}}, plugins:{legend:{position:'bottom'}}}});
+</script>
+
+</body>
+</html>

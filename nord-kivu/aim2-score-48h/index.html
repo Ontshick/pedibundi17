@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEDI-BUNDI 17 — Tableau de bord</title>
+<link rel="stylesheet" href="../../static/cohorte/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">PEDI-BUNDI 17
+    <small>Cohorte prospective MVE-Bundibugyo chez l'enfant de 0 à 17 ans — 17ᵉ épidémie, RDC</small>
+  </div>
+  <nav>
+    <div class="sep">Contexte</div>
+    <a href="../../contexte/index.html" class="">Épidémie — données partenaires</a>
+    <div class="sep">Cohorte</div>
+    <a href="../index.html" class="">Vue d'ensemble &amp; recrutement</a>
+    <div class="sep">Objectifs (Aims)</div>
+    <a href="../aim1-trajectoire/index.html" class="">Aim 1 · Signes Temps × Phase × Âge</a>
+    <a href="index.html" class="actif">Aim 2 · Score de complication 48 h</a>
+    <a href="../aim3-specificite/index.html" class="">Aim 3 · Spécificité (test-négatifs)</a>
+    <a href="../aim4-letalite/index.html" class="">Aim 4 · Létalité &amp; transitions</a>
+    <a href="../aim5-survivants/index.html" class="">Aim 5 · Survivants J30 / J90</a>
+    <div class="sep">Suivi de l'étude</div>
+    <a href="../qualite/index.html" class="">Qualité des données</a>
+    
+  </nav>
+  <div class="pied">Protocole v0.1 du 23/10/2026.<br>Cellules &lt; 5 observations masquées.<br>Case vide ≠ absence.</div>
+</aside>
+<main>
+  <header class="top">
+    <div>
+      <h1>Aim 2 — Score dynamique de complication à 48 heures</h1>
+      <p>Observations à risque : enfant confirmé en phase sèche ou humide au jour t. Événement : entrée en phase de complication à t+1 ou t+2 (un décès dans les 48 h sans évaluation est compté comme événement). Régression logistique pénalisée (ridge), 15 paramètres pré-spécifiés, validation croisée interne–externe Ituri / Nord-Kivu et validation temporelle.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+    
+    <div class="filtre">
+      <a href="../../aim2-score-48h/index.html" class="">Ituri + Nord-Kivu</a>
+      <a href="../../ituri/aim2-score-48h/index.html" class="">Ituri</a><a href="index.html" class="actif">Nord-Kivu</a>
+    </div></div>
+  </header>
+  
+  <div class="bandeau" style="background:#eef3ee;border-color:#b9d3bd;color:#24452b"><b>Version statique publique de démonstration.</b> Les pages de la cohorte utilisent des données <b>simulées</b> ; la page Contexte reprend uniquement des chiffres déjà publiés. Aucune donnée individuelle de patient n'est incluse.</div>
+  <div class="bandeau"><b>Données simulées</b> (codes SIM-…) calibrées sur les hypothèses du protocole et les données partenaires — à remplacer par les CRF réels. Aucune conclusion clinique ne doit en être tirée.</div>
+  
+
+
+<div class="grid g4">
+  <div class="card kpi"><div class="l">Observations à risque</div><div class="v">678</div><div class="s">cible du protocole : 2 400</div></div>
+  <div class="card kpi"><div class="l">Événements (complication à 48 h)</div><div class="v">151</div><div class="s">minimum de Riley : 209 · prévalence 22,3 %</div></div>
+  <div class="card kpi"><div class="l">Paramètres candidats</div><div class="v">15</div><div class="s">11 signes/groupes + âge (2) + jour + Ct</div></div>
+  <div class="card kpi"><div class="l">AUC apparente</div><div class="v">0,766</div><div class="s">H2 : AUC validée ≥ 0,70 et pente 0,8–1,2</div></div>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <h2>Performance — T5</h2>
+  <p class="sous">Chaque pli est évalué sur des données non utilisées pour ajuster le modèle.</p>
+  <table>
+    <thead><tr><th>Évaluation</th><th>Observations</th><th>Événements</th><th>AUC (IC 95 %)</th><th>O/E</th><th>Intercept de calibration</th><th>Pente de calibration</th><th>Brier</th><th>H2</th></tr></thead>
+    <tbody>
+    <tr><td>Temporelle (admissions ≥ 12/02/2027)</td><td>279</td><td>57</td><td><b>0,743</b> (0,664–0,821)</td><td>0,91</td><td>-0,34</td><td>0,8</td><td>0,147</td>
+<td><span class="pill ok">atteint</span></td></tr>
+
+    <tr><td>Apparente (développement, toutes provinces)</td><td>678</td><td>151</td><td><b>0,766</b> (0,719–0,813)</td><td>1,0</td><td>0,03</td><td>1,03</td><td>0,148</td>
+<td><span class="pill ok">atteint</span></td></tr>
+
+    </tbody>
+  </table>
+</div>
+
+<div class="grid g2" style="margin-top:16px">
+  <div class="card"><h2>F5 — Courbes ROC</h2><p class="sous">Plis de validation et performance apparente.</p><canvas id="roc" height="220"></canvas></div>
+  <div class="card"><h2>F5 — Calibration par déciles de risque prédit</h2><p class="sous">La diagonale correspond à une calibration parfaite.</p><canvas id="calib" height="220"></canvas></div>
+</div>
+
+<div class="grid g2" style="margin-top:16px">
+  <div class="card">
+    <h2>Coefficients du modèle (toutes provinces) et score simplifié</h2>
+    <p class="sous">Points = arrondi(2 × β) pour les coefficients positifs : base d'un score imprimable sur la fiche de suivi.</p>
+    <table><thead><tr><th>Prédicteur</th><th>β</th><th>OR ajusté</th><th>Points</th></tr></thead>
+    <tbody><tr><td>Intercept</td><td>-3,45</td><td>0,03</td><td>—</td></tr><tr><td>Fièvre (≥ 38 °C)</td><td>0,029</td><td>1,03</td><td>0</td></tr><tr><td>Asthénie</td><td>0,731</td><td>2,08</td><td>1</td></tr><tr><td>Anorexie</td><td>0,203</td><td>1,23</td><td>0</td></tr><tr><td>Symptômes subjectifs (groupés)</td><td>-0,13</td><td>0,88</td><td>0</td></tr><tr><td>Vomissements</td><td>0,223</td><td>1,25</td><td>0</td></tr><tr><td>Diarrhée</td><td>1,419</td><td>4,13</td><td>3</td></tr><tr><td>Déshydratation (signes OMS)</td><td>0,345</td><td>1,41</td><td>1</td></tr><tr><td>Hémorragie</td><td>0,618</td><td>1,85</td><td>1</td></tr><tr><td>Dyspnée</td><td>0,531</td><td>1,7</td><td>1</td></tr><tr><td>Altération de la conscience</td><td>-0,711</td><td>0,49</td><td>0</td></tr><tr><td>Hoquet</td><td>0,023</td><td>1,02</td><td>0</td></tr><tr><td>Âge 0–5 ans (vs 12–17)</td><td>0,88</td><td>2,41</td><td>2</td></tr><tr><td>Âge 6–11 ans (vs 12–17)</td><td>-0,265</td><td>0,77</td><td>0</td></tr><tr><td>Jour de maladie (par 3 j)</td><td>0,444</td><td>1,56</td><td>1</td></tr><tr><td>Ct (par 5 cycles)</td><td>-0,238</td><td>0,79</td><td>0</td></tr></tbody></table>
+  </div>
+  <div class="card">
+    <h2>Association univariée des signes au jour t avec la complication à 48 h</h2>
+    <p class="sous">OR bruts (IC 95 % de Woolf) ; ne tiennent pas compte de la corrélation intra-enfant.</p>
+    <table><thead><tr><th>Signe au jour t</th><th>Risque si présent</th><th>si absent</th><th>OR</th><th>IC 95 %</th></tr></thead>
+    <tbody><tr><td>Diarrhée</td><td>32.6 %</td><td>8.6 %</td><td><b>5,18</b></td><td>3,26 – 8,21</td></tr><tr><td>Asthénie</td><td>26.7 %</td><td>12.8 %</td><td><b>2,48</b></td><td>1,58 – 3,87</td></tr><tr><td>Déshydratation (signes OMS)</td><td>31.5 %</td><td>16.9 %</td><td><b>2,26</b></td><td>1,57 – 3,27</td></tr><tr><td>Hémorragie</td><td>36.8 %</td><td>21.4 %</td><td><b>2,14</b></td><td>1,08 – 4,25</td></tr><tr><td>Dyspnée</td><td>36.8 %</td><td>21.4 %</td><td><b>2,14</b></td><td>1,08 – 4,25</td></tr><tr><td>Vomissements</td><td>28.3 %</td><td>15.7 %</td><td><b>2,12</b></td><td>1,45 – 3,1</td></tr><tr><td>Hoquet</td><td>30.4 %</td><td>21.7 %</td><td><b>1,58</b></td><td>0,82 – 3,05</td></tr><tr><td>Anorexie</td><td>24.7 %</td><td>17.8 %</td><td><b>1,51</b></td><td>1,02 – 2,24</td></tr><tr><td>Fièvre (≥ 38 °C)</td><td>24.0 %</td><td>18.4 %</td><td><b>1,4</b></td><td>0,93 – 2,11</td></tr><tr><td>Symptômes subjectifs (groupés)</td><td>21.1 %</td><td>24.1 %</td><td><b>0,84</b></td><td>0,58 – 1,22</td></tr><tr><td>Altération de la conscience</td><td>17.9 %</td><td>22.5 %</td><td><b>0,75</b></td><td>0,28 – 2,01</td></tr></tbody></table>
+  </div>
+</div>
+<script id="plis" type="application/json">[{"n": 279, "evenements": 57, "auc": 0.743, "auc_ic": [0.664, 0.821], "oe": 0.91, "intercept_cal": -0.34, "pente": 0.8, "brier": 0.147, "roc": [{"x": 0.0, "y": 0.0}, {"x": 0.0045, "y": 0.0}, {"x": 0.009, "y": 0.0526}, {"x": 0.0135, "y": 0.1053}, {"x": 0.0225, "y": 0.1404}, {"x": 0.0315, "y": 0.1754}, {"x": 0.0495, "y": 0.1754}, {"x": 0.0631, "y": 0.193}, {"x": 0.0766, "y": 0.2105}, {"x": 0.0901, "y": 0.2281}, {"x": 0.1036, "y": 0.2456}, {"x": 0.1126, "y": 0.2807}, {"x": 0.1306, "y": 0.2807}, {"x": 0.1396, "y": 0.3158}, {"x": 0.1532, "y": 0.3333}, {"x": 0.1667, "y": 0.3509}, {"x": 0.1757, "y": 0.386}, {"x": 0.1802, "y": 0.4386}, {"x": 0.1847, "y": 0.4912}, {"x": 0.1937, "y": 0.5263}, {"x": 0.1982, "y": 0.5789}, {"x": 0.2117, "y": 0.5965}, {"x": 0.2297, "y": 0.5965}, {"x": 0.2477, "y": 0.5965}, {"x": 0.2658, "y": 0.5965}, {"x": 0.2748, "y": 0.6316}, {"x": 0.2928, "y": 0.6316}, {"x": 0.3063, "y": 0.6491}, {"x": 0.3198, "y": 0.6667}, {"x": 0.3333, "y": 0.6842}, {"x": 0.3423, "y": 0.7193}, {"x": 0.3604, "y": 0.7193}, {"x": 0.3784, "y": 0.7193}, {"x": 0.3919, "y": 0.7368}, {"x": 0.4099, "y": 0.7368}, {"x": 0.4234, "y": 0.7544}, {"x": 0.4324, "y": 0.7895}, {"x": 0.4459, "y": 0.807}, {"x": 0.455, "y": 0.8421}, {"x": 0.4685, "y": 0.8596}, {"x": 0.482, "y": 0.8772}, {"x": 0.4955, "y": 0.8947}, {"x": 0.509, "y": 0.9123}, {"x": 0.527, "y": 0.9123}, {"x": 0.545, "y": 0.9123}, {"x": 0.5631, "y": 0.9123}, {"x": 0.5766, "y": 0.9298}, {"x": 0.5946, "y": 0.9298}, {"x": 0.6081, "y": 0.9474}, {"x": 0.6261, "y": 0.9474}, {"x": 0.6441, "y": 0.9474}, {"x": 0.6622, "y": 0.9474}, {"x": 0.6802, "y": 0.9474}, {"x": 0.6982, "y": 0.9474}, {"x": 0.7162, "y": 0.9474}, {"x": 0.7297, "y": 0.9649}, {"x": 0.7477, "y": 0.9649}, {"x": 0.7658, "y": 0.9649}, {"x": 0.7838, "y": 0.9649}, {"x": 0.8018, "y": 0.9649}, {"x": 0.8198, "y": 0.9649}, {"x": 0.8378, "y": 0.9649}, {"x": 0.8559, "y": 0.9649}, {"x": 0.8694, "y": 0.9825}, {"x": 0.8874, "y": 0.9825}, {"x": 0.9054, "y": 0.9825}, {"x": 0.9234, "y": 0.9825}, {"x": 0.9414, "y": 0.9825}, {"x": 0.955, "y": 1.0}, {"x": 0.973, "y": 1.0}, {"x": 0.991, "y": 1.0}, {"x": 1.0, "y": 1.0}], "calib": [{"x": 0.027, "y": 0.037}, {"x": 0.052, "y": 0.037}, {"x": 0.079, "y": 0.037}, {"x": 0.108, "y": 0.074}, {"x": 0.142, "y": 0.259}, {"x": 0.184, "y": 0.148}, {"x": 0.247, "y": 0.259}, {"x": 0.309, "y": 0.37}, {"x": 0.409, "y": 0.37}, {"x": 0.533, "y": 0.296}, {"x": 0.684, "y": 0.667}], "nom": "Temporelle (admissions \u2265 12/02/2027)"}]</script><script id="app" type="application/json">{"n": 678, "evenements": 151, "auc": 0.766, "auc_ic": [0.719, 0.813], "oe": 1.0, "intercept_cal": 0.03, "pente": 1.03, "brier": 0.148, "roc": [{"x": 0.0, "y": 0.0}, {"x": 0.0, "y": 0.0066}, {"x": 0.0095, "y": 0.0464}, {"x": 0.019, "y": 0.0861}, {"x": 0.0266, "y": 0.1325}, {"x": 0.0361, "y": 0.1722}, {"x": 0.0474, "y": 0.2053}, {"x": 0.0626, "y": 0.2252}, {"x": 0.0797, "y": 0.2384}, {"x": 0.0911, "y": 0.2715}, {"x": 0.1063, "y": 0.2914}, {"x": 0.112, "y": 0.3444}, {"x": 0.129, "y": 0.3576}, {"x": 0.1404, "y": 0.3907}, {"x": 0.1556, "y": 0.4106}, {"x": 0.167, "y": 0.4437}, {"x": 0.1765, "y": 0.4834}, {"x": 0.1898, "y": 0.5099}, {"x": 0.2011, "y": 0.543}, {"x": 0.2106, "y": 0.5828}, {"x": 0.2277, "y": 0.596}, {"x": 0.2391, "y": 0.6291}, {"x": 0.2505, "y": 0.6623}, {"x": 0.2657, "y": 0.6821}, {"x": 0.2827, "y": 0.6954}, {"x": 0.2979, "y": 0.7152}, {"x": 0.3188, "y": 0.7152}, {"x": 0.334, "y": 0.7351}, {"x": 0.3529, "y": 0.7417}, {"x": 0.37, "y": 0.755}, {"x": 0.3814, "y": 0.7881}, {"x": 0.3985, "y": 0.8013}, {"x": 0.4137, "y": 0.8212}, {"x": 0.4288, "y": 0.8411}, {"x": 0.4459, "y": 0.8543}, {"x": 0.4649, "y": 0.8609}, {"x": 0.4839, "y": 0.8675}, {"x": 0.5009, "y": 0.8808}, {"x": 0.518, "y": 0.894}, {"x": 0.537, "y": 0.9007}, {"x": 0.556, "y": 0.9073}, {"x": 0.5769, "y": 0.9073}, {"x": 0.592, "y": 0.9272}, {"x": 0.6091, "y": 0.9404}, {"x": 0.63, "y": 0.9404}, {"x": 0.649, "y": 0.947}, {"x": 0.6641, "y": 0.9669}, {"x": 0.6831, "y": 0.9735}, {"x": 0.704, "y": 0.9735}, {"x": 0.7249, "y": 0.9735}, {"x": 0.7438, "y": 0.9801}, {"x": 0.7647, "y": 0.9801}, {"x": 0.7837, "y": 0.9868}, {"x": 0.8046, "y": 0.9868}, {"x": 0.8254, "y": 0.9868}, {"x": 0.8463, "y": 0.9868}, {"x": 0.8653, "y": 0.9934}, {"x": 0.8861, "y": 0.9934}, {"x": 0.907, "y": 0.9934}, {"x": 0.926, "y": 1.0}, {"x": 0.9469, "y": 1.0}, {"x": 0.9677, "y": 1.0}, {"x": 0.9886, "y": 1.0}, {"x": 1.0, "y": 1.0}], "calib": [{"x": 0.03, "y": 0.015}, {"x": 0.054, "y": 0.03}, {"x": 0.082, "y": 0.09}, {"x": 0.115, "y": 0.104}, {"x": 0.16, "y": 0.164}, {"x": 0.215, "y": 0.239}, {"x": 0.274, "y": 0.269}, {"x": 0.325, "y": 0.448}, {"x": 0.395, "y": 0.373}, {"x": 0.521, "y": 0.448}, {"x": 0.689, "y": 0.625}], "nom": "Apparente (d\u00e9veloppement, toutes provinces)"}</script>
+
+
+</main>
+</div>
+<script>
+Chart.defaults.font.family = '"Segoe UI",system-ui,sans-serif';
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#45525c';
+const AGE_COUL = {"0–5":"#7B3FA0","6–11":"#E07A1F","12–17":"#2B7A99"};
+const PHASE_COUL = {"seche":"#E0A526","humide":"#2F7FC1","complication":"#C62828","convalescence":"#2A9D8F"};
+function onglets(groupe){
+  document.querySelectorAll('[data-tabs="'+groupe+'"] button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('[data-tabs="'+groupe+'"] button').forEach(x=>x.classList.remove('actif'));
+      b.classList.add('actif');
+      document.querySelectorAll('[data-pane="'+groupe+'"]').forEach(p=>p.classList.toggle('cache', p.dataset.val!==b.dataset.val));
+    });
+  });
+}
+</script>
+
+<script>
+const plis = JSON.parse(document.getElementById('plis').textContent);
+const app = JSON.parse(document.getElementById('app').textContent);
+const tous = [...plis, app]; const coul = ['#8a1c1c','#2B7A99','#E07A1F','#999'];
+new Chart(document.getElementById('roc'), {type:'scatter', data:{datasets:[
+  ...tous.map((p,i)=>({label:p.nom+' — AUC '+p.auc, data:p.roc, showLine:true, borderColor:coul[i], pointRadius:0, borderWidth:2})),
+  {label:'Hasard', data:[{x:0,y:0},{x:1,y:1}], showLine:true, borderColor:'#ccc', borderDash:[4,4], pointRadius:0}]},
+  options:{scales:{x:{min:0,max:1,title:{display:true,text:'1 − spécificité'}}, y:{min:0,max:1,title:{display:true,text:'Sensibilité'}}}, plugins:{legend:{position:'bottom'}}}});
+new Chart(document.getElementById('calib'), {type:'scatter', data:{datasets:[
+  ...tous.map((p,i)=>({label:p.nom, data:p.calib, showLine:true, borderColor:coul[i], backgroundColor:coul[i]})),
+  {label:'Calibration parfaite', data:[{x:0,y:0},{x:1,y:1}], showLine:true, borderColor:'#ccc', borderDash:[4,4], pointRadius:0}]},
+  options:{scales:{x:{min:0,max:1,title:{display:true,text:'Risque prédit'}}, y:{min:0,max:1,title:{display:true,text:'Fréquence observée'}}}, plugins:{legend:{position:'bottom'}}}});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEDI-BUNDI 17 — Tableau de bord</title>
+<link rel="stylesheet" href="../../static/cohorte/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">PEDI-BUNDI 17
+    <small>Cohorte prospective MVE-Bundibugyo chez l'enfant de 0 à 17 ans — 17ᵉ épidémie, RDC</small>
+  </div>
+  <nav>
+    <div class="sep">Contexte</div>
+    <a href="../../contexte/index.html" class="">Épidémie — données partenaires</a>
+    <div class="sep">Cohorte</div>
+    <a href="../index.html" class="">Vue d'ensemble &amp; recrutement</a>
+    <div class="sep">Objectifs (Aims)</div>
+    <a href="../aim1-trajectoire/index.html" class="">Aim 1 · Signes Temps × Phase × Âge</a>
+    <a href="../aim2-score-48h/index.html" class="">Aim 2 · Score de complication 48 h</a>
+    <a href="../aim3-specificite/index.html" class="">Aim 3 · Spécificité (test-négatifs)</a>
+    <a href="index.html" class="actif">Aim 4 · Létalité &amp; transitions</a>
+    <a href="../aim5-survivants/index.html" class="">Aim 5 · Survivants J30 / J90</a>
+    <div class="sep">Suivi de l'étude</div>
+    <a href="../qualite/index.html" class="">Qualité des données</a>
+    
+  </nav>
+  <div class="pied">Protocole v0.1 du 23/10/2026.<br>Cellules &lt; 5 observations masquées.<br>Case vide ≠ absence.</div>
+</aside>
+<main>
+  <header class="top">
+    <div>
+      <h1>Aim 4 — Létalité pédiatrique et transitions entre phases</h1>
+      <p>Létalité = décès en CTE / (décès + sortis guéris), IC 95 % de Wilson. Survie de Kaplan-Meier depuis l'admission (censure à la sortie, au transfert ou au dernier jour observé). Transitions observées d'un jour au suivant ; le modèle de Markov multi-états et le Cox à effet aléatoire de CTE sont estimés dans R.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+    
+    <div class="filtre">
+      <a href="../../aim4-letalite/index.html" class="">Ituri + Nord-Kivu</a>
+      <a href="index.html" class="actif">Ituri</a><a href="../../nord-kivu/aim4-letalite/index.html" class="">Nord-Kivu</a>
+    </div></div>
+  </header>
+  
+  <div class="bandeau" style="background:#eef3ee;border-color:#b9d3bd;color:#24452b"><b>Version statique publique de démonstration.</b> Les pages de la cohorte utilisent des données <b>simulées</b> ; la page Contexte reprend uniquement des chiffres déjà publiés. Aucune donnée individuelle de patient n'est incluse.</div>
+  <div class="bandeau"><b>Données simulées</b> (codes SIM-…) calibrées sur les hypothèses du protocole et les données partenaires — à remplacer par les CRF réels. Aucune conclusion clinique ne doit en être tirée.</div>
+  
+<div class="grid g4">
+  
+  <div class="card kpi"><div class="l">Létalité — 0–5 ans</div><div class="v" style="color:var(--complication)">69.8 %</div>
+    <div class="s">60 décès / 86 issues · IC 59.4–78.5 %<br>Délai médian J0 → décès : 7 j</div></div>
+  
+  <div class="card kpi"><div class="l">Létalité — 6–11 ans</div><div class="v" style="color:var(--complication)">30.1 %</div>
+    <div class="s">22 décès / 73 issues · IC 20.8–41.4 %<br>Délai médian J0 → décès : 9 j</div></div>
+  
+  <div class="card kpi"><div class="l">Létalité — 12–17 ans</div><div class="v" style="color:var(--complication)">33.8 %</div>
+    <div class="s">26 décès / 77 issues · IC 24.2–44.9 %<br>Délai médian J0 → décès : 11 j</div></div>
+  
+  <div class="card kpi"><div class="l">Létalité — Tous âges</div><div class="v" style="color:var(--complication)">45.8 %</div>
+    <div class="s">108 décès / 236 issues · IC 39.5–52.1 %<br>Délai médian J0 → décès : 9 j</div></div>
+  
+</div>
+
+<div class="card" style="margin-top:16px">
+  <h2>Cohorte vs données partenaires (repères nationaux)</h2>
+  <p class="sous">La cohorte ne voit que les enfants admis en CTE : 73 % des décès surviennent dans la communauté, surtout avant 5 ans — un écart attendu (biais de sélection, Tableau 23).</p>
+  <table>
+    <thead><tr><th>Groupe</th><th>Létalité cohorte (IC 95 %)</th><th>Repère partenaires</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Jeunes enfants (cohorte : 0–5 ans ; partenaires : &lt; 5 ans)</td><td><b>69.8 %</b> (59.4–78.5)</td><td>&gt; 60 %</td><td>OMS AFRO, 2026 (borne)</td></tr>
+      <tr><td>Tous les enfants (0–17 ans)</td><td><b>45.8 %</b> (39.5–52.1)</td><td>46,4 %</td><td>Save the Children, 2026</td></tr>
+      <tr><td>Tous âges (national)</td><td>—</td><td>48,3 %</td><td>OMS, 2026</td></tr>
+      <tr><td>Adultes</td><td>—</td><td>≈ 40 %</td><td>OMS AFRO, 2026 (borne)</td></tr>
+      <tr><td>Hypothèse de calcul de puissance (enfants hospitalisés)</td><td></td><td>40 %</td><td>Protocole, 5.5.7</td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+<div class="grid g2" style="margin-top:16px">
+  <div class="card">
+    <h2>Charge virale à l'admission (Ct RT-PCR) et décès, par âge</h2>
+    <p class="sous">H4 : comparer les âges « à charge virale égale ». Un Ct bas correspond à une charge virale élevée.</p>
+    <table>
+      <thead><tr><th>Classe de Ct</th><th>0–5 ans</th><th>6–11 ans</th><th>12–17 ans</th><th>Tous</th></tr></thead>
+      <tbody><tr><td>Ct &lt; 25 (charge virale élevée)</td>
+        <td style="background:rgb(188,76,78);color:#fff">73.3 % <small>(44/60)</small></td><td style="background:rgb(225,174,170);color:#3b2a22">31.1 % <small>(14/45)</small></td><td style="background:rgb(209,130,129);color:#3b2a22">50.0 % <small>(19/38)</small></td>
+        <td style="background:rgb(205,121,121);color:#3b2a22"><b>53.8 %</b> <small>(77/143)</small></td></tr><tr><td>Ct 25–30</td>
+        <td style="background:rgb(198,101,102);color:#fff">62.5 % <small>(15/24)</small></td><td style="background:rgb(229,183,179);color:#3b2a22">26.9 % <small>(7/26)</small></td><td style="background:rgb(236,203,198);color:#3b2a22">18.2 % <small>(6/33)</small></td>
+        <td style="background:rgb(223,168,164);color:#3b2a22"><b>33.7 %</b> <small>(28/83)</small></td></tr><tr><td>Ct ≥ 30 (charge virale faible)</td>
+        <td style="background:var(--masque);color:var(--muted)">— <small>(1/2)</small></td><td style="background:var(--masque);color:var(--muted)">— <small>(1/2)</small></td><td style="background:rgb(238,207,201);color:#3b2a22">16.7 % <small>(1/6)</small></td>
+        <td style="background:rgb(226,176,172);color:#3b2a22"><b>30.0 %</b> <small>(3/10)</small></td></tr></tbody>
+    </table>
+    <table style="margin-top:14px">
+      <thead><tr><th>Âge</th><th>Ct médian — décédés</th><th>Ct médian — guéris</th><th>Délai médian J0 → admission</th></tr></thead>
+      <tbody><tr><td>0–5 ans</td><td>23.0 <small>(n=60)</small></td><td>24.7 <small>(n=26)</small></td><td>2 j</td></tr><tr><td>6–11 ans</td><td>23.6 <small>(n=22)</small></td><td>24.3 <small>(n=51)</small></td><td>3 j</td></tr><tr><td>12–17 ans</td><td>23.1 <small>(n=26)</small></td><td>25.7 <small>(n=51)</small></td><td>4 j</td></tr></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Cinétique du Ct selon le jour de maladie (médiane, ≥ 3 PCR)</h2>
+    <p class="sous">PCR de suivi ; la remontée du Ct au-delà de 35 signe la convalescence virologique.</p>
+    <p class="note">Aucune PCR de suivi dans cette source (seul le Ct à l'admission est disponible).</p>
+  </div>
+</div>
+<script id="cind" type="application/json">{"0\u20135": [], "6\u201311": [], "12\u201317": []}</script>
+
+
+<div class="grid g2" style="margin-top:16px">
+  <div class="card"><h2>F6 — Survie depuis l'admission par groupe d'âge (Kaplan-Meier)</h2>
+    <p class="sous">H4 : risque de décès plus élevé chez les 0–5 ans (HR &gt; 1).</p><canvas id="km" height="200"></canvas></div>
+  <div class="card"><h2>Létalité par zone de santé</h2><p class="sous">Avec IC 95 % ; la variabilité entre ZS motive l'effet aléatoire de CTE.</p><canvas id="zs" height="200"></canvas></div>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <h2>T7 — Probabilités de transition observées (jour t → jour suivant, %)</h2>
+  <div class="tabs" data-tabs="tr">
+    <button data-val="tous" class="actif">Tous âges</button><button data-val="0–5">0–5 ans</button><button data-val="6–11">6–11 ans</button><button data-val="12–17">12–17 ans</button>
+  </div>
+  
+  <div data-pane="tr" data-val="0–5" class="cache">
+    <table class="heat">
+      <thead><tr><th>Depuis \ vers</th><th>n</th><th>Sèche</th><th>Humide</th><th>Complication</th><th>Convalescence</th><th>Décès</th><th>Sortie</th></tr></thead>
+      <tbody><tr><td>Sèche</td><td>74</td><td style="background:rgb(220,161,158);color:#3b2a22">36.5</td><td style="background:rgb(235,199,193);color:#3b2a22">20.3</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(214,146,144);color:#3b2a22">43.2</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td></tr><tr><td>Humide</td><td>167</td><td style="background:rgb(247,230,223);color:#3b2a22">6.6</td><td style="background:rgb(202,113,113);color:#fff">57.5</td><td style="background:rgb(225,174,170);color:#3b2a22">31.1</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(248,234,227);color:#3b2a22">4.8</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td></tr><tr><td>Complication</td><td>150</td><td style="background:rgb(248,235,227);color:#3b2a22">4.7</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(200,109,109);color:#fff">59.3</td><td style="background:rgb(251,242,235);color:#3b2a22">1.3</td><td style="background:rgb(222,165,162);color:#3b2a22">34.7</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td></tr><tr><td>Convalescence</td><td>101</td><td style="background:rgb(246,227,220);color:#3b2a22">7.9</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(194,92,94);color:#fff">66.3</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(230,186,182);color:#3b2a22">25.7</td></tr></tbody>
+    </table>
+  </div>
+  
+  <div data-pane="tr" data-val="6–11" class="cache">
+    <table class="heat">
+      <thead><tr><th>Depuis \ vers</th><th>n</th><th>Sèche</th><th>Humide</th><th>Complication</th><th>Convalescence</th><th>Décès</th><th>Sortie</th></tr></thead>
+      <tbody><tr><td>Sèche</td><td>118</td><td style="background:rgb(223,169,166);color:#3b2a22">33.1</td><td style="background:rgb(232,193,188);color:#3b2a22">22.9</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(214,144,142);color:#3b2a22">44.1</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td></tr><tr><td>Humide</td><td>259</td><td style="background:rgb(240,212,206);color:#3b2a22">14.3</td><td style="background:rgb(189,78,80);color:#fff">72.6</td><td style="background:rgb(243,220,213);color:#3b2a22">11.2</td><td style="background:rgb(252,244,236);color:#3b2a22">0.8</td><td style="background:rgb(251,243,235);color:#3b2a22">1.2</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td></tr><tr><td>Complication</td><td>85</td><td style="background:rgb(244,224,217);color:#3b2a22">9.4</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(197,99,100);color:#fff">63.5</td><td style="background:rgb(248,235,227);color:#3b2a22">4.7</td><td style="background:rgb(233,194,189);color:#3b2a22">22.4</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td></tr><tr><td>Convalescence</td><td>224</td><td style="background:rgb(250,239,232);color:#3b2a22">2.7</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(187,73,76);color:#fff">74.6</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(232,193,188);color:#3b2a22">22.8</td></tr></tbody>
+    </table>
+  </div>
+  
+  <div data-pane="tr" data-val="12–17" class="cache">
+    <table class="heat">
+      <thead><tr><th>Depuis \ vers</th><th>n</th><th>Sèche</th><th>Humide</th><th>Complication</th><th>Convalescence</th><th>Décès</th><th>Sortie</th></tr></thead>
+      <tbody><tr><td>Sèche</td><td>127</td><td style="background:rgb(225,173,169);color:#3b2a22">31.5</td><td style="background:rgb(235,200,195);color:#3b2a22">19.7</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(210,133,132);color:#3b2a22">48.8</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td></tr><tr><td>Humide</td><td>246</td><td style="background:rgb(242,218,212);color:#3b2a22">11.8</td><td style="background:rgb(190,82,84);color:#fff">70.7</td><td style="background:rgb(240,213,207);color:#3b2a22">14.2</td><td style="background:rgb(250,239,231);color:#3b2a22">2.8</td><td style="background:rgb(252,245,237);color:#3b2a22">0.4</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td></tr><tr><td>Complication</td><td>123</td><td style="background:rgb(245,227,220);color:#3b2a22">8.1</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(192,86,88);color:#fff">69.1</td><td style="background:rgb(250,240,232);color:#3b2a22">2.4</td><td style="background:rgb(235,199,193);color:#3b2a22">20.3</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td></tr><tr><td>Convalescence</td><td>228</td><td style="background:rgb(246,227,220);color:#3b2a22">7.9</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(191,84,86);color:#fff">69.7</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(233,194,189);color:#3b2a22">22.4</td></tr></tbody>
+    </table>
+  </div>
+  
+  <div data-pane="tr" data-val="tous" class="">
+    <table class="heat">
+      <thead><tr><th>Depuis \ vers</th><th>n</th><th>Sèche</th><th>Humide</th><th>Complication</th><th>Convalescence</th><th>Décès</th><th>Sortie</th></tr></thead>
+      <tbody><tr><td>Sèche</td><td>319</td><td style="background:rgb(223,169,165);color:#3b2a22">33.2</td><td style="background:rgb(234,197,192);color:#3b2a22">21.0</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(212,140,138);color:#3b2a22">45.8</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td></tr><tr><td>Humide</td><td>672</td><td style="background:rgb(242,219,213);color:#3b2a22">11.5</td><td style="background:rgb(192,88,90);color:#fff">68.2</td><td style="background:rgb(237,206,200);color:#3b2a22">17.3</td><td style="background:rgb(251,242,235);color:#3b2a22">1.3</td><td style="background:rgb(251,241,234);color:#3b2a22">1.8</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td></tr><tr><td>Complication</td><td>358</td><td style="background:rgb(246,229,222);color:#3b2a22">7.0</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(196,98,99);color:#fff">63.7</td><td style="background:rgb(250,240,232);color:#3b2a22">2.5</td><td style="background:rgb(229,184,179);color:#3b2a22">26.8</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td></tr><tr><td>Convalescence</td><td>553</td><td style="background:rgb(247,232,225);color:#3b2a22">5.8</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(190,81,83);color:#fff">71.1</td><td style="background:rgb(253,246,238);color:#3b2a22">0.0</td><td style="background:rgb(232,192,187);color:#3b2a22">23.1</td></tr></tbody>
+    </table>
+  </div>
+  
+  <h2 style="margin-top:18px">Durée moyenne observée dans chaque phase (jours, enfants ayant traversé la phase)</h2>
+  <table>
+    <thead><tr><th>Âge</th><th>Sèche</th><th>Humide</th><th>Complication</th><th>Convalescence</th></tr></thead>
+    <tbody><tr><td>0–5 ans</td><td>1.9</td><td>2.4</td><td>2.5</td><td>3.9</td></tr><tr><td>6–11 ans</td><td>2.1</td><td>3.6</td><td>2.7</td><td>4.3</td></tr><tr><td>12–17 ans</td><td>2.1</td><td>3.4</td><td>3.2</td><td>4.3</td></tr><tr><td>Tous âges</td><td>2.1</td><td>3.1</td><td>2.8</td><td>4.2</td></tr></tbody>
+  </table>
+</div>
+<script id="kmd" type="application/json">{"0\u20135": [{"x": 0, "y": 1.0}, {"x": 2, "y": 0.8605}, {"x": 3, "y": 0.7907}, {"x": 4, "y": 0.6255}, {"x": 5, "y": 0.4811}, {"x": 6, "y": 0.4071}, {"x": 7, "y": 0.3415}, {"x": 8, "y": 0.2969}, {"x": 9, "y": 0.2771}, {"x": 10, "y": 0.2558}], "6\u201311": [{"x": 0, "y": 1.0}, {"x": 2, "y": 0.9865}, {"x": 3, "y": 0.973}, {"x": 4, "y": 0.9459}, {"x": 5, "y": 0.9054}, {"x": 6, "y": 0.8643}, {"x": 7, "y": 0.7651}, {"x": 9, "y": 0.7473}, {"x": 10, "y": 0.708}, {"x": 12, "y": 0.6513}], "12\u201317": [{"x": 0, "y": 1.0}, {"x": 2, "y": 0.9875}, {"x": 3, "y": 0.95}, {"x": 5, "y": 0.8986}, {"x": 6, "y": 0.873}, {"x": 7, "y": 0.8333}, {"x": 8, "y": 0.75}, {"x": 9, "y": 0.7174}, {"x": 10, "y": 0.6775}, {"x": 11, "y": 0.6524}, {"x": 13, "y": 0.614}, {"x": 15, "y": 0.5373}]}</script><script id="zsd" type="application/json">[{"zs": "Bunia", "province": "Ituri", "deces": 37, "clos": 78, "let": 47.4, "lo": 36.7, "hi": 58.4}, {"zs": "Mandima", "province": "Ituri", "deces": 44, "clos": 88, "let": 50.0, "lo": 39.8, "hi": 60.2}, {"zs": "Nizi", "province": "Ituri", "deces": 12, "clos": 28, "let": 42.9, "lo": 26.5, "hi": 60.9}, {"zs": "Rwampara", "province": "Ituri", "deces": 15, "clos": 42, "let": 35.7, "lo": 23.0, "hi": 50.8}]</script>
+
+</main>
+</div>
+<script>
+Chart.defaults.font.family = '"Segoe UI",system-ui,sans-serif';
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#45525c';
+const AGE_COUL = {"0–5":"#7B3FA0","6–11":"#E07A1F","12–17":"#2B7A99"};
+const PHASE_COUL = {"seche":"#E0A526","humide":"#2F7FC1","complication":"#C62828","convalescence":"#2A9D8F"};
+function onglets(groupe){
+  document.querySelectorAll('[data-tabs="'+groupe+'"] button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('[data-tabs="'+groupe+'"] button').forEach(x=>x.classList.remove('actif'));
+      b.classList.add('actif');
+      document.querySelectorAll('[data-pane="'+groupe+'"]').forEach(p=>p.classList.toggle('cache', p.dataset.val!==b.dataset.val));
+    });
+  });
+}
+</script>
+
+<script>
+onglets('tr');
+const cinEl = document.getElementById('cind');
+if (cinEl && document.getElementById('cin')) { const cin = JSON.parse(cinEl.textContent);
+  new Chart(document.getElementById('cin'), {type:'scatter', data:{datasets:[
+    ...Object.keys(cin).map(g=>({label:g+' ans', data:cin[g], showLine:true, borderColor:AGE_COUL[g], backgroundColor:AGE_COUL[g], tension:.3})),
+    {label:'Seuil Ct 35', data:[{x:0,y:35},{x:21,y:35}], showLine:true, borderColor:'#999', borderDash:[5,4], pointRadius:0}]},
+    options:{scales:{x:{min:0,max:21,title:{display:true,text:'Jour depuis le début des symptômes'}}, y:{reverse:true,min:15,max:42,title:{display:true,text:'Ct (axe inversé : haut = charge élevée)'}}}, plugins:{legend:{position:'bottom'}}}}); }
+const km = JSON.parse(document.getElementById('kmd').textContent);
+new Chart(document.getElementById('km'), {type:'scatter', data:{datasets:Object.keys(km).map(g=>({label:g+' ans', data:km[g], showLine:true, stepped:'before', borderColor:AGE_COUL[g], pointRadius:0, borderWidth:2}))},
+  options:{scales:{x:{min:0,title:{display:true,text:'Jours depuis l\'admission'}}, y:{min:0,max:1,title:{display:true,text:'Probabilité de survie'}}}, plugins:{legend:{position:'bottom'}}}});
+const zs = JSON.parse(document.getElementById('zsd').textContent);
+new Chart(document.getElementById('zs'), {type:'bar', data:{labels:zs.map(z=>z.zs+' ('+z.clos+')'), datasets:[
+  {label:'Létalité (%)', data:zs.map(z=>z.let), backgroundColor:zs.map(z=>z.province==='Ituri'?'#8a1c1c':'#2B7A99')},
+  {label:'IC bas', data:zs.map(z=>z.lo), type:'line', showLine:false, pointStyle:'line', pointRadius:8, borderColor:'#333'},
+  {label:'IC haut', data:zs.map(z=>z.hi), type:'line', showLine:false, pointStyle:'line', pointRadius:8, borderColor:'#333'}]},
+  options:{scales:{y:{min:0,max:100}}, plugins:{legend:{display:false}}}});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEDI-BUNDI 17 — Tableau de bord</title>
+<link rel="stylesheet" href="../static/cohorte/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">PEDI-BUNDI 17
+    <small>Cohorte prospective MVE-Bundibugyo chez l'enfant de 0 à 17 ans — 17ᵉ épidémie, RDC</small>
+  </div>
+  <nav>
+    <div class="sep">Contexte</div>
+    <a href="../contexte/index.html" class="">Épidémie — données partenaires</a>
+    <div class="sep">Cohorte</div>
+    <a href="index.html" class="actif">Vue d'ensemble &amp; recrutement</a>
+    <div class="sep">Objectifs (Aims)</div>
+    <a href="aim1-trajectoire/index.html" class="">Aim 1 · Signes Temps × Phase × Âge</a>
+    <a href="aim2-score-48h/index.html" class="">Aim 2 · Score de complication 48 h</a>
+    <a href="aim3-specificite/index.html" class="">Aim 3 · Spécificité (test-négatifs)</a>
+    <a href="aim4-letalite/index.html" class="">Aim 4 · Létalité &amp; transitions</a>
+    <a href="aim5-survivants/index.html" class="">Aim 5 · Survivants J30 / J90</a>
+    <div class="sep">Suivi de l'étude</div>
+    <a href="qualite/index.html" class="">Qualité des données</a>
+    
+  </nav>
+  <div class="pied">Protocole v0.1 du 23/10/2026.<br>Cellules &lt; 5 observations masquées.<br>Case vide ≠ absence.</div>
+</aside>
+<main>
+  <header class="top">
+    <div>
+      <h1>Vue d'ensemble de la cohorte</h1>
+      <p>Inclusions des enfants confirmés BDBV et des enfants test-négatifs dans les CTE/CT des 8 zones de santé, suivi quotidien et devenir. Cible : 400 + 400 enfants (section 5.5).</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+    
+    <div class="filtre">
+      <a href="../index.html" class="">Ituri + Nord-Kivu</a>
+      <a href="../ituri/index.html" class="">Ituri</a><a href="index.html" class="actif">Nord-Kivu</a>
+    </div></div>
+  </header>
+  
+  <div class="bandeau" style="background:#eef3ee;border-color:#b9d3bd;color:#24452b"><b>Version statique publique de démonstration.</b> Les pages de la cohorte utilisent des données <b>simulées</b> ; la page Contexte reprend uniquement des chiffres déjà publiés. Aucune donnée individuelle de patient n'est incluse.</div>
+  <div class="bandeau"><b>Données simulées</b> (codes SIM-…) calibrées sur les hypothèses du protocole et les données partenaires — à remplacer par les CRF réels. Aucune conclusion clinique ne doit en être tirée.</div>
+  
+<div class="grid g6">
+  <div class="card kpi"><div class="l">Enfants confirmés inclus</div><div class="v">160</div>
+    <div class="barre"><i style="width:40%"></i></div><div class="s">40 % de la cible de 400</div></div>
+  <div class="card kpi"><div class="l">Enfants test-négatifs</div><div class="v">160</div>
+    <div class="barre"><i style="width:40%;background:var(--a1217)"></i></div><div class="s">40 % de la cible de 400</div></div>
+  <div class="card kpi"><div class="l">Observations enfant-jour</div><div class="v">1268</div><div class="s">7,9 évaluations / enfant confirmé</div></div>
+  <div class="card kpi"><div class="l">Décès en CTE (confirmés)</div><div class="v" style="color:var(--complication)">81</div><div class="s">Létalité 50.6 % parmi les issues connues</div></div>
+  <div class="card kpi"><div class="l">Sortis guéris</div><div class="v" style="color:var(--convalescence)">79</div><div class="s">0 encore hospitalisés</div></div>
+  <div class="card kpi"><div class="l">Orphelins ou séparés</div><div class="v">31</div><div class="s">à la sortie — orientation protection</div></div>
+</div>
+
+<div class="grid g2" style="margin-top:16px">
+  <div class="card">
+    <h2>Recrutement cumulé par semaine</h2>
+    <p class="sous">Inclusions consécutives ; la ligne pointillée marque la cible de 400.</p>
+    <canvas id="recrut" height="150"></canvas>
+  </div>
+  <div class="card">
+    <h2>Inclusions par zone de santé vs effectif attendu (Tableau 11)</h2>
+    <p class="sous">Répartition proportionnelle à l'incidence des 28 derniers jours ; plafond 40 % (160) par ZS.</p>
+    <canvas id="zones" height="150"></canvas>
+  </div>
+</div>
+
+<div class="grid g3" style="margin-top:16px">
+  <div class="card">
+    <h2>Répartition par groupe d'âge</h2>
+    <p class="sous">Appariement de fréquence 1:1 sur l'âge ; attendu 35 / 30 / 35 %.</p>
+    <table>
+      <thead><tr><th>Âge</th><th>Confirmés</th><th>Attendus</th><th>Test-négatifs</th></tr></thead>
+      <tbody><tr><td>0–5 ans</td><td>56</td><td>140</td><td>56</td></tr><tr><td>6–11 ans</td><td>47</td><td>120</td><td>47</td></tr><tr><td>12–17 ans</td><td>57</td><td>140</td><td>57</td></tr></tbody>
+    </table>
+    <canvas id="ages" height="160" style="margin-top:12px"></canvas>
+  </div>
+  <div class="card">
+    <h2>Zones de santé</h2>
+    <p class="sous">Effectifs inclus et progression vers l'effectif attendu.</p>
+    <table>
+      <thead><tr><th>ZS</th><th>Province</th><th>Inclus</th><th>Attendu</th><th>%</th></tr></thead>
+      <tbody><tr><td>Beni</td><td>Nord-Kivu</td><td>97</td><td>81</td><td>120 %</td></tr><tr><td>Katwa</td><td>Nord-Kivu</td><td>35</td><td>33</td><td>106 %</td></tr><tr><td>Butembo</td><td>Nord-Kivu</td><td>12</td><td>23</td><td>52 %</td></tr><tr><td>Mabalako</td><td>Nord-Kivu</td><td>16</td><td>20</td><td>80 %</td></tr></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Diagramme de flux STROBE (F1)</h2>
+    <p class="sous">D'après le registre de screening et les CRF.</p>
+    <div class="flux">
+      <div class="b">Enfants screenés<b>367</b></div><div class="f">↓</div>
+      <div class="cote">
+        <div class="b">Éligibles<b>353</b></div>
+        <div class="b ex">Non inclus : 33<br>· Refus du parent / tuteur : 20<br>· Transfert hors site &lt; 24 h : 6<br>· Décès avant toute évaluation : 4<br>· Autre : 3<br></div>
+      </div><div class="f">↓</div>
+      <div class="cote">
+        <div class="b">Confirmés<b>160</b></div>
+        <div class="b">Test-négatifs<b>160</b></div>
+      </div><div class="f">↓</div>
+      <div class="b ex" style="min-width:230px">Issue des confirmés :<br>· Sorti guéri : 79<br>· Décédé en CTE : 81<br></div>
+      <div class="f">↓</div>
+      <div class="cote">
+        <div class="b">J30 évalués<b>71</b><small>8 perdus de vue</small></div>
+        <div class="b">J90 évalués<b>66</b><small>13 perdus de vue</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script id="sem" type="application/json">[{"semaine": "11/01", "conf": 23, "neg": 20, "cum_conf": 23, "cum_neg": 20}, {"semaine": "18/01", "conf": 21, "neg": 20, "cum_conf": 44, "cum_neg": 40}, {"semaine": "25/01", "conf": 19, "neg": 21, "cum_conf": 63, "cum_neg": 61}, {"semaine": "01/02", "conf": 19, "neg": 16, "cum_conf": 82, "cum_neg": 77}, {"semaine": "08/02", "conf": 18, "neg": 20, "cum_conf": 100, "cum_neg": 97}, {"semaine": "15/02", "conf": 11, "neg": 11, "cum_conf": 111, "cum_neg": 108}, {"semaine": "22/02", "conf": 14, "neg": 17, "cum_conf": 125, "cum_neg": 125}, {"semaine": "01/03", "conf": 14, "neg": 10, "cum_conf": 139, "cum_neg": 135}, {"semaine": "08/03", "conf": 11, "neg": 13, "cum_conf": 150, "cum_neg": 148}, {"semaine": "15/03", "conf": 10, "neg": 9, "cum_conf": 160, "cum_neg": 157}, {"semaine": "22/03", "conf": 0, "neg": 3, "cum_conf": 160, "cum_neg": 160}]</script><script id="zs" type="application/json">[{"nom": "Beni", "province": "Nord-Kivu", "attendu": 81, "inclus": 97, "pct": 120, "plafond": false}, {"nom": "Katwa", "province": "Nord-Kivu", "attendu": 33, "inclus": 35, "pct": 106, "plafond": false}, {"nom": "Butembo", "province": "Nord-Kivu", "attendu": 23, "inclus": 12, "pct": 52, "plafond": false}, {"nom": "Mabalako", "province": "Nord-Kivu", "attendu": 20, "inclus": 16, "pct": 80, "plafond": false}]</script><script id="ag" type="application/json">[{"age": "0\u20135", "conf": 56, "neg": 56, "attendu": 140}, {"age": "6\u201311", "conf": 47, "neg": 47, "attendu": 120}, {"age": "12\u201317", "conf": 57, "neg": 57, "attendu": 140}]</script>
+
+</main>
+</div>
+<script>
+Chart.defaults.font.family = '"Segoe UI",system-ui,sans-serif';
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#45525c';
+const AGE_COUL = {"0–5":"#7B3FA0","6–11":"#E07A1F","12–17":"#2B7A99"};
+const PHASE_COUL = {"seche":"#E0A526","humide":"#2F7FC1","complication":"#C62828","convalescence":"#2A9D8F"};
+function onglets(groupe){
+  document.querySelectorAll('[data-tabs="'+groupe+'"] button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('[data-tabs="'+groupe+'"] button').forEach(x=>x.classList.remove('actif'));
+      b.classList.add('actif');
+      document.querySelectorAll('[data-pane="'+groupe+'"]').forEach(p=>p.classList.toggle('cache', p.dataset.val!==b.dataset.val));
+    });
+  });
+}
+</script>
+
+<script>
+const sem = JSON.parse(document.getElementById('sem').textContent);
+new Chart(document.getElementById('recrut'), {type:'line', data:{labels:sem.map(s=>s.semaine), datasets:[
+  {label:'Confirmés (cumul)', data:sem.map(s=>s.cum_conf), borderColor:'#8a1c1c', backgroundColor:'#8a1c1c22', fill:true, tension:.25},
+  {label:'Test-négatifs (cumul)', data:sem.map(s=>s.cum_neg), borderColor:'#2B7A99', tension:.25},
+  {label:'Cible 400', data:sem.map(()=>400), borderColor:'#999', borderDash:[5,4], pointRadius:0},
+  {label:'Confirmés / semaine', data:sem.map(s=>s.conf), type:'bar', backgroundColor:'#8a1c1c55', yAxisID:'y2'}
+]}, options:{interaction:{mode:'index',intersect:false}, scales:{y:{beginAtZero:true,title:{display:true,text:'Cumul'}}, y2:{position:'right',beginAtZero:true,grid:{display:false},title:{display:true,text:'Par semaine'}}}}});
+const zs = JSON.parse(document.getElementById('zs').textContent);
+new Chart(document.getElementById('zones'), {type:'bar', data:{labels:zs.map(z=>z.nom), datasets:[
+  {label:'Inclus', data:zs.map(z=>z.inclus), backgroundColor:zs.map(z=>z.province==='Ituri'?'#8a1c1c':'#2B7A99')},
+  {label:'Attendu', data:zs.map(z=>z.attendu), backgroundColor:'#d9d4cb'}
+]}, options:{indexAxis:'y', plugins:{legend:{position:'bottom'}}}});
+const ag = JSON.parse(document.getElementById('ag').textContent);
+new Chart(document.getElementById('ages'), {type:'bar', data:{labels:ag.map(a=>a.age+' ans'), datasets:[
+  {label:'Confirmés', data:ag.map(a=>a.conf), backgroundColor:ag.map(a=>AGE_COUL[a.age])},
+  {label:'Test-négatifs', data:ag.map(a=>a.neg), backgroundColor:'#c9c3b8'}]}, options:{plugins:{legend:{position:'bottom'}}}});
+</script>
+
+</body>
+</html>
