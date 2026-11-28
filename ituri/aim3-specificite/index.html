@@ -18,13 +18,12 @@
     <a href="../../contexte/index.html" class="">Épidémie — données publiées</a>
     <div class="sep">Cohorte</div>
     <a href="../index.html" class="">Vue d'ensemble &amp; recrutement</a>
-    <div class="sep">Objectifs (Aims)</div>
-    <a href="../aim1-trajectoire/index.html" class="">Aim 1 · Signes Temps × Phase × Âge</a>
-    <a href="../aim2-score-48h/index.html" class="">Aim 2 · Score de complication 48 h</a>
-    <a href="index.html" class="actif">Aim 3 · Spécificité (test-négatifs)</a>
-    <a href="../aim4-letalite/index.html" class="">Aim 4 · Létalité &amp; transitions</a>
-    <a href="../aim5-survivants/index.html" class="">Aim 5 · Survivants J30 / J90</a>
+    <div class="sep">Signes cliniques — priorité</div>
+    <a href="../signes-periodes/index.html" class=""><b>Signes × périodes</b> (influence sur l'évolution)</a>
+    <a href="../aim1-trajectoire/index.html" class="">Aim 1 · Fréquence des signes par période</a>
+    <a href="index.html" class="actif">Aim 3 · Spécificité des signes précoces</a>
     <div class="sep">Suivi de l'étude</div>
+    <a href="../aim5-survivants/index.html" class="">Aim 5 · Survivants J30 / J90</a>
     <a href="../qualite/index.html" class="">Qualité des données</a>
     
   </nav>
@@ -48,7 +47,7 @@
   
 <div class="alerte" style="margin-bottom:16px"><b>Pas de comparateur test-négatif dans cette source.</b> La cohorte des centres de traitement n'inclut que des patients confirmés : l'Aim 3 sera alimenté par le recrutement PEDI-BUNDI des enfants suspects à RT-PCR négative .</div>
 <div class="alerte">
-  <b>H3 — au moins trois signes observables avec RV+ ≥ 2 (borne basse &gt; 1) chez l'enfant de moins de 6 ans (J0–J5) :</b>
+  <b>H3 — au moins trois signes observables avec RV+ ≥ 2 (borne basse &gt; 1) chez l'enfant de moins de 6 ans (phases sèche et humide) :</b>
   non soutenue à ce stade — 0 signe(s).
 </div>
 
@@ -61,10 +60,10 @@
   <div data-pane="age" data-val="tous" class="">
     <p class="sous">215 confirmés · 0 test-négatifs</p>
     <div class="tabs" data-tabs="f1">
-      <button data-val="J0–J2" class="actif">J0–J2 (0 signes RV+ ≥ 2)</button><button data-val="J3–J5" class="">J3–J5 (0 signes RV+ ≥ 2)</button><button data-val="J6+" class="">J6+ (0 signes RV+ ≥ 2)</button>
+      <button data-val="Phase sèche (J1–J3)" class="actif">Phase sèche (J1–J3) (0 signes RV+ ≥ 2)</button><button data-val="Phase humide (J3–J10)" class="">Phase humide (J3–J10) (0 signes RV+ ≥ 2)</button><button data-val="Complications (J7–J12)" class="">Complications (J7–J12) (0 signes RV+ ≥ 2)</button><button data-val="Convalescence (≥ J10)" class="">Convalescence (≥ J10) (0 signes RV+ ≥ 2)</button>
     </div>
     
-    <div data-pane="f1" data-val="J0–J2" class="scroll ">
+    <div data-pane="f1" data-val="Phase sèche (J1–J3)" class="scroll ">
       <table>
         <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
         <tbody>
@@ -115,12 +114,12 @@
       </table>
     </div>
     
-    <div data-pane="f1" data-val="J3–J5" class="scroll cache">
+    <div data-pane="f1" data-val="Phase humide (J3–J10)" class="scroll cache">
       <table>
         <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
         <tbody>
         
-          <tr><td>Fièvre (≥ 38 °C)</td><td>87</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          <tr><td>Fièvre (≥ 38 °C)</td><td>163</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
           <tr><td>Asthénie</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
@@ -153,7 +152,7 @@
           <tr><td>Dyspnée</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
-          <tr><td>Altération de la conscience</td><td>87</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          <tr><td>Altération de la conscience</td><td>165</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
           <tr><td>Convulsions</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
@@ -166,12 +165,12 @@
       </table>
     </div>
     
-    <div data-pane="f1" data-val="J6+" class="scroll cache">
+    <div data-pane="f1" data-val="Complications (J7–J12)" class="scroll cache">
       <table>
         <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
         <tbody>
         
-          <tr><td>Fièvre (≥ 38 °C)</td><td>43</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          <tr><td>Fièvre (≥ 38 °C)</td><td>41</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
           <tr><td>Asthénie</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
@@ -204,7 +203,58 @@
           <tr><td>Dyspnée</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
-          <tr><td>Altération de la conscience</td><td>43</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          <tr><td>Altération de la conscience</td><td>41</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Convulsions</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Hoquet</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+        </tbody>
+      </table>
+    </div>
+    
+    <div data-pane="f1" data-val="Convalescence (≥ J10)" class="scroll cache">
+      <table>
+        <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr><td>Fièvre (≥ 38 °C)</td><td>14</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Asthénie</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Anorexie</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Céphalées</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Myalgies / arthralgies</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Douleurs abdominales</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Vomissements</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Diarrhée</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Déshydratation (signes OMS)</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Hémorragie</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Dyspnée</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Altération de la conscience</td><td>14</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
           <tr><td>Convulsions</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
@@ -222,10 +272,10 @@
   <div data-pane="age" data-val="0–5" class="cache">
     <p class="sous">82 confirmés · 0 test-négatifs</p>
     <div class="tabs" data-tabs="f2">
-      <button data-val="J0–J2" class="actif">J0–J2 (0 signes RV+ ≥ 2)</button><button data-val="J3–J5" class="">J3–J5 (0 signes RV+ ≥ 2)</button><button data-val="J6+" class="">J6+ (0 signes RV+ ≥ 2)</button>
+      <button data-val="Phase sèche (J1–J3)" class="actif">Phase sèche (J1–J3) (0 signes RV+ ≥ 2)</button><button data-val="Phase humide (J3–J10)" class="">Phase humide (J3–J10) (0 signes RV+ ≥ 2)</button><button data-val="Complications (J7–J12)" class="">Complications (J7–J12) (0 signes RV+ ≥ 2)</button><button data-val="Convalescence (≥ J10)" class="">Convalescence (≥ J10) (0 signes RV+ ≥ 2)</button>
     </div>
     
-    <div data-pane="f2" data-val="J0–J2" class="scroll ">
+    <div data-pane="f2" data-val="Phase sèche (J1–J3)" class="scroll ">
       <table>
         <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
         <tbody>
@@ -276,12 +326,12 @@
       </table>
     </div>
     
-    <div data-pane="f2" data-val="J3–J5" class="scroll cache">
+    <div data-pane="f2" data-val="Phase humide (J3–J10)" class="scroll cache">
       <table>
         <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
         <tbody>
         
-          <tr><td>Fièvre (≥ 38 °C)</td><td>38</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          <tr><td>Fièvre (≥ 38 °C)</td><td>61</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
           <tr><td>Asthénie</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
@@ -314,7 +364,7 @@
           <tr><td>Dyspnée</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
-          <tr><td>Altération de la conscience</td><td>38</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          <tr><td>Altération de la conscience</td><td>63</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
           <tr><td>Convulsions</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
@@ -327,12 +377,12 @@
       </table>
     </div>
     
-    <div data-pane="f2" data-val="J6+" class="scroll cache">
+    <div data-pane="f2" data-val="Complications (J7–J12)" class="scroll cache">
       <table>
         <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
         <tbody>
         
-          <tr><td>Fièvre (≥ 38 °C)</td><td>13</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          <tr><td>Fièvre (≥ 38 °C)</td><td>12</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
           <tr><td>Asthénie</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
@@ -365,7 +415,58 @@
           <tr><td>Dyspnée</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
-          <tr><td>Altération de la conscience</td><td>13</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          <tr><td>Altération de la conscience</td><td>12</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Convulsions</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Hoquet</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+        </tbody>
+      </table>
+    </div>
+    
+    <div data-pane="f2" data-val="Convalescence (≥ J10)" class="scroll cache">
+      <table>
+        <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr><td>Fièvre (≥ 38 °C)</td><td>5</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Asthénie</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Anorexie</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Céphalées</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Myalgies / arthralgies</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Douleurs abdominales</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Vomissements</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Diarrhée</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Déshydratation (signes OMS)</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Hémorragie</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Dyspnée</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Altération de la conscience</td><td>5</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
           <tr><td>Convulsions</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
@@ -383,10 +484,10 @@
   <div data-pane="age" data-val="6–11" class="cache">
     <p class="sous">62 confirmés · 0 test-négatifs</p>
     <div class="tabs" data-tabs="f3">
-      <button data-val="J0–J2" class="actif">J0–J2 (0 signes RV+ ≥ 2)</button><button data-val="J3–J5" class="">J3–J5 (0 signes RV+ ≥ 2)</button><button data-val="J6+" class="">J6+ (0 signes RV+ ≥ 2)</button>
+      <button data-val="Phase sèche (J1–J3)" class="actif">Phase sèche (J1–J3) (0 signes RV+ ≥ 2)</button><button data-val="Phase humide (J3–J10)" class="">Phase humide (J3–J10) (0 signes RV+ ≥ 2)</button><button data-val="Complications (J7–J12)" class="">Complications (J7–J12) (0 signes RV+ ≥ 2)</button><button data-val="Convalescence (≥ J10)" class="">Convalescence (≥ J10) (0 signes RV+ ≥ 2)</button>
     </div>
     
-    <div data-pane="f3" data-val="J0–J2" class="scroll ">
+    <div data-pane="f3" data-val="Phase sèche (J1–J3)" class="scroll ">
       <table>
         <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
         <tbody>
@@ -437,12 +538,12 @@
       </table>
     </div>
     
-    <div data-pane="f3" data-val="J3–J5" class="scroll cache">
+    <div data-pane="f3" data-val="Phase humide (J3–J10)" class="scroll cache">
       <table>
         <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
         <tbody>
         
-          <tr><td>Fièvre (≥ 38 °C)</td><td>25</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          <tr><td>Fièvre (≥ 38 °C)</td><td>46</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
           <tr><td>Asthénie</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
@@ -475,7 +576,7 @@
           <tr><td>Dyspnée</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
-          <tr><td>Altération de la conscience</td><td>25</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          <tr><td>Altération de la conscience</td><td>46</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
           <tr><td>Convulsions</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
@@ -488,12 +589,12 @@
       </table>
     </div>
     
-    <div data-pane="f3" data-val="J6+" class="scroll cache">
+    <div data-pane="f3" data-val="Complications (J7–J12)" class="scroll cache">
       <table>
         <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
         <tbody>
         
-          <tr><td>Fièvre (≥ 38 °C)</td><td>13</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          <tr><td>Fièvre (≥ 38 °C)</td><td>12</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
           <tr><td>Asthénie</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
@@ -526,7 +627,58 @@
           <tr><td>Dyspnée</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
-          <tr><td>Altération de la conscience</td><td>13</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          <tr><td>Altération de la conscience</td><td>12</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Convulsions</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Hoquet</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+        </tbody>
+      </table>
+    </div>
+    
+    <div data-pane="f3" data-val="Convalescence (≥ J10)" class="scroll cache">
+      <table>
+        <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr><td>Fièvre (≥ 38 °C)</td><td>3</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Asthénie</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Anorexie</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Céphalées</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Myalgies / arthralgies</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Douleurs abdominales</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Vomissements</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Diarrhée</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Déshydratation (signes OMS)</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Hémorragie</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Dyspnée</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Altération de la conscience</td><td>3</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
           <tr><td>Convulsions</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
@@ -544,10 +696,10 @@
   <div data-pane="age" data-val="12–17" class="cache">
     <p class="sous">71 confirmés · 0 test-négatifs</p>
     <div class="tabs" data-tabs="f4">
-      <button data-val="J0–J2" class="actif">J0–J2 (0 signes RV+ ≥ 2)</button><button data-val="J3–J5" class="">J3–J5 (0 signes RV+ ≥ 2)</button><button data-val="J6+" class="">J6+ (0 signes RV+ ≥ 2)</button>
+      <button data-val="Phase sèche (J1–J3)" class="actif">Phase sèche (J1–J3) (0 signes RV+ ≥ 2)</button><button data-val="Phase humide (J3–J10)" class="">Phase humide (J3–J10) (0 signes RV+ ≥ 2)</button><button data-val="Complications (J7–J12)" class="">Complications (J7–J12) (0 signes RV+ ≥ 2)</button><button data-val="Convalescence (≥ J10)" class="">Convalescence (≥ J10) (0 signes RV+ ≥ 2)</button>
     </div>
     
-    <div data-pane="f4" data-val="J0–J2" class="scroll ">
+    <div data-pane="f4" data-val="Phase sèche (J1–J3)" class="scroll ">
       <table>
         <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
         <tbody>
@@ -598,12 +750,12 @@
       </table>
     </div>
     
-    <div data-pane="f4" data-val="J3–J5" class="scroll cache">
+    <div data-pane="f4" data-val="Phase humide (J3–J10)" class="scroll cache">
       <table>
         <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
         <tbody>
         
-          <tr><td>Fièvre (≥ 38 °C)</td><td>24</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          <tr><td>Fièvre (≥ 38 °C)</td><td>56</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
           <tr><td>Asthénie</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
@@ -636,7 +788,7 @@
           <tr><td>Dyspnée</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
-          <tr><td>Altération de la conscience</td><td>24</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          <tr><td>Altération de la conscience</td><td>56</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
           <tr><td>Convulsions</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
@@ -649,7 +801,7 @@
       </table>
     </div>
     
-    <div data-pane="f4" data-val="J6+" class="scroll cache">
+    <div data-pane="f4" data-val="Complications (J7–J12)" class="scroll cache">
       <table>
         <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
         <tbody>
@@ -688,6 +840,57 @@
           
         
           <tr><td>Altération de la conscience</td><td>17</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Convulsions</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Hoquet</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+        </tbody>
+      </table>
+    </div>
+    
+    <div data-pane="f4" data-val="Convalescence (≥ J10)" class="scroll cache">
+      <table>
+        <thead><tr><th>Signe</th><th>n conf.</th><th>n nég.</th><th>Prév. confirmés</th><th>Prév. test-nég.</th><th>Sensibilité (IC 95 %)</th><th>Spécificité (IC 95 %)</th><th>RV+ (IC 95 %)</th><th>RV–</th><th></th></tr></thead>
+        <tbody>
+        
+          <tr><td>Fièvre (≥ 38 °C)</td><td>6</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Asthénie</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Anorexie</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Céphalées</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Myalgies / arthralgies</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Douleurs abdominales</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Vomissements</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Diarrhée</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Déshydratation (signes OMS)</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Hémorragie</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Dyspnée</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
+          
+        
+          <tr><td>Altération de la conscience</td><td>6</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>
           
         
           <tr><td>Convulsions</td><td>0</td><td>0</td><td colspan="7" style="text-align:center;color:var(--muted)">effectif &lt; 5 — masqué</td></tr>

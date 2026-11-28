@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signes × périodes — Tableau de bord</title>
+<link rel="stylesheet" href="../../static/cohorte/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">PEDI-BUNDI 17
+    <small>Cohorte prospective MVE-Bundibugyo chez l'enfant de 0 à 17 ans — 17ᵉ épidémie, RDC</small>
+  </div>
+  <nav>
+    <div class="sep">Contexte</div>
+    <a href="../../contexte/index.html" class="">Épidémie — données publiées</a>
+    <div class="sep">Cohorte</div>
+    <a href="../index.html" class="">Vue d'ensemble &amp; recrutement</a>
+    <div class="sep">Signes cliniques — priorité</div>
+    <a href="index.html" class="actif"><b>Signes × périodes</b> (influence sur l'évolution)</a>
+    <a href="../aim1-trajectoire/index.html" class="">Aim 1 · Fréquence des signes par période</a>
+    <a href="../aim3-specificite/index.html" class="">Aim 3 · Spécificité des signes précoces</a>
+    <div class="sep">Suivi de l'étude</div>
+    <a href="../aim5-survivants/index.html" class="">Aim 5 · Survivants J30 / J90</a>
+    <a href="../qualite/index.html" class="">Qualité des données</a>
+    
+  </nav>
+  <div class="pied">Protocole v0.1 du 23/10/2026.<br>Cellules &lt; 5 observations masquées.<br>Case vide ≠ absence.</div>
+</aside>
+<main>
+  <header class="top">
+    <div>
+      <h1>Quels signes influencent l'évolution de la maladie, période par période ?</h1>
+      <p>Pour chaque signe mesuré à l'admission : sa fréquence, la létalité des enfants qui le présentent et de ceux qui ne le présentent pas, et l'odds ratio (OR) de décès avec son IC à 95 %. Les enfants sont classés selon la période de la maladie où tombe le jour de leur admission (J1 = premier jour des symptômes) : phase sèche J1–J3, phase humide J3–J10, complications J7–J12, convalescence ≥ J10. Les périodes se chevauchent : un enfant admis à J8 compte dans la phase humide et dans les complications. Enfants sortis guéris ou décédés uniquement.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+    
+    <div class="filtre">
+      <a href="../../signes-periodes/index.html" class="">Ituri + Nord-Kivu</a>
+      <a href="index.html" class="actif">Ituri</a><a href="../../nord-kivu/signes-periodes/index.html" class="">Nord-Kivu</a>
+    </div></div>
+  </header>
+  <div class="bandeau" style="background:#e8f1f8;border-color:#a9c8e0;color:#1d3d55"><b>Source : cohorte des centres de traitement</b> — CTE de Bunia (CME ALIMA, Elikya MSF, IMC HGR), de Nizi (ALIMA) et de Beni (IMC), exports du 20–22 nov. 2026, enfants de 0 à 17 ans confirmés. Ces fiches ne contiennent ni les 14 signes quotidiens (seuls fièvre et conscience à l'admission), ni de test-négatifs, ni le suivi J90 : les cases correspondantes restent « non renseignées ».</div>
+  <div class="bandeau" style="background:#eef3ee;border-color:#b9d3bd;color:#24452b"><b>Version publique.</b> Indicateurs <b>agrégés</b> calculés sur la cohorte des centres de traitement (5 CTE de l'Ituri et du Nord-Kivu) et chiffres déjà publiés. Aucune donnée individuelle ni identifiant de patient ; effectifs &lt; 5 masqués. Données préliminaires : à citer avec l'accord des centres de traitement.</div>
+  
+<div class="alerte" style="margin-bottom:16px">
+  <b>Signes disponibles.</b> Les fiches des centres de traitement ne relèvent pas les 14 signes du protocole (vomissements, diarrhée, hémorragie, hoquet…), seulement les mesures cliniques de l'admission, le TDR paludisme, l'état nutritionnel et le Ct. Ces signes seront ajoutés automatiquement dès que la fiche quotidienne PEDI-BUNDI sera saisie.
+  Lecture de l'OR : <span class="pill ko">&gt; 1, IC au-dessus de 1</span> le signe est associé à un risque de décès plus élevé ;
+  <span class="pill ok">&lt; 1, IC sous 1</span> associé à un risque plus faible ; sinon effet incertain. « — » : effectif &lt; 5 ou moins de 3 décès.
+</div>
+
+<div class="tabs" data-tabs="age">
+  <button data-val="tous" class="actif">Tous âges</button><button data-val="0–5">0–5 ans</button><button data-val="6–11">6–11 ans</button><button data-val="12–17">12–17 ans</button>
+</div>
+
+
+<div data-pane="age" data-val="tous" class="">
+  <div class="grid g4">
+    
+    <div class="card kpi" style="border-top:4px solid #E0A526">
+      <div class="l">Phase sèche (J1–J3)</div>
+      <div class="v">78 <span style="font-size:14px;color:var(--muted)">enfants</span></div>
+      <div class="s">16 décès — létalité 20.5 %</div>
+    </div>
+    
+    <div class="card kpi" style="border-top:4px solid #2F7FC1">
+      <div class="l">Phase humide (J3–J10)</div>
+      <div class="v">162 <span style="font-size:14px;color:var(--muted)">enfants</span></div>
+      <div class="s">41 décès — létalité 25.3 %</div>
+    </div>
+    
+    <div class="card kpi" style="border-top:4px solid #C62828">
+      <div class="l">Complications (J7–J12)</div>
+      <div class="v">41 <span style="font-size:14px;color:var(--muted)">enfants</span></div>
+      <div class="s">16 décès — létalité 39.0 %</div>
+    </div>
+    
+    <div class="card kpi" style="border-top:4px solid #2A9D8F">
+      <div class="l">Convalescence (≥ J10)</div>
+      <div class="v">14 <span style="font-size:14px;color:var(--muted)">enfants</span></div>
+      <div class="s">7 décès — létalité 50.0 %</div>
+    </div>
+    
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2>Synthèse : effet de chaque signe sur le risque de décès, selon la période</h2>
+    <p class="sous">Fréquence du signe à l'admission · OR de décès (IC 95 %). Couleur : rouge = aggrave, vert = protège, gris = incertain.</p>
+    <div class="scroll">
+    <table>
+      <thead>
+        <tr><th rowspan="2">Signe à l'admission</th><th colspan="2" style="text-align:center;border-bottom:3px solid #E0A526">Phase sèche (J1–J3)</th><th colspan="2" style="text-align:center;border-bottom:3px solid #2F7FC1">Phase humide (J3–J10)</th><th colspan="2" style="text-align:center;border-bottom:3px solid #C62828">Complications (J7–J12)</th><th colspan="2" style="text-align:center;border-bottom:3px solid #2A9D8F">Convalescence (≥ J10)</th></tr>
+        <tr><th>Fréquence</th><th>OR décès (IC 95 %)</th><th>Fréquence</th><th>OR décès (IC 95 %)</th><th>Fréquence</th><th>OR décès (IC 95 %)</th><th>Fréquence</th><th>OR décès (IC 95 %)</th></tr>
+      </thead>
+      <tbody>
+      
+        <tr><td>Fièvre ≥ 38 °C</td>
+        
+          <td>29.3 % <small style="color:var(--muted)">(n=75)</small></td>
+          <td style="color:#555">
+            1,83 <small>(0,56–5,97)</small></td>
+        
+          <td>20.8 % <small style="color:var(--muted)">(n=159)</small></td>
+          <td style="color:#555">
+            1,67 <small>(0,73–3,85)</small></td>
+        
+          <td>24.4 % <small style="color:var(--muted)">(n=41)</small></td>
+          <td style="color:#555">
+            3,15 <small>(0,72–13,73)</small></td>
+        
+          <td>35.7 % <small style="color:var(--muted)">(n=14)</small></td>
+          <td style="color:#555">
+            0,53 <small>(0,06–4,91)</small></td>
+        </tr>
+      
+        <tr><td>Altération de la conscience (AVPU ≠ A / GCS &lt; 15)</td>
+        
+          <td>3.9 % <small style="color:var(--muted)">(n=77)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>9.3 % <small style="color:var(--muted)">(n=161)</small></td>
+          <td style="color:#555">
+            1,53 <small>(0,49–4,77)</small></td>
+        
+          <td>9.8 % <small style="color:var(--muted)">(n=41)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>28.6 % <small style="color:var(--muted)">(n=14)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Tachycardie pour l&#x27;âge</td>
+        
+          <td>21.2 % <small style="color:var(--muted)">(n=66)</small></td>
+          <td style="color:#555">
+            1,15 <small>(0,27–4,89)</small></td>
+        
+          <td>19.2 % <small style="color:var(--muted)">(n=146)</small></td>
+          <td style="color:#555">
+            1,97 <small>(0,81–4,77)</small></td>
+        
+          <td>34.3 % <small style="color:var(--muted)">(n=35)</small></td>
+          <td style="color:#555">
+            2,29 <small>(0,54–9,63)</small></td>
+        
+          <td>46.2 % <small style="color:var(--muted)">(n=13)</small></td>
+          <td style="color:#555">
+            0,38 <small>(0,04–3,61)</small></td>
+        </tr>
+      
+        <tr><td>Tachypnée pour l&#x27;âge</td>
+        
+          <td>14.3 % <small style="color:var(--muted)">(n=49)</small></td>
+          <td style="color:#555">
+            1,7 <small>(0,28–10,41)</small></td>
+        
+          <td>16.7 % <small style="color:var(--muted)">(n=108)</small></td>
+          <td style="color:#555">
+            1,54 <small>(0,49–4,88)</small></td>
+        
+          <td>12.5 % <small style="color:var(--muted)">(n=24)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>25.0 % <small style="color:var(--muted)">(n=8)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Hypoxémie (SpO₂ &lt; 92 %)</td>
+        
+          <td>3.6 % <small style="color:var(--muted)">(n=55)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>5.3 % <small style="color:var(--muted)">(n=113)</small></td>
+          <td style="color:#555">
+            2,96 <small>(0,56–15,56)</small></td>
+        
+          <td>3.8 % <small style="color:var(--muted)">(n=26)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>0.0 % <small style="color:var(--muted)">(n=10)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Charge virale élevée (Ct &lt; 25)</td>
+        
+          <td>27.3 % <small style="color:var(--muted)">(n=77)</small></td>
+          <td style="background:#f6e0dc;color:#8a1c1c;font-weight:600">
+            7,58 <small>(2,27–25,26)</small></td>
+        
+          <td>30.2 % <small style="color:var(--muted)">(n=162)</small></td>
+          <td style="background:#f6e0dc;color:#8a1c1c;font-weight:600">
+            14,64 <small>(6,28–34,15)</small></td>
+        
+          <td>39.0 % <small style="color:var(--muted)">(n=41)</small></td>
+          <td style="background:#f6e0dc;color:#8a1c1c;font-weight:600">
+            15,75 <small>(3,32–74,72)</small></td>
+        
+          <td>35.7 % <small style="color:var(--muted)">(n=14)</small></td>
+          <td style="color:#555">
+            8,0 <small>(0,6–106,94)</small></td>
+        </tr>
+      
+        <tr><td>Paludisme associé (TDR +)</td>
+        
+          <td>42.9 % <small style="color:var(--muted)">(n=7)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>38.1 % <small style="color:var(--muted)">(n=21)</small></td>
+          <td style="background:#f6e0dc;color:#8a1c1c;font-weight:600">
+            9,17 <small>(1,15–73,24)</small></td>
+        
+          <td>75.0 % <small style="color:var(--muted)">(n=8)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>— <small style="color:var(--muted)">(n=4)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Malnutrition à l&#x27;admission</td>
+        
+          <td>0.0 % <small style="color:var(--muted)">(n=69)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>0.8 % <small style="color:var(--muted)">(n=133)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>0.0 % <small style="color:var(--muted)">(n=30)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>0.0 % <small style="color:var(--muted)">(n=10)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    
+    <div class="card">
+      <h2 style="border-left:4px solid #E0A526;padding-left:8px">Phase sèche (J1–J3)</h2>
+      <p class="sous">OR de décès (échelle logarithmique) ; ligne verticale = 1 (pas d'effet).</p>
+      <canvas id="forest-1-1" height="230"></canvas>
+      <table style="margin-top:10px">
+        <thead><tr><th>Signe</th><th>Létalité si présent</th><th>si absent</th></tr></thead>
+        <tbody><tr><td style="white-space:normal">Fièvre ≥ 38 °C</td><td>27.3 %</td><td>17.0 %</td></tr><tr><td style="white-space:normal">Altération de la conscience (AVPU ≠ A / GCS &lt; 15)</td><td>—</td><td>21.6 %</td></tr><tr><td style="white-space:normal">Tachycardie pour l&#x27;âge</td><td>21.4 %</td><td>19.2 %</td></tr><tr><td style="white-space:normal">Tachypnée pour l&#x27;âge</td><td>28.6 %</td><td>19.0 %</td></tr><tr><td style="white-space:normal">Hypoxémie (SpO₂ &lt; 92 %)</td><td>—</td><td>18.9 %</td></tr><tr><td style="white-space:normal">Charge virale élevée (Ct &lt; 25)</td><td>47.6 %</td><td>10.7 %</td></tr><tr><td style="white-space:normal">Paludisme associé (TDR +)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Malnutrition à l&#x27;admission</td><td>—</td><td>18.8 %</td></tr></tbody>
+      </table>
+    </div>
+    
+    <div class="card">
+      <h2 style="border-left:4px solid #2F7FC1;padding-left:8px">Phase humide (J3–J10)</h2>
+      <p class="sous">OR de décès (échelle logarithmique) ; ligne verticale = 1 (pas d'effet).</p>
+      <canvas id="forest-1-2" height="230"></canvas>
+      <table style="margin-top:10px">
+        <thead><tr><th>Signe</th><th>Létalité si présent</th><th>si absent</th></tr></thead>
+        <tbody><tr><td style="white-space:normal">Fièvre ≥ 38 °C</td><td>33.3 %</td><td>23.0 %</td></tr><tr><td style="white-space:normal">Altération de la conscience (AVPU ≠ A / GCS &lt; 15)</td><td>33.3 %</td><td>24.7 %</td></tr><tr><td style="white-space:normal">Tachycardie pour l&#x27;âge</td><td>35.7 %</td><td>22.0 %</td></tr><tr><td style="white-space:normal">Tachypnée pour l&#x27;âge</td><td>27.8 %</td><td>20.0 %</td></tr><tr><td style="white-space:normal">Hypoxémie (SpO₂ &lt; 92 %)</td><td>50.0 %</td><td>25.2 %</td></tr><tr><td style="white-space:normal">Charge virale élevée (Ct &lt; 25)</td><td>61.2 %</td><td>9.7 %</td></tr><tr><td style="white-space:normal">Paludisme associé (TDR +)</td><td>62.5 %</td><td>15.4 %</td></tr><tr><td style="white-space:normal">Malnutrition à l&#x27;admission</td><td>—</td><td>22.0 %</td></tr></tbody>
+      </table>
+    </div>
+    
+    <div class="card">
+      <h2 style="border-left:4px solid #C62828;padding-left:8px">Complications (J7–J12)</h2>
+      <p class="sous">OR de décès (échelle logarithmique) ; ligne verticale = 1 (pas d'effet).</p>
+      <canvas id="forest-1-3" height="230"></canvas>
+      <table style="margin-top:10px">
+        <thead><tr><th>Signe</th><th>Létalité si présent</th><th>si absent</th></tr></thead>
+        <tbody><tr><td style="white-space:normal">Fièvre ≥ 38 °C</td><td>60.0 %</td><td>32.3 %</td></tr><tr><td style="white-space:normal">Altération de la conscience (AVPU ≠ A / GCS &lt; 15)</td><td>—</td><td>35.1 %</td></tr><tr><td style="white-space:normal">Tachycardie pour l&#x27;âge</td><td>50.0 %</td><td>30.4 %</td></tr><tr><td style="white-space:normal">Tachypnée pour l&#x27;âge</td><td>—</td><td>28.6 %</td></tr><tr><td style="white-space:normal">Hypoxémie (SpO₂ &lt; 92 %)</td><td>—</td><td>28.0 %</td></tr><tr><td style="white-space:normal">Charge virale élevée (Ct &lt; 25)</td><td>75.0 %</td><td>16.0 %</td></tr><tr><td style="white-space:normal">Paludisme associé (TDR +)</td><td>83.3 %</td><td>—</td></tr><tr><td style="white-space:normal">Malnutrition à l&#x27;admission</td><td>—</td><td>40.0 %</td></tr></tbody>
+      </table>
+    </div>
+    
+    <div class="card">
+      <h2 style="border-left:4px solid #2A9D8F;padding-left:8px">Convalescence (≥ J10)</h2>
+      <p class="sous">OR de décès (échelle logarithmique) ; ligne verticale = 1 (pas d'effet).</p>
+      <canvas id="forest-1-4" height="230"></canvas>
+      <table style="margin-top:10px">
+        <thead><tr><th>Signe</th><th>Létalité si présent</th><th>si absent</th></tr></thead>
+        <tbody><tr><td style="white-space:normal">Fièvre ≥ 38 °C</td><td>40.0 %</td><td>55.6 %</td></tr><tr><td style="white-space:normal">Altération de la conscience (AVPU ≠ A / GCS &lt; 15)</td><td>—</td><td>30.0 %</td></tr><tr><td style="white-space:normal">Tachycardie pour l&#x27;âge</td><td>33.3 %</td><td>57.1 %</td></tr><tr><td style="white-space:normal">Tachypnée pour l&#x27;âge</td><td>—</td><td>33.3 %</td></tr><tr><td style="white-space:normal">Hypoxémie (SpO₂ &lt; 92 %)</td><td>—</td><td>30.0 %</td></tr><tr><td style="white-space:normal">Charge virale élevée (Ct &lt; 25)</td><td>80.0 %</td><td>33.3 %</td></tr><tr><td style="white-space:normal">Paludisme associé (TDR +)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Malnutrition à l&#x27;admission</td><td>—</td><td>50.0 %</td></tr></tbody>
+      </table>
+    </div>
+    
+  </div>
+</div>
+
+<div data-pane="age" data-val="0–5" class="cache">
+  <div class="grid g4">
+    
+    <div class="card kpi" style="border-top:4px solid #E0A526">
+      <div class="l">Phase sèche (J1–J3)</div>
+      <div class="v">28 <span style="font-size:14px;color:var(--muted)">enfants</span></div>
+      <div class="s">10 décès — létalité 35.7 %</div>
+    </div>
+    
+    <div class="card kpi" style="border-top:4px solid #2F7FC1">
+      <div class="l">Phase humide (J3–J10)</div>
+      <div class="v">61 <span style="font-size:14px;color:var(--muted)">enfants</span></div>
+      <div class="s">19 décès — létalité 31.1 %</div>
+    </div>
+    
+    <div class="card kpi" style="border-top:4px solid #C62828">
+      <div class="l">Complications (J7–J12)</div>
+      <div class="v">12 <span style="font-size:14px;color:var(--muted)">enfants</span></div>
+      <div class="s">6 décès — létalité 50.0 %</div>
+    </div>
+    
+    <div class="card kpi" style="border-top:4px solid #2A9D8F">
+      <div class="l">Convalescence (≥ J10)</div>
+      <div class="v">5 <span style="font-size:14px;color:var(--muted)">enfants</span></div>
+      <div class="s">3 décès — létalité 60.0 %</div>
+    </div>
+    
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2>Synthèse : effet de chaque signe sur le risque de décès, selon la période</h2>
+    <p class="sous">Fréquence du signe à l'admission · OR de décès (IC 95 %). Couleur : rouge = aggrave, vert = protège, gris = incertain.</p>
+    <div class="scroll">
+    <table>
+      <thead>
+        <tr><th rowspan="2">Signe à l'admission</th><th colspan="2" style="text-align:center;border-bottom:3px solid #E0A526">Phase sèche (J1–J3)</th><th colspan="2" style="text-align:center;border-bottom:3px solid #2F7FC1">Phase humide (J3–J10)</th><th colspan="2" style="text-align:center;border-bottom:3px solid #C62828">Complications (J7–J12)</th><th colspan="2" style="text-align:center;border-bottom:3px solid #2A9D8F">Convalescence (≥ J10)</th></tr>
+        <tr><th>Fréquence</th><th>OR décès (IC 95 %)</th><th>Fréquence</th><th>OR décès (IC 95 %)</th><th>Fréquence</th><th>OR décès (IC 95 %)</th><th>Fréquence</th><th>OR décès (IC 95 %)</th></tr>
+      </thead>
+      <tbody>
+      
+        <tr><td>Fièvre ≥ 38 °C</td>
+        
+          <td>28.0 % <small style="color:var(--muted)">(n=25)</small></td>
+          <td style="color:#555">
+            3,47 <small>(0,56–21,35)</small></td>
+        
+          <td>22.4 % <small style="color:var(--muted)">(n=58)</small></td>
+          <td style="color:#555">
+            3,61 <small>(1,0–13,04)</small></td>
+        
+          <td>33.3 % <small style="color:var(--muted)">(n=12)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>0.0 % <small style="color:var(--muted)">(n=5)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Altération de la conscience (AVPU ≠ A / GCS &lt; 15)</td>
+        
+          <td>7.4 % <small style="color:var(--muted)">(n=27)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>13.3 % <small style="color:var(--muted)">(n=60)</small></td>
+          <td style="color:#555">
+            0,69 <small>(0,13–3,76)</small></td>
+        
+          <td>0.0 % <small style="color:var(--muted)">(n=12)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>20.0 % <small style="color:var(--muted)">(n=5)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Tachycardie pour l&#x27;âge</td>
+        
+          <td>9.5 % <small style="color:var(--muted)">(n=21)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>9.6 % <small style="color:var(--muted)">(n=52)</small></td>
+          <td style="color:#555">
+            0,53 <small>(0,05–5,19)</small></td>
+        
+          <td>20.0 % <small style="color:var(--muted)">(n=10)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>40.0 % <small style="color:var(--muted)">(n=5)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Tachypnée pour l&#x27;âge</td>
+        
+          <td>6.7 % <small style="color:var(--muted)">(n=15)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>15.4 % <small style="color:var(--muted)">(n=39)</small></td>
+          <td style="color:#555">
+            0,15 <small>(0,01–2,91)</small></td>
+        
+          <td>0.0 % <small style="color:var(--muted)">(n=6)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>— <small style="color:var(--muted)">(n=3)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Hypoxémie (SpO₂ &lt; 92 %)</td>
+        
+          <td>5.9 % <small style="color:var(--muted)">(n=17)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>9.8 % <small style="color:var(--muted)">(n=41)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>12.5 % <small style="color:var(--muted)">(n=8)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>— <small style="color:var(--muted)">(n=4)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Charge virale élevée (Ct &lt; 25)</td>
+        
+          <td>37.0 % <small style="color:var(--muted)">(n=27)</small></td>
+          <td style="background:#f6e0dc;color:#8a1c1c;font-weight:600">
+            10,89 <small>(1,73–68,54)</small></td>
+        
+          <td>36.1 % <small style="color:var(--muted)">(n=61)</small></td>
+          <td style="background:#f6e0dc;color:#8a1c1c;font-weight:600">
+            18,75 <small>(4,77–73,74)</small></td>
+        
+          <td>33.3 % <small style="color:var(--muted)">(n=12)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>20.0 % <small style="color:var(--muted)">(n=5)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Paludisme associé (TDR +)</td>
+        
+          <td>— <small style="color:var(--muted)">(n=2)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>— <small style="color:var(--muted)">(n=4)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>— <small style="color:var(--muted)">(n=0)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>— <small style="color:var(--muted)">(n=1)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Malnutrition à l&#x27;admission</td>
+        
+          <td>0.0 % <small style="color:var(--muted)">(n=26)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>1.9 % <small style="color:var(--muted)">(n=53)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>0.0 % <small style="color:var(--muted)">(n=10)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>0.0 % <small style="color:var(--muted)">(n=5)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    
+    <div class="card">
+      <h2 style="border-left:4px solid #E0A526;padding-left:8px">Phase sèche (J1–J3)</h2>
+      <p class="sous">OR de décès (échelle logarithmique) ; ligne verticale = 1 (pas d'effet).</p>
+      <canvas id="forest-2-1" height="230"></canvas>
+      <table style="margin-top:10px">
+        <thead><tr><th>Signe</th><th>Létalité si présent</th><th>si absent</th></tr></thead>
+        <tbody><tr><td style="white-space:normal">Fièvre ≥ 38 °C</td><td>57.1 %</td><td>27.8 %</td></tr><tr><td style="white-space:normal">Altération de la conscience (AVPU ≠ A / GCS &lt; 15)</td><td>—</td><td>40.0 %</td></tr><tr><td style="white-space:normal">Tachycardie pour l&#x27;âge</td><td>—</td><td>36.8 %</td></tr><tr><td style="white-space:normal">Tachypnée pour l&#x27;âge</td><td>—</td><td>35.7 %</td></tr><tr><td style="white-space:normal">Hypoxémie (SpO₂ &lt; 92 %)</td><td>—</td><td>37.5 %</td></tr><tr><td style="white-space:normal">Charge virale élevée (Ct &lt; 25)</td><td>70.0 %</td><td>17.6 %</td></tr><tr><td style="white-space:normal">Paludisme associé (TDR +)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Malnutrition à l&#x27;admission</td><td>—</td><td>34.6 %</td></tr></tbody>
+      </table>
+    </div>
+    
+    <div class="card">
+      <h2 style="border-left:4px solid #2F7FC1;padding-left:8px">Phase humide (J3–J10)</h2>
+      <p class="sous">OR de décès (échelle logarithmique) ; ligne verticale = 1 (pas d'effet).</p>
+      <canvas id="forest-2-2" height="230"></canvas>
+      <table style="margin-top:10px">
+        <thead><tr><th>Signe</th><th>Létalité si présent</th><th>si absent</th></tr></thead>
+        <tbody><tr><td style="white-space:normal">Fièvre ≥ 38 °C</td><td>53.8 %</td><td>24.4 %</td></tr><tr><td style="white-space:normal">Altération de la conscience (AVPU ≠ A / GCS &lt; 15)</td><td>25.0 %</td><td>32.7 %</td></tr><tr><td style="white-space:normal">Tachycardie pour l&#x27;âge</td><td>20.0 %</td><td>31.9 %</td></tr><tr><td style="white-space:normal">Tachypnée pour l&#x27;âge</td><td>0.0 %</td><td>33.3 %</td></tr><tr><td style="white-space:normal">Hypoxémie (SpO₂ &lt; 92 %)</td><td>—</td><td>35.1 %</td></tr><tr><td style="white-space:normal">Charge virale élevée (Ct &lt; 25)</td><td>68.2 %</td><td>10.3 %</td></tr><tr><td style="white-space:normal">Paludisme associé (TDR +)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Malnutrition à l&#x27;admission</td><td>—</td><td>30.8 %</td></tr></tbody>
+      </table>
+    </div>
+    
+    <div class="card">
+      <h2 style="border-left:4px solid #C62828;padding-left:8px">Complications (J7–J12)</h2>
+      <p class="sous">OR de décès (échelle logarithmique) ; ligne verticale = 1 (pas d'effet).</p>
+      <canvas id="forest-2-3" height="230"></canvas>
+      <table style="margin-top:10px">
+        <thead><tr><th>Signe</th><th>Létalité si présent</th><th>si absent</th></tr></thead>
+        <tbody><tr><td style="white-space:normal">Fièvre ≥ 38 °C</td><td>—</td><td>37.5 %</td></tr><tr><td style="white-space:normal">Altération de la conscience (AVPU ≠ A / GCS &lt; 15)</td><td>—</td><td>50.0 %</td></tr><tr><td style="white-space:normal">Tachycardie pour l&#x27;âge</td><td>—</td><td>62.5 %</td></tr><tr><td style="white-space:normal">Tachypnée pour l&#x27;âge</td><td>—</td><td>50.0 %</td></tr><tr><td style="white-space:normal">Hypoxémie (SpO₂ &lt; 92 %)</td><td>—</td><td>42.9 %</td></tr><tr><td style="white-space:normal">Charge virale élevée (Ct &lt; 25)</td><td>—</td><td>25.0 %</td></tr><tr><td style="white-space:normal">Paludisme associé (TDR +)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Malnutrition à l&#x27;admission</td><td>—</td><td>50.0 %</td></tr></tbody>
+      </table>
+    </div>
+    
+    <div class="card">
+      <h2 style="border-left:4px solid #2A9D8F;padding-left:8px">Convalescence (≥ J10)</h2>
+      <p class="sous">OR de décès (échelle logarithmique) ; ligne verticale = 1 (pas d'effet).</p>
+      <canvas id="forest-2-4" height="230"></canvas>
+      <table style="margin-top:10px">
+        <thead><tr><th>Signe</th><th>Létalité si présent</th><th>si absent</th></tr></thead>
+        <tbody><tr><td style="white-space:normal">Fièvre ≥ 38 °C</td><td>—</td><td>60.0 %</td></tr><tr><td style="white-space:normal">Altération de la conscience (AVPU ≠ A / GCS &lt; 15)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Tachycardie pour l&#x27;âge</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Tachypnée pour l&#x27;âge</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Hypoxémie (SpO₂ &lt; 92 %)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Charge virale élevée (Ct &lt; 25)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Paludisme associé (TDR +)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Malnutrition à l&#x27;admission</td><td>—</td><td>60.0 %</td></tr></tbody>
+      </table>
+    </div>
+    
+  </div>
+</div>
+
+<div data-pane="age" data-val="6–11" class="cache">
+  <div class="grid g4">
+    
+    <div class="card kpi" style="border-top:4px solid #E0A526">
+      <div class="l">Phase sèche (J1–J3)</div>
+      <div class="v">21 <span style="font-size:14px;color:var(--muted)">enfants</span></div>
+      <div class="s">3 décès — létalité 14.3 %</div>
+    </div>
+    
+    <div class="card kpi" style="border-top:4px solid #2F7FC1">
+      <div class="l">Phase humide (J3–J10)</div>
+      <div class="v">46 <span style="font-size:14px;color:var(--muted)">enfants</span></div>
+      <div class="s">9 décès — létalité 19.6 %</div>
+    </div>
+    
+    <div class="card kpi" style="border-top:4px solid #C62828">
+      <div class="l">Complications (J7–J12)</div>
+      <div class="v">12 <span style="font-size:14px;color:var(--muted)">enfants</span></div>
+      <div class="s">4 décès — létalité 33.3 %</div>
+    </div>
+    
+    <div class="card kpi" style="border-top:4px solid #2A9D8F">
+      <div class="l">Convalescence (≥ J10)</div>
+      <div class="v">3 <span style="font-size:14px;color:var(--muted)">enfants</span></div>
+      <div class="s">1 décès — létalité —</div>
+    </div>
+    
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2>Synthèse : effet de chaque signe sur le risque de décès, selon la période</h2>
+    <p class="sous">Fréquence du signe à l'admission · OR de décès (IC 95 %). Couleur : rouge = aggrave, vert = protège, gris = incertain.</p>
+    <div class="scroll">
+    <table>
+      <thead>
+        <tr><th rowspan="2">Signe à l'admission</th><th colspan="2" style="text-align:center;border-bottom:3px solid #E0A526">Phase sèche (J1–J3)</th><th colspan="2" style="text-align:center;border-bottom:3px solid #2F7FC1">Phase humide (J3–J10)</th><th colspan="2" style="text-align:center;border-bottom:3px solid #C62828">Complications (J7–J12)</th><th colspan="2" style="text-align:center;border-bottom:3px solid #2A9D8F">Convalescence (≥ J10)</th></tr>
+        <tr><th>Fréquence</th><th>OR décès (IC 95 %)</th><th>Fréquence</th><th>OR décès (IC 95 %)</th><th>Fréquence</th><th>OR décès (IC 95 %)</th><th>Fréquence</th><th>OR décès (IC 95 %)</th></tr>
+      </thead>
+      <tbody>
+      
+        <tr><td>Fièvre ≥ 38 °C</td>
+        
+          <td>28.6 % <small style="color:var(--muted)">(n=21)</small></td>
+          <td style="color:#555">
+            1,3 <small>(0,1–17,73)</small></td>
+        
+          <td>15.2 % <small style="color:var(--muted)">(n=46)</small></td>
+          <td style="color:#555">
+            4,12 <small>(0,73–23,3)</small></td>
+        
+          <td>25.0 % <small style="color:var(--muted)">(n=12)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>— <small style="color:var(--muted)">(n=3)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Altération de la conscience (AVPU ≠ A / GCS &lt; 15)</td>
+        
+          <td>4.8 % <small style="color:var(--muted)">(n=21)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>6.5 % <small style="color:var(--muted)">(n=46)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>8.3 % <small style="color:var(--muted)">(n=12)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>— <small style="color:var(--muted)">(n=3)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Tachycardie pour l&#x27;âge</td>
+        
+          <td>16.7 % <small style="color:var(--muted)">(n=18)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>16.7 % <small style="color:var(--muted)">(n=42)</small></td>
+          <td style="background:#f6e0dc;color:#8a1c1c;font-weight:600">
+            14,22 <small>(2,11–95,88)</small></td>
+        
+          <td>30.0 % <small style="color:var(--muted)">(n=10)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>— <small style="color:var(--muted)">(n=3)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Tachypnée pour l&#x27;âge</td>
+        
+          <td>7.1 % <small style="color:var(--muted)">(n=14)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>6.5 % <small style="color:var(--muted)">(n=31)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>14.3 % <small style="color:var(--muted)">(n=7)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>— <small style="color:var(--muted)">(n=2)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Hypoxémie (SpO₂ &lt; 92 %)</td>
+        
+          <td>5.9 % <small style="color:var(--muted)">(n=17)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>3.2 % <small style="color:var(--muted)">(n=31)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>0.0 % <small style="color:var(--muted)">(n=8)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>— <small style="color:var(--muted)">(n=3)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Charge virale élevée (Ct &lt; 25)</td>
+        
+          <td>23.8 % <small style="color:var(--muted)">(n=21)</small></td>
+          <td style="color:#555">
+            1,75 <small>(0,12–24,65)</small></td>
+        
+          <td>30.4 % <small style="color:var(--muted)">(n=46)</small></td>
+          <td style="background:#f6e0dc;color:#8a1c1c;font-weight:600">
+            15,0 <small>(2,55–88,4)</small></td>
+        
+          <td>58.3 % <small style="color:var(--muted)">(n=12)</small></td>
+          <td style="color:#555">
+            14,14 <small>(0,57–352,02)</small></td>
+        
+          <td>— <small style="color:var(--muted)">(n=3)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Paludisme associé (TDR +)</td>
+        
+          <td>— <small style="color:var(--muted)">(n=2)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>42.9 % <small style="color:var(--muted)">(n=7)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>— <small style="color:var(--muted)">(n=2)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>— <small style="color:var(--muted)">(n=1)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Malnutrition à l&#x27;admission</td>
+        
+          <td>0.0 % <small style="color:var(--muted)">(n=16)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>0.0 % <small style="color:var(--muted)">(n=36)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>0.0 % <small style="color:var(--muted)">(n=9)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>— <small style="color:var(--muted)">(n=2)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    
+    <div class="card">
+      <h2 style="border-left:4px solid #E0A526;padding-left:8px">Phase sèche (J1–J3)</h2>
+      <p class="sous">OR de décès (échelle logarithmique) ; ligne verticale = 1 (pas d'effet).</p>
+      <canvas id="forest-3-1" height="230"></canvas>
+      <table style="margin-top:10px">
+        <thead><tr><th>Signe</th><th>Létalité si présent</th><th>si absent</th></tr></thead>
+        <tbody><tr><td style="white-space:normal">Fièvre ≥ 38 °C</td><td>16.7 %</td><td>13.3 %</td></tr><tr><td style="white-space:normal">Altération de la conscience (AVPU ≠ A / GCS &lt; 15)</td><td>—</td><td>15.0 %</td></tr><tr><td style="white-space:normal">Tachycardie pour l&#x27;âge</td><td>—</td><td>13.3 %</td></tr><tr><td style="white-space:normal">Tachypnée pour l&#x27;âge</td><td>—</td><td>15.4 %</td></tr><tr><td style="white-space:normal">Hypoxémie (SpO₂ &lt; 92 %)</td><td>—</td><td>12.5 %</td></tr><tr><td style="white-space:normal">Charge virale élevée (Ct &lt; 25)</td><td>20.0 %</td><td>12.5 %</td></tr><tr><td style="white-space:normal">Paludisme associé (TDR +)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Malnutrition à l&#x27;admission</td><td>—</td><td>12.5 %</td></tr></tbody>
+      </table>
+    </div>
+    
+    <div class="card">
+      <h2 style="border-left:4px solid #2F7FC1;padding-left:8px">Phase humide (J3–J10)</h2>
+      <p class="sous">OR de décès (échelle logarithmique) ; ligne verticale = 1 (pas d'effet).</p>
+      <canvas id="forest-3-2" height="230"></canvas>
+      <table style="margin-top:10px">
+        <thead><tr><th>Signe</th><th>Létalité si présent</th><th>si absent</th></tr></thead>
+        <tbody><tr><td style="white-space:normal">Fièvre ≥ 38 °C</td><td>42.9 %</td><td>15.4 %</td></tr><tr><td style="white-space:normal">Altération de la conscience (AVPU ≠ A / GCS &lt; 15)</td><td>—</td><td>20.9 %</td></tr><tr><td style="white-space:normal">Tachycardie pour l&#x27;âge</td><td>57.1 %</td><td>8.6 %</td></tr><tr><td style="white-space:normal">Tachypnée pour l&#x27;âge</td><td>—</td><td>13.8 %</td></tr><tr><td style="white-space:normal">Hypoxémie (SpO₂ &lt; 92 %)</td><td>—</td><td>20.0 %</td></tr><tr><td style="white-space:normal">Charge virale élevée (Ct &lt; 25)</td><td>50.0 %</td><td>6.2 %</td></tr><tr><td style="white-space:normal">Paludisme associé (TDR +)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Malnutrition à l&#x27;admission</td><td>—</td><td>16.7 %</td></tr></tbody>
+      </table>
+    </div>
+    
+    <div class="card">
+      <h2 style="border-left:4px solid #C62828;padding-left:8px">Complications (J7–J12)</h2>
+      <p class="sous">OR de décès (échelle logarithmique) ; ligne verticale = 1 (pas d'effet).</p>
+      <canvas id="forest-3-3" height="230"></canvas>
+      <table style="margin-top:10px">
+        <thead><tr><th>Signe</th><th>Létalité si présent</th><th>si absent</th></tr></thead>
+        <tbody><tr><td style="white-space:normal">Fièvre ≥ 38 °C</td><td>—</td><td>22.2 %</td></tr><tr><td style="white-space:normal">Altération de la conscience (AVPU ≠ A / GCS &lt; 15)</td><td>—</td><td>27.3 %</td></tr><tr><td style="white-space:normal">Tachycardie pour l&#x27;âge</td><td>—</td><td>0.0 %</td></tr><tr><td style="white-space:normal">Tachypnée pour l&#x27;âge</td><td>—</td><td>33.3 %</td></tr><tr><td style="white-space:normal">Hypoxémie (SpO₂ &lt; 92 %)</td><td>—</td><td>37.5 %</td></tr><tr><td style="white-space:normal">Charge virale élevée (Ct &lt; 25)</td><td>57.1 %</td><td>0.0 %</td></tr><tr><td style="white-space:normal">Paludisme associé (TDR +)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Malnutrition à l&#x27;admission</td><td>—</td><td>33.3 %</td></tr></tbody>
+      </table>
+    </div>
+    
+    <div class="card">
+      <h2 style="border-left:4px solid #2A9D8F;padding-left:8px">Convalescence (≥ J10)</h2>
+      <p class="sous">OR de décès (échelle logarithmique) ; ligne verticale = 1 (pas d'effet).</p>
+      <canvas id="forest-3-4" height="230"></canvas>
+      <table style="margin-top:10px">
+        <thead><tr><th>Signe</th><th>Létalité si présent</th><th>si absent</th></tr></thead>
+        <tbody><tr><td style="white-space:normal">Fièvre ≥ 38 °C</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Altération de la conscience (AVPU ≠ A / GCS &lt; 15)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Tachycardie pour l&#x27;âge</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Tachypnée pour l&#x27;âge</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Hypoxémie (SpO₂ &lt; 92 %)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Charge virale élevée (Ct &lt; 25)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Paludisme associé (TDR +)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Malnutrition à l&#x27;admission</td><td>—</td><td>—</td></tr></tbody>
+      </table>
+    </div>
+    
+  </div>
+</div>
+
+<div data-pane="age" data-val="12–17" class="cache">
+  <div class="grid g4">
+    
+    <div class="card kpi" style="border-top:4px solid #E0A526">
+      <div class="l">Phase sèche (J1–J3)</div>
+      <div class="v">29 <span style="font-size:14px;color:var(--muted)">enfants</span></div>
+      <div class="s">3 décès — létalité 10.3 %</div>
+    </div>
+    
+    <div class="card kpi" style="border-top:4px solid #2F7FC1">
+      <div class="l">Phase humide (J3–J10)</div>
+      <div class="v">55 <span style="font-size:14px;color:var(--muted)">enfants</span></div>
+      <div class="s">13 décès — létalité 23.6 %</div>
+    </div>
+    
+    <div class="card kpi" style="border-top:4px solid #C62828">
+      <div class="l">Complications (J7–J12)</div>
+      <div class="v">17 <span style="font-size:14px;color:var(--muted)">enfants</span></div>
+      <div class="s">6 décès — létalité 35.3 %</div>
+    </div>
+    
+    <div class="card kpi" style="border-top:4px solid #2A9D8F">
+      <div class="l">Convalescence (≥ J10)</div>
+      <div class="v">6 <span style="font-size:14px;color:var(--muted)">enfants</span></div>
+      <div class="s">3 décès — létalité 50.0 %</div>
+    </div>
+    
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2>Synthèse : effet de chaque signe sur le risque de décès, selon la période</h2>
+    <p class="sous">Fréquence du signe à l'admission · OR de décès (IC 95 %). Couleur : rouge = aggrave, vert = protège, gris = incertain.</p>
+    <div class="scroll">
+    <table>
+      <thead>
+        <tr><th rowspan="2">Signe à l'admission</th><th colspan="2" style="text-align:center;border-bottom:3px solid #E0A526">Phase sèche (J1–J3)</th><th colspan="2" style="text-align:center;border-bottom:3px solid #2F7FC1">Phase humide (J3–J10)</th><th colspan="2" style="text-align:center;border-bottom:3px solid #C62828">Complications (J7–J12)</th><th colspan="2" style="text-align:center;border-bottom:3px solid #2A9D8F">Convalescence (≥ J10)</th></tr>
+        <tr><th>Fréquence</th><th>OR décès (IC 95 %)</th><th>Fréquence</th><th>OR décès (IC 95 %)</th><th>Fréquence</th><th>OR décès (IC 95 %)</th><th>Fréquence</th><th>OR décès (IC 95 %)</th></tr>
+      </thead>
+      <tbody>
+      
+        <tr><td>Fièvre ≥ 38 °C</td>
+        
+          <td>31.0 % <small style="color:var(--muted)">(n=29)</small></td>
+          <td style="color:#555">
+            1,12 <small>(0,09–14,28)</small></td>
+        
+          <td>23.6 % <small style="color:var(--muted)">(n=55)</small></td>
+          <td style="color:#555">
+            0,21 <small>(0,02–1,78)</small></td>
+        
+          <td>17.6 % <small style="color:var(--muted)">(n=17)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>33.3 % <small style="color:var(--muted)">(n=6)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Altération de la conscience (AVPU ≠ A / GCS &lt; 15)</td>
+        
+          <td>0.0 % <small style="color:var(--muted)">(n=29)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>7.3 % <small style="color:var(--muted)">(n=55)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>17.6 % <small style="color:var(--muted)">(n=17)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>33.3 % <small style="color:var(--muted)">(n=6)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Tachycardie pour l&#x27;âge</td>
+        
+          <td>33.3 % <small style="color:var(--muted)">(n=27)</small></td>
+          <td style="color:#555">
+            4,86 <small>(0,38–62,63)</small></td>
+        
+          <td>30.8 % <small style="color:var(--muted)">(n=52)</small></td>
+          <td style="color:#555">
+            1,59 <small>(0,43–5,94)</small></td>
+        
+          <td>46.7 % <small style="color:var(--muted)">(n=15)</small></td>
+          <td style="color:#555">
+            2,25 <small>(0,25–20,13)</small></td>
+        
+          <td>60.0 % <small style="color:var(--muted)">(n=5)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Tachypnée pour l&#x27;âge</td>
+        
+          <td>25.0 % <small style="color:var(--muted)">(n=20)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>26.3 % <small style="color:var(--muted)">(n=38)</small></td>
+          <td style="color:#555">
+            5,56 <small>(0,97–31,72)</small></td>
+        
+          <td>18.2 % <small style="color:var(--muted)">(n=11)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>— <small style="color:var(--muted)">(n=3)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Hypoxémie (SpO₂ &lt; 92 %)</td>
+        
+          <td>0.0 % <small style="color:var(--muted)">(n=21)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>2.4 % <small style="color:var(--muted)">(n=41)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>0.0 % <small style="color:var(--muted)">(n=10)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>— <small style="color:var(--muted)">(n=3)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Charge virale élevée (Ct &lt; 25)</td>
+        
+          <td>20.7 % <small style="color:var(--muted)">(n=29)</small></td>
+          <td style="color:#555">
+            11,0 <small>(0,8–152,05)</small></td>
+        
+          <td>23.6 % <small style="color:var(--muted)">(n=55)</small></td>
+          <td style="background:#f6e0dc;color:#8a1c1c;font-weight:600">
+            11,84 <small>(2,76–50,79)</small></td>
+        
+          <td>29.4 % <small style="color:var(--muted)">(n=17)</small></td>
+          <td style="background:#f6e0dc;color:#8a1c1c;font-weight:600">
+            20,0 <small>(1,39–287,61)</small></td>
+        
+          <td>33.3 % <small style="color:var(--muted)">(n=6)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Paludisme associé (TDR +)</td>
+        
+          <td>— <small style="color:var(--muted)">(n=3)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>30.0 % <small style="color:var(--muted)">(n=10)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>66.7 % <small style="color:var(--muted)">(n=6)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>— <small style="color:var(--muted)">(n=2)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+        <tr><td>Malnutrition à l&#x27;admission</td>
+        
+          <td>0.0 % <small style="color:var(--muted)">(n=27)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>0.0 % <small style="color:var(--muted)">(n=44)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>0.0 % <small style="color:var(--muted)">(n=11)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        
+          <td>— <small style="color:var(--muted)">(n=3)</small></td>
+          <td style="color:var(--muted)">
+            —</td>
+        </tr>
+      
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    
+    <div class="card">
+      <h2 style="border-left:4px solid #E0A526;padding-left:8px">Phase sèche (J1–J3)</h2>
+      <p class="sous">OR de décès (échelle logarithmique) ; ligne verticale = 1 (pas d'effet).</p>
+      <canvas id="forest-4-1" height="230"></canvas>
+      <table style="margin-top:10px">
+        <thead><tr><th>Signe</th><th>Létalité si présent</th><th>si absent</th></tr></thead>
+        <tbody><tr><td style="white-space:normal">Fièvre ≥ 38 °C</td><td>11.1 %</td><td>10.0 %</td></tr><tr><td style="white-space:normal">Altération de la conscience (AVPU ≠ A / GCS &lt; 15)</td><td>—</td><td>10.3 %</td></tr><tr><td style="white-space:normal">Tachycardie pour l&#x27;âge</td><td>22.2 %</td><td>5.6 %</td></tr><tr><td style="white-space:normal">Tachypnée pour l&#x27;âge</td><td>20.0 %</td><td>6.7 %</td></tr><tr><td style="white-space:normal">Hypoxémie (SpO₂ &lt; 92 %)</td><td>—</td><td>9.5 %</td></tr><tr><td style="white-space:normal">Charge virale élevée (Ct &lt; 25)</td><td>33.3 %</td><td>4.3 %</td></tr><tr><td style="white-space:normal">Paludisme associé (TDR +)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Malnutrition à l&#x27;admission</td><td>—</td><td>7.4 %</td></tr></tbody>
+      </table>
+    </div>
+    
+    <div class="card">
+      <h2 style="border-left:4px solid #2F7FC1;padding-left:8px">Phase humide (J3–J10)</h2>
+      <p class="sous">OR de décès (échelle logarithmique) ; ligne verticale = 1 (pas d'effet).</p>
+      <canvas id="forest-4-2" height="230"></canvas>
+      <table style="margin-top:10px">
+        <thead><tr><th>Signe</th><th>Létalité si présent</th><th>si absent</th></tr></thead>
+        <tbody><tr><td style="white-space:normal">Fièvre ≥ 38 °C</td><td>7.7 %</td><td>28.6 %</td></tr><tr><td style="white-space:normal">Altération de la conscience (AVPU ≠ A / GCS &lt; 15)</td><td>—</td><td>19.6 %</td></tr><tr><td style="white-space:normal">Tachycardie pour l&#x27;âge</td><td>31.2 %</td><td>22.2 %</td></tr><tr><td style="white-space:normal">Tachypnée pour l&#x27;âge</td><td>40.0 %</td><td>10.7 %</td></tr><tr><td style="white-space:normal">Hypoxémie (SpO₂ &lt; 92 %)</td><td>—</td><td>20.0 %</td></tr><tr><td style="white-space:normal">Charge virale élevée (Ct &lt; 25)</td><td>61.5 %</td><td>11.9 %</td></tr><tr><td style="white-space:normal">Paludisme associé (TDR +)</td><td>—</td><td>14.3 %</td></tr><tr><td style="white-space:normal">Malnutrition à l&#x27;admission</td><td>—</td><td>15.9 %</td></tr></tbody>
+      </table>
+    </div>
+    
+    <div class="card">
+      <h2 style="border-left:4px solid #C62828;padding-left:8px">Complications (J7–J12)</h2>
+      <p class="sous">OR de décès (échelle logarithmique) ; ligne verticale = 1 (pas d'effet).</p>
+      <canvas id="forest-4-3" height="230"></canvas>
+      <table style="margin-top:10px">
+        <thead><tr><th>Signe</th><th>Létalité si présent</th><th>si absent</th></tr></thead>
+        <tbody><tr><td style="white-space:normal">Fièvre ≥ 38 °C</td><td>—</td><td>35.7 %</td></tr><tr><td style="white-space:normal">Altération de la conscience (AVPU ≠ A / GCS &lt; 15)</td><td>—</td><td>28.6 %</td></tr><tr><td style="white-space:normal">Tachycardie pour l&#x27;âge</td><td>42.9 %</td><td>25.0 %</td></tr><tr><td style="white-space:normal">Tachypnée pour l&#x27;âge</td><td>—</td><td>11.1 %</td></tr><tr><td style="white-space:normal">Hypoxémie (SpO₂ &lt; 92 %)</td><td>—</td><td>10.0 %</td></tr><tr><td style="white-space:normal">Charge virale élevée (Ct &lt; 25)</td><td>80.0 %</td><td>16.7 %</td></tr><tr><td style="white-space:normal">Paludisme associé (TDR +)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Malnutrition à l&#x27;admission</td><td>—</td><td>36.4 %</td></tr></tbody>
+      </table>
+    </div>
+    
+    <div class="card">
+      <h2 style="border-left:4px solid #2A9D8F;padding-left:8px">Convalescence (≥ J10)</h2>
+      <p class="sous">OR de décès (échelle logarithmique) ; ligne verticale = 1 (pas d'effet).</p>
+      <canvas id="forest-4-4" height="230"></canvas>
+      <table style="margin-top:10px">
+        <thead><tr><th>Signe</th><th>Létalité si présent</th><th>si absent</th></tr></thead>
+        <tbody><tr><td style="white-space:normal">Fièvre ≥ 38 °C</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Altération de la conscience (AVPU ≠ A / GCS &lt; 15)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Tachycardie pour l&#x27;âge</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Tachypnée pour l&#x27;âge</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Hypoxémie (SpO₂ &lt; 92 %)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Charge virale élevée (Ct &lt; 25)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Paludisme associé (TDR +)</td><td>—</td><td>—</td></tr><tr><td style="white-space:normal">Malnutrition à l&#x27;admission</td><td>—</td><td>—</td></tr></tbody>
+      </table>
+    </div>
+    
+  </div>
+</div>
+
+<p class="note">Associations brutes (non ajustées) sur de petits effectifs : elles orientent l'analyse mais ne sont pas causales. L'ajustement sur l'âge, le délai d'admission et le Ct sera fait dans l'analyse principale (régression logistique dynamique sur panel déséquilibré, Lawanga Ontshick et al., PLOS Glob Public Health 2025).</p>
+<script id="spd" type="application/json">{"tous": {"phases": [{"code": "seche", "nom": "Phase s\u00e8che (J1\u2013J3)", "n": 78, "deces": 16, "let": 20.5, "signes": [{"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 75, "n_pres": 22, "prev": 29.3, "let_pres": 27.3, "let_abs": 17.0, "or": 1.83, "lo": 0.56, "hi": 5.97, "effet": "incertain"}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 77, "n_pres": 3, "prev": 3.9, "let_pres": null, "let_abs": 21.6, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 66, "n_pres": 14, "prev": 21.2, "let_pres": 21.4, "let_abs": 19.2, "or": 1.15, "lo": 0.27, "hi": 4.89, "effet": "incertain"}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 49, "n_pres": 7, "prev": 14.3, "let_pres": 28.6, "let_abs": 19.0, "or": 1.7, "lo": 0.28, "hi": 10.41, "effet": "incertain"}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 55, "n_pres": 2, "prev": 3.6, "let_pres": null, "let_abs": 18.9, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 77, "n_pres": 21, "prev": 27.3, "let_pres": 47.6, "let_abs": 10.7, "or": 7.58, "lo": 2.27, "hi": 25.26, "effet": "aggrave"}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 7, "n_pres": 3, "prev": 42.9, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 69, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 18.8, "or": null, "lo": null, "hi": null, "effet": null}]}, {"code": "humide", "nom": "Phase humide (J3\u2013J10)", "n": 162, "deces": 41, "let": 25.3, "signes": [{"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 159, "n_pres": 33, "prev": 20.8, "let_pres": 33.3, "let_abs": 23.0, "or": 1.67, "lo": 0.73, "hi": 3.85, "effet": "incertain"}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 161, "n_pres": 15, "prev": 9.3, "let_pres": 33.3, "let_abs": 24.7, "or": 1.53, "lo": 0.49, "hi": 4.77, "effet": "incertain"}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 146, "n_pres": 28, "prev": 19.2, "let_pres": 35.7, "let_abs": 22.0, "or": 1.97, "lo": 0.81, "hi": 4.77, "effet": "incertain"}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 108, "n_pres": 18, "prev": 16.7, "let_pres": 27.8, "let_abs": 20.0, "or": 1.54, "lo": 0.49, "hi": 4.88, "effet": "incertain"}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 113, "n_pres": 6, "prev": 5.3, "let_pres": 50.0, "let_abs": 25.2, "or": 2.96, "lo": 0.56, "hi": 15.56, "effet": "incertain"}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 162, "n_pres": 49, "prev": 30.2, "let_pres": 61.2, "let_abs": 9.7, "or": 14.64, "lo": 6.28, "hi": 34.15, "effet": "aggrave"}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 21, "n_pres": 8, "prev": 38.1, "let_pres": 62.5, "let_abs": 15.4, "or": 9.17, "lo": 1.15, "hi": 73.24, "effet": "aggrave"}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 133, "n_pres": 1, "prev": 0.8, "let_pres": null, "let_abs": 22.0, "or": null, "lo": null, "hi": null, "effet": null}]}, {"code": "complication", "nom": "Complications (J7\u2013J12)", "n": 41, "deces": 16, "let": 39.0, "signes": [{"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 41, "n_pres": 10, "prev": 24.4, "let_pres": 60.0, "let_abs": 32.3, "or": 3.15, "lo": 0.72, "hi": 13.73, "effet": "incertain"}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 41, "n_pres": 4, "prev": 9.8, "let_pres": null, "let_abs": 35.1, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 35, "n_pres": 12, "prev": 34.3, "let_pres": 50.0, "let_abs": 30.4, "or": 2.29, "lo": 0.54, "hi": 9.63, "effet": "incertain"}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 24, "n_pres": 3, "prev": 12.5, "let_pres": null, "let_abs": 28.6, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 26, "n_pres": 1, "prev": 3.8, "let_pres": null, "let_abs": 28.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 41, "n_pres": 16, "prev": 39.0, "let_pres": 75.0, "let_abs": 16.0, "or": 15.75, "lo": 3.32, "hi": 74.72, "effet": "aggrave"}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 8, "n_pres": 6, "prev": 75.0, "let_pres": 83.3, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 30, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 40.0, "or": null, "lo": null, "hi": null, "effet": null}]}, {"code": "convalescence", "nom": "Convalescence (\u2265 J10)", "n": 14, "deces": 7, "let": 50.0, "signes": [{"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 14, "n_pres": 5, "prev": 35.7, "let_pres": 40.0, "let_abs": 55.6, "or": 0.53, "lo": 0.06, "hi": 4.91, "effet": "incertain"}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 14, "n_pres": 4, "prev": 28.6, "let_pres": null, "let_abs": 30.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 13, "n_pres": 6, "prev": 46.2, "let_pres": 33.3, "let_abs": 57.1, "or": 0.38, "lo": 0.04, "hi": 3.61, "effet": "incertain"}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 8, "n_pres": 2, "prev": 25.0, "let_pres": null, "let_abs": 33.3, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 10, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 30.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 14, "n_pres": 5, "prev": 35.7, "let_pres": 80.0, "let_abs": 33.3, "or": 8.0, "lo": 0.6, "hi": 106.94, "effet": "incertain"}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 4, "n_pres": 4, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 10, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 50.0, "or": null, "lo": null, "hi": null, "effet": null}]}], "matrice": [{"nom": "Fi\u00e8vre \u2265 38 \u00b0C", "cells": [{"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 75, "n_pres": 22, "prev": 29.3, "let_pres": 27.3, "let_abs": 17.0, "or": 1.83, "lo": 0.56, "hi": 5.97, "effet": "incertain"}, {"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 159, "n_pres": 33, "prev": 20.8, "let_pres": 33.3, "let_abs": 23.0, "or": 1.67, "lo": 0.73, "hi": 3.85, "effet": "incertain"}, {"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 41, "n_pres": 10, "prev": 24.4, "let_pres": 60.0, "let_abs": 32.3, "or": 3.15, "lo": 0.72, "hi": 13.73, "effet": "incertain"}, {"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 14, "n_pres": 5, "prev": 35.7, "let_pres": 40.0, "let_abs": 55.6, "or": 0.53, "lo": 0.06, "hi": 4.91, "effet": "incertain"}]}, {"nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "cells": [{"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 77, "n_pres": 3, "prev": 3.9, "let_pres": null, "let_abs": 21.6, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 161, "n_pres": 15, "prev": 9.3, "let_pres": 33.3, "let_abs": 24.7, "or": 1.53, "lo": 0.49, "hi": 4.77, "effet": "incertain"}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 41, "n_pres": 4, "prev": 9.8, "let_pres": null, "let_abs": 35.1, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 14, "n_pres": 4, "prev": 28.6, "let_pres": null, "let_abs": 30.0, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Tachycardie pour l'\u00e2ge", "cells": [{"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 66, "n_pres": 14, "prev": 21.2, "let_pres": 21.4, "let_abs": 19.2, "or": 1.15, "lo": 0.27, "hi": 4.89, "effet": "incertain"}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 146, "n_pres": 28, "prev": 19.2, "let_pres": 35.7, "let_abs": 22.0, "or": 1.97, "lo": 0.81, "hi": 4.77, "effet": "incertain"}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 35, "n_pres": 12, "prev": 34.3, "let_pres": 50.0, "let_abs": 30.4, "or": 2.29, "lo": 0.54, "hi": 9.63, "effet": "incertain"}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 13, "n_pres": 6, "prev": 46.2, "let_pres": 33.3, "let_abs": 57.1, "or": 0.38, "lo": 0.04, "hi": 3.61, "effet": "incertain"}]}, {"nom": "Tachypn\u00e9e pour l'\u00e2ge", "cells": [{"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 49, "n_pres": 7, "prev": 14.3, "let_pres": 28.6, "let_abs": 19.0, "or": 1.7, "lo": 0.28, "hi": 10.41, "effet": "incertain"}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 108, "n_pres": 18, "prev": 16.7, "let_pres": 27.8, "let_abs": 20.0, "or": 1.54, "lo": 0.49, "hi": 4.88, "effet": "incertain"}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 24, "n_pres": 3, "prev": 12.5, "let_pres": null, "let_abs": 28.6, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 8, "n_pres": 2, "prev": 25.0, "let_pres": null, "let_abs": 33.3, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "cells": [{"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 55, "n_pres": 2, "prev": 3.6, "let_pres": null, "let_abs": 18.9, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 113, "n_pres": 6, "prev": 5.3, "let_pres": 50.0, "let_abs": 25.2, "or": 2.96, "lo": 0.56, "hi": 15.56, "effet": "incertain"}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 26, "n_pres": 1, "prev": 3.8, "let_pres": null, "let_abs": 28.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 10, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 30.0, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "cells": [{"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 77, "n_pres": 21, "prev": 27.3, "let_pres": 47.6, "let_abs": 10.7, "or": 7.58, "lo": 2.27, "hi": 25.26, "effet": "aggrave"}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 162, "n_pres": 49, "prev": 30.2, "let_pres": 61.2, "let_abs": 9.7, "or": 14.64, "lo": 6.28, "hi": 34.15, "effet": "aggrave"}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 41, "n_pres": 16, "prev": 39.0, "let_pres": 75.0, "let_abs": 16.0, "or": 15.75, "lo": 3.32, "hi": 74.72, "effet": "aggrave"}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 14, "n_pres": 5, "prev": 35.7, "let_pres": 80.0, "let_abs": 33.3, "or": 8.0, "lo": 0.6, "hi": 106.94, "effet": "incertain"}]}, {"nom": "Paludisme associ\u00e9 (TDR +)", "cells": [{"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 7, "n_pres": 3, "prev": 42.9, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 21, "n_pres": 8, "prev": 38.1, "let_pres": 62.5, "let_abs": 15.4, "or": 9.17, "lo": 1.15, "hi": 73.24, "effet": "aggrave"}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 8, "n_pres": 6, "prev": 75.0, "let_pres": 83.3, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 4, "n_pres": 4, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Malnutrition \u00e0 l'admission", "cells": [{"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 69, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 18.8, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 133, "n_pres": 1, "prev": 0.8, "let_pres": null, "let_abs": 22.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 30, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 40.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 10, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 50.0, "or": null, "lo": null, "hi": null, "effet": null}]}], "n": 206}, "0\u20135": {"phases": [{"code": "seche", "nom": "Phase s\u00e8che (J1\u2013J3)", "n": 28, "deces": 10, "let": 35.7, "signes": [{"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 25, "n_pres": 7, "prev": 28.0, "let_pres": 57.1, "let_abs": 27.8, "or": 3.47, "lo": 0.56, "hi": 21.35, "effet": "incertain"}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 27, "n_pres": 2, "prev": 7.4, "let_pres": null, "let_abs": 40.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 21, "n_pres": 2, "prev": 9.5, "let_pres": null, "let_abs": 36.8, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 15, "n_pres": 1, "prev": 6.7, "let_pres": null, "let_abs": 35.7, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 17, "n_pres": 1, "prev": 5.9, "let_pres": null, "let_abs": 37.5, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 27, "n_pres": 10, "prev": 37.0, "let_pres": 70.0, "let_abs": 17.6, "or": 10.89, "lo": 1.73, "hi": 68.54, "effet": "aggrave"}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 2, "n_pres": 1, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 26, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 34.6, "or": null, "lo": null, "hi": null, "effet": null}]}, {"code": "humide", "nom": "Phase humide (J3\u2013J10)", "n": 61, "deces": 19, "let": 31.1, "signes": [{"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 58, "n_pres": 13, "prev": 22.4, "let_pres": 53.8, "let_abs": 24.4, "or": 3.61, "lo": 1.0, "hi": 13.04, "effet": "incertain"}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 60, "n_pres": 8, "prev": 13.3, "let_pres": 25.0, "let_abs": 32.7, "or": 0.69, "lo": 0.13, "hi": 3.76, "effet": "incertain"}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 52, "n_pres": 5, "prev": 9.6, "let_pres": 20.0, "let_abs": 31.9, "or": 0.53, "lo": 0.05, "hi": 5.19, "effet": "incertain"}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 39, "n_pres": 6, "prev": 15.4, "let_pres": 0.0, "let_abs": 33.3, "or": 0.15, "lo": 0.01, "hi": 2.91, "effet": "incertain"}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 41, "n_pres": 4, "prev": 9.8, "let_pres": null, "let_abs": 35.1, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 61, "n_pres": 22, "prev": 36.1, "let_pres": 68.2, "let_abs": 10.3, "or": 18.75, "lo": 4.77, "hi": 73.74, "effet": "aggrave"}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 4, "n_pres": 2, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 53, "n_pres": 1, "prev": 1.9, "let_pres": null, "let_abs": 30.8, "or": null, "lo": null, "hi": null, "effet": null}]}, {"code": "complication", "nom": "Complications (J7\u2013J12)", "n": 12, "deces": 6, "let": 50.0, "signes": [{"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 12, "n_pres": 4, "prev": 33.3, "let_pres": null, "let_abs": 37.5, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 12, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 50.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 10, "n_pres": 2, "prev": 20.0, "let_pres": null, "let_abs": 62.5, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 6, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 50.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 8, "n_pres": 1, "prev": 12.5, "let_pres": null, "let_abs": 42.9, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 12, "n_pres": 4, "prev": 33.3, "let_pres": null, "let_abs": 25.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 0, "n_pres": 0, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 10, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 50.0, "or": null, "lo": null, "hi": null, "effet": null}]}, {"code": "convalescence", "nom": "Convalescence (\u2265 J10)", "n": 5, "deces": 3, "let": 60.0, "signes": [{"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 5, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 60.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 5, "n_pres": 1, "prev": 20.0, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 5, "n_pres": 2, "prev": 40.0, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 3, "n_pres": 1, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 4, "n_pres": 0, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 5, "n_pres": 1, "prev": 20.0, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 1, "n_pres": 1, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 5, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 60.0, "or": null, "lo": null, "hi": null, "effet": null}]}], "matrice": [{"nom": "Fi\u00e8vre \u2265 38 \u00b0C", "cells": [{"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 25, "n_pres": 7, "prev": 28.0, "let_pres": 57.1, "let_abs": 27.8, "or": 3.47, "lo": 0.56, "hi": 21.35, "effet": "incertain"}, {"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 58, "n_pres": 13, "prev": 22.4, "let_pres": 53.8, "let_abs": 24.4, "or": 3.61, "lo": 1.0, "hi": 13.04, "effet": "incertain"}, {"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 12, "n_pres": 4, "prev": 33.3, "let_pres": null, "let_abs": 37.5, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 5, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 60.0, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "cells": [{"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 27, "n_pres": 2, "prev": 7.4, "let_pres": null, "let_abs": 40.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 60, "n_pres": 8, "prev": 13.3, "let_pres": 25.0, "let_abs": 32.7, "or": 0.69, "lo": 0.13, "hi": 3.76, "effet": "incertain"}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 12, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 50.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 5, "n_pres": 1, "prev": 20.0, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Tachycardie pour l'\u00e2ge", "cells": [{"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 21, "n_pres": 2, "prev": 9.5, "let_pres": null, "let_abs": 36.8, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 52, "n_pres": 5, "prev": 9.6, "let_pres": 20.0, "let_abs": 31.9, "or": 0.53, "lo": 0.05, "hi": 5.19, "effet": "incertain"}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 10, "n_pres": 2, "prev": 20.0, "let_pres": null, "let_abs": 62.5, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 5, "n_pres": 2, "prev": 40.0, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Tachypn\u00e9e pour l'\u00e2ge", "cells": [{"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 15, "n_pres": 1, "prev": 6.7, "let_pres": null, "let_abs": 35.7, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 39, "n_pres": 6, "prev": 15.4, "let_pres": 0.0, "let_abs": 33.3, "or": 0.15, "lo": 0.01, "hi": 2.91, "effet": "incertain"}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 6, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 50.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 3, "n_pres": 1, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "cells": [{"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 17, "n_pres": 1, "prev": 5.9, "let_pres": null, "let_abs": 37.5, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 41, "n_pres": 4, "prev": 9.8, "let_pres": null, "let_abs": 35.1, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 8, "n_pres": 1, "prev": 12.5, "let_pres": null, "let_abs": 42.9, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 4, "n_pres": 0, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "cells": [{"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 27, "n_pres": 10, "prev": 37.0, "let_pres": 70.0, "let_abs": 17.6, "or": 10.89, "lo": 1.73, "hi": 68.54, "effet": "aggrave"}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 61, "n_pres": 22, "prev": 36.1, "let_pres": 68.2, "let_abs": 10.3, "or": 18.75, "lo": 4.77, "hi": 73.74, "effet": "aggrave"}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 12, "n_pres": 4, "prev": 33.3, "let_pres": null, "let_abs": 25.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 5, "n_pres": 1, "prev": 20.0, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Paludisme associ\u00e9 (TDR +)", "cells": [{"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 2, "n_pres": 1, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 4, "n_pres": 2, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 0, "n_pres": 0, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 1, "n_pres": 1, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Malnutrition \u00e0 l'admission", "cells": [{"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 26, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 34.6, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 53, "n_pres": 1, "prev": 1.9, "let_pres": null, "let_abs": 30.8, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 10, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 50.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 5, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 60.0, "or": null, "lo": null, "hi": null, "effet": null}]}], "n": 78}, "6\u201311": {"phases": [{"code": "seche", "nom": "Phase s\u00e8che (J1\u2013J3)", "n": 21, "deces": 3, "let": 14.3, "signes": [{"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 21, "n_pres": 6, "prev": 28.6, "let_pres": 16.7, "let_abs": 13.3, "or": 1.3, "lo": 0.1, "hi": 17.73, "effet": "incertain"}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 21, "n_pres": 1, "prev": 4.8, "let_pres": null, "let_abs": 15.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 18, "n_pres": 3, "prev": 16.7, "let_pres": null, "let_abs": 13.3, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 14, "n_pres": 1, "prev": 7.1, "let_pres": null, "let_abs": 15.4, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 17, "n_pres": 1, "prev": 5.9, "let_pres": null, "let_abs": 12.5, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 21, "n_pres": 5, "prev": 23.8, "let_pres": 20.0, "let_abs": 12.5, "or": 1.75, "lo": 0.12, "hi": 24.65, "effet": "incertain"}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 2, "n_pres": 1, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 16, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 12.5, "or": null, "lo": null, "hi": null, "effet": null}]}, {"code": "humide", "nom": "Phase humide (J3\u2013J10)", "n": 46, "deces": 9, "let": 19.6, "signes": [{"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 46, "n_pres": 7, "prev": 15.2, "let_pres": 42.9, "let_abs": 15.4, "or": 4.12, "lo": 0.73, "hi": 23.3, "effet": "incertain"}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 46, "n_pres": 3, "prev": 6.5, "let_pres": null, "let_abs": 20.9, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 42, "n_pres": 7, "prev": 16.7, "let_pres": 57.1, "let_abs": 8.6, "or": 14.22, "lo": 2.11, "hi": 95.88, "effet": "aggrave"}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 31, "n_pres": 2, "prev": 6.5, "let_pres": null, "let_abs": 13.8, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 31, "n_pres": 1, "prev": 3.2, "let_pres": null, "let_abs": 20.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 46, "n_pres": 14, "prev": 30.4, "let_pres": 50.0, "let_abs": 6.2, "or": 15.0, "lo": 2.55, "hi": 88.4, "effet": "aggrave"}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 7, "n_pres": 3, "prev": 42.9, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 36, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 16.7, "or": null, "lo": null, "hi": null, "effet": null}]}, {"code": "complication", "nom": "Complications (J7\u2013J12)", "n": 12, "deces": 4, "let": 33.3, "signes": [{"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 12, "n_pres": 3, "prev": 25.0, "let_pres": null, "let_abs": 22.2, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 12, "n_pres": 1, "prev": 8.3, "let_pres": null, "let_abs": 27.3, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 10, "n_pres": 3, "prev": 30.0, "let_pres": null, "let_abs": 0.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 7, "n_pres": 1, "prev": 14.3, "let_pres": null, "let_abs": 33.3, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 8, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 37.5, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 12, "n_pres": 7, "prev": 58.3, "let_pres": 57.1, "let_abs": 0.0, "or": 14.14, "lo": 0.57, "hi": 352.02, "effet": "incertain"}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 2, "n_pres": 2, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 9, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 33.3, "or": null, "lo": null, "hi": null, "effet": null}]}, {"code": "convalescence", "nom": "Convalescence (\u2265 J10)", "n": 3, "deces": 1, "let": null, "signes": [{"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 3, "n_pres": 3, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 3, "n_pres": 1, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 3, "n_pres": 1, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 2, "n_pres": 1, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 3, "n_pres": 0, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 3, "n_pres": 2, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 1, "n_pres": 1, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 2, "n_pres": 0, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}], "matrice": [{"nom": "Fi\u00e8vre \u2265 38 \u00b0C", "cells": [{"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 21, "n_pres": 6, "prev": 28.6, "let_pres": 16.7, "let_abs": 13.3, "or": 1.3, "lo": 0.1, "hi": 17.73, "effet": "incertain"}, {"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 46, "n_pres": 7, "prev": 15.2, "let_pres": 42.9, "let_abs": 15.4, "or": 4.12, "lo": 0.73, "hi": 23.3, "effet": "incertain"}, {"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 12, "n_pres": 3, "prev": 25.0, "let_pres": null, "let_abs": 22.2, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 3, "n_pres": 3, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "cells": [{"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 21, "n_pres": 1, "prev": 4.8, "let_pres": null, "let_abs": 15.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 46, "n_pres": 3, "prev": 6.5, "let_pres": null, "let_abs": 20.9, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 12, "n_pres": 1, "prev": 8.3, "let_pres": null, "let_abs": 27.3, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 3, "n_pres": 1, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Tachycardie pour l'\u00e2ge", "cells": [{"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 18, "n_pres": 3, "prev": 16.7, "let_pres": null, "let_abs": 13.3, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 42, "n_pres": 7, "prev": 16.7, "let_pres": 57.1, "let_abs": 8.6, "or": 14.22, "lo": 2.11, "hi": 95.88, "effet": "aggrave"}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 10, "n_pres": 3, "prev": 30.0, "let_pres": null, "let_abs": 0.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 3, "n_pres": 1, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Tachypn\u00e9e pour l'\u00e2ge", "cells": [{"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 14, "n_pres": 1, "prev": 7.1, "let_pres": null, "let_abs": 15.4, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 31, "n_pres": 2, "prev": 6.5, "let_pres": null, "let_abs": 13.8, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 7, "n_pres": 1, "prev": 14.3, "let_pres": null, "let_abs": 33.3, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 2, "n_pres": 1, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "cells": [{"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 17, "n_pres": 1, "prev": 5.9, "let_pres": null, "let_abs": 12.5, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 31, "n_pres": 1, "prev": 3.2, "let_pres": null, "let_abs": 20.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 8, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 37.5, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 3, "n_pres": 0, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "cells": [{"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 21, "n_pres": 5, "prev": 23.8, "let_pres": 20.0, "let_abs": 12.5, "or": 1.75, "lo": 0.12, "hi": 24.65, "effet": "incertain"}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 46, "n_pres": 14, "prev": 30.4, "let_pres": 50.0, "let_abs": 6.2, "or": 15.0, "lo": 2.55, "hi": 88.4, "effet": "aggrave"}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 12, "n_pres": 7, "prev": 58.3, "let_pres": 57.1, "let_abs": 0.0, "or": 14.14, "lo": 0.57, "hi": 352.02, "effet": "incertain"}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 3, "n_pres": 2, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Paludisme associ\u00e9 (TDR +)", "cells": [{"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 2, "n_pres": 1, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 7, "n_pres": 3, "prev": 42.9, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 2, "n_pres": 2, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 1, "n_pres": 1, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Malnutrition \u00e0 l'admission", "cells": [{"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 16, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 12.5, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 36, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 16.7, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 9, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 33.3, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 2, "n_pres": 0, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}], "n": 59}, "12\u201317": {"phases": [{"code": "seche", "nom": "Phase s\u00e8che (J1\u2013J3)", "n": 29, "deces": 3, "let": 10.3, "signes": [{"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 29, "n_pres": 9, "prev": 31.0, "let_pres": 11.1, "let_abs": 10.0, "or": 1.12, "lo": 0.09, "hi": 14.28, "effet": "incertain"}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 29, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 10.3, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 27, "n_pres": 9, "prev": 33.3, "let_pres": 22.2, "let_abs": 5.6, "or": 4.86, "lo": 0.38, "hi": 62.63, "effet": "incertain"}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 20, "n_pres": 5, "prev": 25.0, "let_pres": 20.0, "let_abs": 6.7, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 21, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 9.5, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 29, "n_pres": 6, "prev": 20.7, "let_pres": 33.3, "let_abs": 4.3, "or": 11.0, "lo": 0.8, "hi": 152.05, "effet": "incertain"}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 3, "n_pres": 1, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 27, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 7.4, "or": null, "lo": null, "hi": null, "effet": null}]}, {"code": "humide", "nom": "Phase humide (J3\u2013J10)", "n": 55, "deces": 13, "let": 23.6, "signes": [{"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 55, "n_pres": 13, "prev": 23.6, "let_pres": 7.7, "let_abs": 28.6, "or": 0.21, "lo": 0.02, "hi": 1.78, "effet": "incertain"}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 55, "n_pres": 4, "prev": 7.3, "let_pres": null, "let_abs": 19.6, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 52, "n_pres": 16, "prev": 30.8, "let_pres": 31.2, "let_abs": 22.2, "or": 1.59, "lo": 0.43, "hi": 5.94, "effet": "incertain"}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 38, "n_pres": 10, "prev": 26.3, "let_pres": 40.0, "let_abs": 10.7, "or": 5.56, "lo": 0.97, "hi": 31.72, "effet": "incertain"}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 41, "n_pres": 1, "prev": 2.4, "let_pres": null, "let_abs": 20.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 55, "n_pres": 13, "prev": 23.6, "let_pres": 61.5, "let_abs": 11.9, "or": 11.84, "lo": 2.76, "hi": 50.79, "effet": "aggrave"}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 10, "n_pres": 3, "prev": 30.0, "let_pres": null, "let_abs": 14.3, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 44, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 15.9, "or": null, "lo": null, "hi": null, "effet": null}]}, {"code": "complication", "nom": "Complications (J7\u2013J12)", "n": 17, "deces": 6, "let": 35.3, "signes": [{"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 17, "n_pres": 3, "prev": 17.6, "let_pres": null, "let_abs": 35.7, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 17, "n_pres": 3, "prev": 17.6, "let_pres": null, "let_abs": 28.6, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 15, "n_pres": 7, "prev": 46.7, "let_pres": 42.9, "let_abs": 25.0, "or": 2.25, "lo": 0.25, "hi": 20.13, "effet": "incertain"}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 11, "n_pres": 2, "prev": 18.2, "let_pres": null, "let_abs": 11.1, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 10, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 10.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 17, "n_pres": 5, "prev": 29.4, "let_pres": 80.0, "let_abs": 16.7, "or": 20.0, "lo": 1.39, "hi": 287.61, "effet": "aggrave"}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 6, "n_pres": 4, "prev": 66.7, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 11, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 36.4, "or": null, "lo": null, "hi": null, "effet": null}]}, {"code": "convalescence", "nom": "Convalescence (\u2265 J10)", "n": 6, "deces": 3, "let": 50.0, "signes": [{"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 6, "n_pres": 2, "prev": 33.3, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 6, "n_pres": 2, "prev": 33.3, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 5, "n_pres": 3, "prev": 60.0, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 3, "n_pres": 0, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 3, "n_pres": 0, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 6, "n_pres": 2, "prev": 33.3, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 2, "n_pres": 2, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 3, "n_pres": 0, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}], "matrice": [{"nom": "Fi\u00e8vre \u2265 38 \u00b0C", "cells": [{"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 29, "n_pres": 9, "prev": 31.0, "let_pres": 11.1, "let_abs": 10.0, "or": 1.12, "lo": 0.09, "hi": 14.28, "effet": "incertain"}, {"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 55, "n_pres": 13, "prev": 23.6, "let_pres": 7.7, "let_abs": 28.6, "or": 0.21, "lo": 0.02, "hi": 1.78, "effet": "incertain"}, {"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 17, "n_pres": 3, "prev": 17.6, "let_pres": null, "let_abs": 35.7, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "fievre", "nom": "Fi\u00e8vre \u2265 38 \u00b0C", "n": 6, "n_pres": 2, "prev": 33.3, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "cells": [{"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 29, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 10.3, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 55, "n_pres": 4, "prev": 7.3, "let_pres": null, "let_abs": 19.6, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 17, "n_pres": 3, "prev": 17.6, "let_pres": null, "let_abs": 28.6, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "conscience", "nom": "Alt\u00e9ration de la conscience (AVPU \u2260 A / GCS \u003C 15)", "n": 6, "n_pres": 2, "prev": 33.3, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Tachycardie pour l'\u00e2ge", "cells": [{"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 27, "n_pres": 9, "prev": 33.3, "let_pres": 22.2, "let_abs": 5.6, "or": 4.86, "lo": 0.38, "hi": 62.63, "effet": "incertain"}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 52, "n_pres": 16, "prev": 30.8, "let_pres": 31.2, "let_abs": 22.2, "or": 1.59, "lo": 0.43, "hi": 5.94, "effet": "incertain"}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 15, "n_pres": 7, "prev": 46.7, "let_pres": 42.9, "let_abs": 25.0, "or": 2.25, "lo": 0.25, "hi": 20.13, "effet": "incertain"}, {"code": "tachycardie", "nom": "Tachycardie pour l'\u00e2ge", "n": 5, "n_pres": 3, "prev": 60.0, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Tachypn\u00e9e pour l'\u00e2ge", "cells": [{"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 20, "n_pres": 5, "prev": 25.0, "let_pres": 20.0, "let_abs": 6.7, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 38, "n_pres": 10, "prev": 26.3, "let_pres": 40.0, "let_abs": 10.7, "or": 5.56, "lo": 0.97, "hi": 31.72, "effet": "incertain"}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 11, "n_pres": 2, "prev": 18.2, "let_pres": null, "let_abs": 11.1, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "tachypnee", "nom": "Tachypn\u00e9e pour l'\u00e2ge", "n": 3, "n_pres": 0, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "cells": [{"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 21, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 9.5, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 41, "n_pres": 1, "prev": 2.4, "let_pres": null, "let_abs": 20.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 10, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 10.0, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "hypoxemie", "nom": "Hypox\u00e9mie (SpO\u2082 \u003C 92 %)", "n": 3, "n_pres": 0, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "cells": [{"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 29, "n_pres": 6, "prev": 20.7, "let_pres": 33.3, "let_abs": 4.3, "or": 11.0, "lo": 0.8, "hi": 152.05, "effet": "incertain"}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 55, "n_pres": 13, "prev": 23.6, "let_pres": 61.5, "let_abs": 11.9, "or": 11.84, "lo": 2.76, "hi": 50.79, "effet": "aggrave"}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 17, "n_pres": 5, "prev": 29.4, "let_pres": 80.0, "let_abs": 16.7, "or": 20.0, "lo": 1.39, "hi": 287.61, "effet": "aggrave"}, {"code": "ct_eleve", "nom": "Charge virale \u00e9lev\u00e9e (Ct \u003C 25)", "n": 6, "n_pres": 2, "prev": 33.3, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Paludisme associ\u00e9 (TDR +)", "cells": [{"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 3, "n_pres": 1, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 10, "n_pres": 3, "prev": 30.0, "let_pres": null, "let_abs": 14.3, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 6, "n_pres": 4, "prev": 66.7, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "paludisme", "nom": "Paludisme associ\u00e9 (TDR +)", "n": 2, "n_pres": 2, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}, {"nom": "Malnutrition \u00e0 l'admission", "cells": [{"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 27, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 7.4, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 44, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 15.9, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 11, "n_pres": 0, "prev": 0.0, "let_pres": null, "let_abs": 36.4, "or": null, "lo": null, "hi": null, "effet": null}, {"code": "malnutrition", "nom": "Malnutrition \u00e0 l'admission", "n": 3, "n_pres": 0, "prev": null, "let_pres": null, "let_abs": null, "or": null, "lo": null, "hi": null, "effet": null}]}], "n": 69}}</script>
+
+</main>
+</div>
+<script>
+Chart.defaults.font.family = '"Segoe UI",system-ui,sans-serif';
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#45525c';
+const AGE_COUL = {"0–5":"#7B3FA0","6–11":"#E07A1F","12–17":"#2B7A99"};
+const PHASE_COUL = {"seche":"#E0A526","humide":"#2F7FC1","complication":"#C62828","convalescence":"#2A9D8F"};
+function onglets(groupe){
+  document.querySelectorAll('[data-tabs="'+groupe+'"] button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('[data-tabs="'+groupe+'"] button').forEach(x=>x.classList.remove('actif'));
+      b.classList.add('actif');
+      document.querySelectorAll('[data-pane="'+groupe+'"]').forEach(p=>p.classList.toggle('cache', p.dataset.val!==b.dataset.val));
+    });
+  });
+}
+</script>
+
+<script>
+onglets('age');
+const SP = JSON.parse(document.getElementById('spd').textContent);
+const AGES = ['tous', '0–5', '6–11', '12–17'];
+const PC = ['#E0A526', '#2F7FC1', '#C62828', '#2A9D8F'];
+AGES.forEach((g, gi) => {
+  SP[g].phases.forEach((ph, pi) => {
+    const el = document.getElementById('forest-' + (gi + 1) + '-' + (pi + 1));
+    if (!el) return;
+    const s = ph.signes;
+    const lab = s.map(x => x.nom.replace(/ \(.*\)/, ''));
+    new Chart(el, {
+      data: {labels: lab, datasets: [
+        {type: 'bar', label: 'IC 95 %', data: s.map(x => x.or ? [Math.max(x.lo, 0.05), Math.min(x.hi, 100)] : null),
+         backgroundColor: s.map(x => x.effet === 'aggrave' ? '#c6282855' : x.effet === 'protege' ? '#2e7d4f55' : '#9aa7b055'),
+         barThickness: 8},
+        {type: 'line', label: 'OR', data: s.map(x => x.or || null), showLine: false,
+         backgroundColor: PC[pi], borderColor: PC[pi], pointRadius: 5}
+      ]},
+      options: {indexAxis: 'y', plugins: {legend: {display: false},
+        tooltip: {callbacks: {label: c => { const x = s[c.dataIndex]; return x.or ? 'OR ' + x.or + ' (' + x.lo + '–' + x.hi + ')' : 'non estimable'; }}}},
+        scales: {x: {type: 'logarithmic', min: 0.05, max: 100, title: {display: true, text: 'OR de décès'}},
+                 y: {ticks: {font: {size: 10}}}}},
+      plugins: [{id: 'ref', afterDraw(ch) { const x = ch.scales.x.getPixelForValue(1), a = ch.chartArea, c = ch.ctx;
+        c.save(); c.strokeStyle = '#333'; c.setLineDash([4, 3]); c.beginPath(); c.moveTo(x, a.top); c.lineTo(x, a.bottom); c.stroke(); c.restore(); }}]
+    });
+  });
+});
+</script>
+
+</body>
+</html>
